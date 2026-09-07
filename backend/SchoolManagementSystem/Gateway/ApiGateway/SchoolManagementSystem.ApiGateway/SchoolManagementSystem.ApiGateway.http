@@ -1,0 +1,6 @@
+@SchoolManagementSystem.ApiGateway_HostAddress = http://localhost:5277
+
+GET {{SchoolManagementSystem.ApiGateway_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
