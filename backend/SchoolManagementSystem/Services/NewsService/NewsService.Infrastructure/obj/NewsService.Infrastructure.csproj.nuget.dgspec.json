@@ -1,0 +1,261 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Infrastructure\\NewsService.Infrastructure.csproj": {}
+  },
+  "projects": {
+    "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Application\\NewsService.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Application\\NewsService.Application.csproj",
+        "projectName": "NewsService.Application",
+        "projectPath": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Application\\NewsService.Application.csproj",
+        "packagesPath": "C:\\Users\\TN.Trung Kiên\\.nuget\\packages\\",
+        "outputPath": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Application\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\TN.Trung Kiên\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Domain\\NewsService.Domain.csproj": {
+                "projectPath": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Domain\\NewsService.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "AutoMapper.Extensions.Microsoft.DependencyInjection": {
+              "target": "Package",
+              "version": "[12.0.1, )"
+            },
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[11.11.0, )"
+            },
+            "FluentValidation.DependencyInjectionExtensions": {
+              "target": "Package",
+              "version": "[11.11.0, )"
+            },
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            },
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Domain\\NewsService.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Domain\\NewsService.Domain.csproj",
+        "projectName": "NewsService.Domain",
+        "projectPath": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Domain\\NewsService.Domain.csproj",
+        "packagesPath": "C:\\Users\\TN.Trung Kiên\\.nuget\\packages\\",
+        "outputPath": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Domain\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\TN.Trung Kiên\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Infrastructure\\NewsService.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Infrastructure\\NewsService.Infrastructure.csproj",
+        "projectName": "NewsService.Infrastructure",
+        "projectPath": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Infrastructure\\NewsService.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\TN.Trung Kiên\\.nuget\\packages\\",
+        "outputPath": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Infrastructure\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\TN.Trung Kiên\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Application\\NewsService.Application.csproj": {
+                "projectPath": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Application\\NewsService.Application.csproj"
+              },
+              "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Domain\\NewsService.Domain.csproj": {
+                "projectPath": "C:\\school-management-system\\backend\\SchoolManagementSystem\\Services\\NewsService\\NewsService.Domain\\NewsService.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "AutoMapper.Extensions.Microsoft.DependencyInjection": {
+              "target": "Package",
+              "version": "[12.0.1, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.12, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.12, )"
+            },
+            "Microsoft.Extensions.Configuration.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.2, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[8.0.10, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
