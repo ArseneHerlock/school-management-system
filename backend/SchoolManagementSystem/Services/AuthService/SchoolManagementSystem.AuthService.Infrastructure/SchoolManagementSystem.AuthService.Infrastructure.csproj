@@ -21,8 +21,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Services\AuthService\SchoolManagementSystem.AuthService.Application\SchoolManagementSystem.AuthService.Application.csproj" />
-    <ProjectReference Include="..\Services\AuthService\SchoolManagementSystem.AuthService.Domain\SchoolManagementSystem.AuthService.Domain.csproj" />
+    <ProjectReference Include="..\SchoolManagementSystem.AuthService.Application\SchoolManagementSystem.AuthService.Application.csproj" />
+    <ProjectReference Include="..\SchoolManagementSystem.AuthService.Domain\SchoolManagementSystem.AuthService.Domain.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="SchoolManagementSystem.AuthService.Infrastructure/SchoolManagementSystem.AuthService.Infrastructure.csproj" Id="7c7cedc8-9552-489f-8d13-7859b099366b" />
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.API/SchoolManagementSystem.AuthService.API.csproj" Id="c6dee820-2d5f-477a-9498-3c500ccbcbac" />
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Application/SchoolManagementSystem.AuthService.Application.csproj" Id="0480f735-e0ea-4563-87c2-c0bcad3dfb78" />
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Domain/SchoolManagementSystem.AuthService.Domain.csproj" Id="c67c1860-ef12-4a70-9ff9-c94776dd1472" />
+  <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Infrastructure/SchoolManagementSystem.AuthService.Infrastructure.csproj" />
 </Solution>
