@@ -16,13 +16,13 @@ docker pull arseneherlock/schoolmanagementsystem-authservice-api:latest
 ▶️ Run Service
 ```
 docker run -d -p 8081:8080 `
-  -e "ConnectionStrings__AuthDb=<DATABASE_CONNECTION_STRING>" `
-  -e "Jwt__Key=<JWT_KEY>" `
+  -e "ConnectionStrings__AuthDb=Host=ep-silent-grass-ax8p3v6b-pooler.c-4.us-east-2.aws.neon.tech;Port=5432;Database=kindergartenDB;Username=neondb_owner;Password=npg_TJUcOZ7nyg9z;SSL Mode=Require;Channel Binding=Require" `
+  -e "Jwt__Key=SchoolManagementSystem-Jwt-Key-2026-Strong!" `
   -e "Jwt__Issuer=SchoolManagementSystem.AuthService" `
   -e "Jwt__Audience=SchoolManagementSystem" `
   -e "Admin__UserName=admin" `
   -e "Admin__Email=admin@school.local" `
-  -e "Admin__Password=<ADMIN_PASSWORD>" `
+  -e "Admin__Password=Admin123!" `
   --name auth-service `
   arseneherlock/schoolmanagementsystem-authservice-api:latest
 ```
