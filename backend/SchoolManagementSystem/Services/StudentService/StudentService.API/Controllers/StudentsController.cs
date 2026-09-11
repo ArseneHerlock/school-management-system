@@ -1,0 +1,140 @@
+using Microsoft.AspNetCore.Mvc;
+using StudentService.Application.DTOs;
+using StudentService.Application.Exceptions;
+using StudentService.Application.Interfaces;
+
+namespace StudentService.API.Controllers;
+
+[ApiController]
+[Route("api/students")]
+public class StudentsController : ControllerBase
+{
+    private readonly IStudentService _studentService;
+    private readonly IStudentParentService _studentParentService;
+
+    public StudentsController(IStudentService studentService, IStudentParentService studentParentService)
+    {
+        _studentService = studentService;
+        _studentParentService = studentParentService;
+    }
+
+    /// <summary>
+    /// Tra cứu danh sách học sinh
+    /// </summary>
+    [HttpGet]
+    public async Task<IActionResult> GetAll([FromQuery] string? search, [FromQuery] string? lopId, [FromQuery] string? trangThai, CancellationToken cancellationToken)
+    {
+        var result = await _studentService.GetAllAsync(search, lopId, trangThai, cancellationToken);
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Tra cứu thông tin chi tiết học sinh theo ID
+    /// </summary>
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetById(string id, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var result = await _studentService.GetByIdAsync(id, cancellationToken);
+            return Ok(result);
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// Tạo mới hồ sơ học sinh
+    /// </summary>
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] CreateStudentDto dto, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var result = await _studentService.CreateAsync(dto, cancellationToken);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// Cập nhật thông tin học sinh theo ID
+    /// </summary>
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(string id, [FromBody] UpdateStudentDto dto, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var result = await _studentService.UpdateAsync(id, dto, cancellationToken);
+            return Ok(result);
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// Tra cứu danh sách phụ huynh của một học sinh
+    /// </summary>
+    [HttpGet("{studentId}/parents")]
+    public async Task<IActionResult> GetParents(string studentId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var result = await _studentParentService.GetParentsByStudentIdAsync(studentId, cancellationToken);
+            return Ok(result);
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// Liên kết học sinh với phụ huynh / người giám hộ
+    /// </summary>
+    [HttpPost("{studentId}/parents")]
+    public async Task<IActionResult> AssignParent(string studentId, [FromBody] AssignParentDto dto, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var result = await _studentParentService.AssignParentAsync(studentId, dto, cancellationToken);
+            return Ok(result);
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// Xóa liên kết giữa học sinh và phụ huynh
+    /// </summary>
+    [HttpDelete("{studentId}/parents/{parentId}")]
+    public async Task<IActionResult> RemoveParent(string studentId, string parentId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _studentParentService.RemoveParentAsync(studentId, parentId, cancellationToken);
+            return NoContent();
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
+}
