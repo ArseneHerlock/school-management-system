@@ -12,13 +12,13 @@ The Media Service handles the uploading, serving, and deletion of media files, i
 
 ### 📥 Pull Image
 
-`ash
+```bash
 docker pull arseneherlock/schoolmanagementsystem-mediaservice-api:latest
-`
+```
 
 ### ▶️ Run Service
 
-`ash
+```bash
 docker run -d -p 5200:8080 \
   -e "ConnectionStrings__MediaDb=Host=ep-silent-grass-ax8p3v6b-pooler.c-4.us-east-2.aws.neon.tech;Port=5432;Database=kindergartenDB;Username=neondb_owner;Password=npg_TJUcOZ7nyg9z;SslMode=Require;TrustServerCertificate=true" \
   -e "Jwt__Key=SchoolManagementSystem-Jwt-Key-2026-Strong!" \
@@ -27,8 +27,8 @@ docker run -d -p 5200:8080 \
   -v media_uploads:/app/uploads \
   --name media-service \
   arseneherlock/schoolmanagementsystem-mediaservice-api:latest
-`
-*(Lưu ý: Volume media_uploads được sử dụng để dữ liệu file không bị mất khi container khởi động lại).*
+```
+*(Lưu ý: Volume `media_uploads` được sử dụng để dữ liệu file không bị mất khi container khởi động lại).*
 
 ---
 
@@ -36,7 +36,6 @@ docker run -d -p 5200:8080 \
 
 | # | Method | Endpoint | Description |
 |---|--------|----------|-------------|
-| 1 | POST | /api/media/upload | Upload a new file (Requires authentication) |
-| 2 | GET  | /api/media/{id} | Get metadata and URL for a specific file |
-| 3 | DELETE| /api/media/{id} | Permanently delete a file (Requires ADMIN) |
-
+| 1 | `POST` | `/api/media/upload` | Upload a new file (Requires authentication) |
+| 2 | `GET`  | `/api/media/{id}` | Get metadata and URL for a specific file |
+| 3 | `DELETE`| `/api/media/{id}` | Permanently delete a file (Requires ADMIN) |
