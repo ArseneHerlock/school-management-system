@@ -8,8 +8,6 @@ The Media Service handles the uploading, serving, and deletion of media files, i
 
 ## 🐋 Docker
 
-> **Lưu ý:** Chức năng này sẽ được chạy bằng container từ Docker. Do đó, người sau chỉ cần pull image về chạy, không cần tải source code về máy trừ khi cần chỉnh sửa hoặc phát triển thêm tính năng.
-
 ### 📥 Pull Image
 
 ```bash
