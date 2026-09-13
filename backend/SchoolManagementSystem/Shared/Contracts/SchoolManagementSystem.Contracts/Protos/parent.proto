@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+option csharp_namespace = "SchoolManagementSystem.Contracts.Protos";
+
+package parent;
+
+service ParentProtoService {
+  rpc GetParentById (GetParentByIdRequest) returns (ParentResponse);
+  rpc GetParentsByIds (GetParentsByIdsRequest) returns (ParentListResponse);
+  rpc CheckParentExists (CheckParentExistsRequest) returns (CheckParentExistsResponse);
+}
+
+message GetParentByIdRequest {
+  string id = 1;
+}
+
+message GetParentsByIdsRequest {
+  repeated string ids = 1;
+}
+
+message CheckParentExistsRequest {
+  string id = 1;
+}
+
+message CheckParentExistsResponse {
+  bool exists = 1;
+}
+
+message ParentResponse {
+  string id = 1;
+  string ho_ten = 2;
+  string so_dien_thoai = 3;
+  string tai_khoan_id = 4;
+}
+
+message ParentListResponse {
+  repeated ParentResponse parents = 1;
+}
