@@ -1,0 +1,12 @@
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\bin\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.deps.json
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\bin\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\bin\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.pdb
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\obj\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\obj\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.AssemblyInfoInputs.cache
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\obj\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.AssemblyInfo.cs
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\obj\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.csproj.CoreCompileInputs.cache
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\obj\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.sourcelink.json
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\obj\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\obj\Debug\net8.0\refint\SchoolManagementSystem.AuthService.Domain.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\obj\Debug\net8.0\SchoolManagementSystem.AuthService.Domain.pdb
+C:\school-management-system\backend\SchoolManagementSystem\Services\AuthService\SchoolManagementSystem.AuthService.Domain\obj\Debug\net8.0\ref\SchoolManagementSystem.AuthService.Domain.dll

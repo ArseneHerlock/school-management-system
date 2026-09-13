@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NewsService.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cacaa475e0711ef72b8dbc7b1d3a247aa5f1cf86")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a29a6d633c6a8b99d17970c2d6443c6edd41b941")]
 [assembly: System.Reflection.AssemblyProductAttribute("NewsService.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NewsService.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

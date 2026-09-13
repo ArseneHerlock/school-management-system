@@ -1,9 +1,9 @@
-using NewsService.Domain.Common;
+﻿using NewsService.Domain.Common;
 using NewsService.Domain.Enums;
 
 namespace NewsService.Domain.Entities;
 
-/// <summary>Thực thể tin tức / thông báo của trường</summary>
+/// <summary>Thá»±c thá»ƒ tin tá»©c / thĂ´ng bĂ¡o cá»§a trÆ°á»ng</summary>
 public class TinTuc : Entity
 {
     public string TieuDe { get; private set; } = string.Empty;
@@ -14,7 +14,7 @@ public class TinTuc : Entity
     public DateTime? NgayCapNhat { get; private set; }
     public DateTime? NgayXuatBan { get; private set; }
 
-    /// <summary>ID nhân sự (tác giả) — tham chiếu sang AuthService</summary>
+    /// <summary>ID nhĂ¢n sá»± (tĂ¡c giáº£) â€” tham chiáº¿u sang AuthService</summary>
     public Guid NhanSuId { get; private set; }
 
     // Navigation properties
@@ -24,7 +24,7 @@ public class TinTuc : Entity
     // EF Core constructor
     private TinTuc() { }
 
-    /// <summary>Tạo tin tức mới ở trạng thái Nháp</summary>
+    /// <summary>Táº¡o tin tá»©c má»›i á»Ÿ tráº¡ng thĂ¡i NhĂ¡p</summary>
     public static TinTuc Tao(string tieuDe, string? tomTat, PhamViApDung phamVi, Guid nhanSuId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tieuDe);
@@ -39,7 +39,7 @@ public class TinTuc : Entity
         };
     }
 
-    /// <summary>Cập nhật thông tin cơ bản tin tức</summary>
+    /// <summary>Cáº­p nháº­t thĂ´ng tin cÆ¡ báº£n tin tá»©c</summary>
     public void CapNhat(string tieuDe, string? tomTat, PhamViApDung phamVi)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tieuDe);
@@ -49,11 +49,11 @@ public class TinTuc : Entity
         NgayCapNhat = DateTime.UtcNow;
     }
 
-    /// <summary>Xuất bản tin tức</summary>
+    /// <summary>Xuáº¥t báº£n tin tá»©c</summary>
     public void XuatBan()
     {
         if (TrangThai == TrangThaiTinTuc.DaXoa)
-            throw new InvalidOperationException("Không thể xuất bản tin tức đã xóa.");
+            throw new InvalidOperationException("KhĂ´ng thá»ƒ xuáº¥t báº£n tin tá»©c Ä‘Ă£ xĂ³a.");
         TrangThai = TrangThaiTinTuc.DaXuatBan;
         NgayXuatBan = DateTime.UtcNow;
     }
@@ -70,8 +70,5 @@ public class TinTuc : Entity
         ArgumentNullException.ThrowIfNull(chiTiet);
         ChiTiet = chiTiet;
     }
-
-    {
-        ArgumentNullException.ThrowIfNull(media);
-    }
 }
+

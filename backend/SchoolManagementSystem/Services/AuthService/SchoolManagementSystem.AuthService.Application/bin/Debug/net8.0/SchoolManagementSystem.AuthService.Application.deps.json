@@ -1,0 +1,36 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "SchoolManagementSystem.AuthService.Application/1.0.0": {
+        "dependencies": {
+          "SchoolManagementSystem.AuthService.Domain": "1.0.0"
+        },
+        "runtime": {
+          "SchoolManagementSystem.AuthService.Application.dll": {}
+        }
+      },
+      "SchoolManagementSystem.AuthService.Domain/1.0.0": {
+        "runtime": {
+          "SchoolManagementSystem.AuthService.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "SchoolManagementSystem.AuthService.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SchoolManagementSystem.AuthService.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
