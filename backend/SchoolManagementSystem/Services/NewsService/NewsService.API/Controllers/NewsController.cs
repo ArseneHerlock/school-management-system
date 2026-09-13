@@ -57,7 +57,7 @@ public class NewsController : ControllerBase
 
     /// <summary>Tao tin tuc moi (chi Nhan su / Admin)</summary>
     [HttpPost]
-    [Authorize(Roles = "Administrator,NhanSu")]
+    [Authorize(Roles = "ADMIN,NhanSu")]
     [ProducesResponseType(typeof(TinTucDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<TinTucDto>> Tao(
@@ -78,7 +78,7 @@ public class NewsController : ControllerBase
 
     /// <summary>Cap nhat tin tuc (chi Nhan su / Admin)</summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Roles = "Administrator,NhanSu")]
+    [Authorize(Roles = "ADMIN,NhanSu")]
     [ProducesResponseType(typeof(TinTucDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<TinTucDto>> CapNhat(
@@ -92,7 +92,7 @@ public class NewsController : ControllerBase
 
     /// <summary>Xoa mem tin tuc (chi Admin)</summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Roles = "Administrator")]
+    [Authorize(Roles = "ADMIN")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Xoa(Guid id, CancellationToken ct = default)
