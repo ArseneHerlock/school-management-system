@@ -1,9 +1,5 @@
 <Solution>
   <Project Path="Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj" />
-  <Project Path="Services/ParentService/ParentService.Domain/ParentService.Domain.csproj" />
-  <Project Path="Services/ParentService/ParentService.Application/ParentService.Application.csproj" />
-  <Project Path="Services/ParentService/ParentService.Infrastructure/ParentService.Infrastructure.csproj" />
-  <Project Path="Services/ParentService/ParentService.API/ParentService.API.csproj" />
   <Project Path="Services/StudentService/StudentService.Domain/StudentService.Domain.csproj" />
   <Project Path="Services/StudentService/StudentService.Application/StudentService.Application.csproj" />
   <Project Path="Services/StudentService/StudentService.Infrastructure/StudentService.Infrastructure.csproj" />
