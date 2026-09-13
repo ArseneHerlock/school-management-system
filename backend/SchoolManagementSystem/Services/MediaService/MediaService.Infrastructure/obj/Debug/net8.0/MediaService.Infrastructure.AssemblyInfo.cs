@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MediaService.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d0da77ce62fb81dfc74becbb4dd1e2b22bf4ef43")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d4bfc563463e6199f9fa42a0b44b3fe8e20ac260")]
 [assembly: System.Reflection.AssemblyProductAttribute("MediaService.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MediaService.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
