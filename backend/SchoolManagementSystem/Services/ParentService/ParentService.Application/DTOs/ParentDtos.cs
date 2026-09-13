@@ -1,4 +1,4 @@
-namespace StudentService.Application.DTOs;
+namespace ParentService.Application.DTOs;
 
 public class ParentDto
 {

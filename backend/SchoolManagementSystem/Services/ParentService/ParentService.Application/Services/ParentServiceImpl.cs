@@ -1,16 +1,16 @@
 using Microsoft.EntityFrameworkCore;
-using StudentService.Application.DTOs;
-using StudentService.Application.Exceptions;
-using StudentService.Application.Interfaces;
-using StudentService.Domain.Entities;
+using ParentService.Application.DTOs;
+using ParentService.Application.Exceptions;
+using ParentService.Application.Interfaces;
+using ParentService.Domain.Entities;
 
-namespace StudentService.Application.Services;
+namespace ParentService.Application.Services;
 
 public class ParentServiceImpl : IParentService
 {
-    private readonly IStudentDbContext _context;
+    private readonly IParentDbContext _context;
 
-    public ParentServiceImpl(IStudentDbContext context)
+    public ParentServiceImpl(IParentDbContext context)
     {
         _context = context;
     }

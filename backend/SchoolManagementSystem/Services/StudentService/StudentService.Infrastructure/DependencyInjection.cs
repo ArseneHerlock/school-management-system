@@ -1,8 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SchoolManagementSystem.Contracts.Protos;
 using StudentService.Application.Interfaces;
 using StudentService.Infrastructure.Data;
+using StudentService.Infrastructure.GrpcClients;
 
 namespace StudentService.Infrastructure;
 
@@ -26,6 +28,15 @@ public static class DependencyInjection
         }
 
         services.AddScoped<IStudentDbContext>(provider => provider.GetRequiredService<StudentDbContext>());
+
+        // Register gRPC Client for ParentService
+        var parentServiceUrl = configuration["GrpcSettings:ParentServiceUrl"] ?? "http://localhost:5051";
+        services.AddGrpcClient<ParentProtoService.ParentProtoServiceClient>(options =>
+        {
+            options.Address = new Uri(parentServiceUrl);
+        });
+
+        services.AddScoped<IParentGrpcClient, ParentGrpcClient>();
 
         return services;
     }

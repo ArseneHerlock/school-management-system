@@ -9,10 +9,12 @@ namespace StudentService.Application.Services;
 public class StudentParentServiceImpl : IStudentParentService
 {
     private readonly IStudentDbContext _context;
+    private readonly IParentGrpcClient _parentGrpcClient;
 
-    public StudentParentServiceImpl(IStudentDbContext context)
+    public StudentParentServiceImpl(IStudentDbContext context, IParentGrpcClient parentGrpcClient)
     {
         _context = context;
+        _parentGrpcClient = parentGrpcClient;
     }
 
     public async Task<IEnumerable<ParentOfStudentDto>> GetParentsByStudentIdAsync(string studentId, CancellationToken cancellationToken = default)
@@ -23,35 +25,46 @@ public class StudentParentServiceImpl : IStudentParentService
             throw new NotFoundException(nameof(HocSinh), studentId);
         }
 
-        var relations = await _context.PhuHuynh_HocSinhs
+        var relations = await _context.HocSinh_PhuHuynhs
             .AsNoTracking()
-            .Include(r => r.PhuHuynh)
             .Where(r => r.HocSinhId == studentId)
             .OrderByDescending(r => r.LaLienHeChinh)
             .ThenByDescending(r => r.CreatedAt)
             .ToListAsync(cancellationToken);
 
-        return relations.Select(r => new ParentOfStudentDto
+        if (!relations.Any())
         {
-            ParentId = r.PhuHuynhId,
-            HoTen = r.PhuHuynh.HoTen,
-            SoDienThoai = r.PhuHuynh.SoDienThoai,
-            TaiKhoanId = r.PhuHuynh.TaiKhoanId,
-            QuanHe = r.QuanHe,
-            LaLienHeChinh = r.LaLienHeChinh,
-            LinkedAt = r.CreatedAt
+            return Enumerable.Empty<ParentOfStudentDto>();
+        }
+
+        var parentIds = relations.Select(r => r.PhuHuynhId).Distinct();
+        var parentDict = await _parentGrpcClient.GetParentsByIdsAsync(parentIds, cancellationToken);
+
+        return relations.Select(r =>
+        {
+            parentDict.TryGetValue(r.PhuHuynhId, out var parentInfo);
+            return new ParentOfStudentDto
+            {
+                ParentId = r.PhuHuynhId,
+                HoTen = parentInfo?.HoTen ?? "N/A",
+                SoDienThoai = parentInfo?.SoDienThoai ?? "N/A",
+                TaiKhoanId = parentInfo?.TaiKhoanId,
+                QuanHe = r.QuanHe,
+                LaLienHeChinh = r.LaLienHeChinh,
+                LinkedAt = r.CreatedAt
+            };
         });
     }
 
     public async Task<IEnumerable<StudentOfParentDto>> GetStudentsByParentIdAsync(string parentId, CancellationToken cancellationToken = default)
     {
-        var parentExists = await _context.PhuHuynhs.AnyAsync(p => p.Id == parentId, cancellationToken);
+        var parentExists = await _parentGrpcClient.CheckParentExistsAsync(parentId, cancellationToken);
         if (!parentExists)
         {
-            throw new NotFoundException(nameof(PhuHuynh), parentId);
+            throw new NotFoundException($"Không tìm thấy phụ huynh với mã {parentId}.");
         }
 
-        var relations = await _context.PhuHuynh_HocSinhs
+        var relations = await _context.HocSinh_PhuHuynhs
             .AsNoTracking()
             .Include(r => r.HocSinh)
             .Where(r => r.PhuHuynhId == parentId)
@@ -81,16 +94,16 @@ public class StudentParentServiceImpl : IStudentParentService
             throw new NotFoundException(nameof(HocSinh), studentId);
         }
 
-        var parent = await _context.PhuHuynhs.FirstOrDefaultAsync(p => p.Id == dto.ParentId, cancellationToken);
+        var parent = await _parentGrpcClient.GetParentByIdAsync(dto.ParentId, cancellationToken);
         if (parent == null)
         {
-            throw new NotFoundException(nameof(PhuHuynh), dto.ParentId);
+            throw new NotFoundException($"Không tìm thấy phụ huynh với mã {dto.ParentId}.");
         }
 
         // Nếu đặt làm liên hệ chính, bỏ cờ liên hệ chính của các phụ huynh khác thuộc học sinh này
         if (dto.LaLienHeChinh)
         {
-            var otherLinks = await _context.PhuHuynh_HocSinhs
+            var otherLinks = await _context.HocSinh_PhuHuynhs
                 .Where(r => r.HocSinhId == studentId && r.PhuHuynhId != dto.ParentId && r.LaLienHeChinh)
                 .ToListAsync(cancellationToken);
 
@@ -100,7 +113,7 @@ public class StudentParentServiceImpl : IStudentParentService
             }
         }
 
-        var existingRelation = await _context.PhuHuynh_HocSinhs
+        var existingRelation = await _context.HocSinh_PhuHuynhs
             .FirstOrDefaultAsync(r => r.HocSinhId == studentId && r.PhuHuynhId == dto.ParentId, cancellationToken);
 
         if (existingRelation != null)
@@ -110,7 +123,7 @@ public class StudentParentServiceImpl : IStudentParentService
         }
         else
         {
-            existingRelation = new PhuHuynh_HocSinh
+            existingRelation = new HocSinh_PhuHuynh
             {
                 Id = Guid.NewGuid().ToString(),
                 HocSinhId = studentId,
@@ -119,7 +132,7 @@ public class StudentParentServiceImpl : IStudentParentService
                 LaLienHeChinh = dto.LaLienHeChinh,
                 CreatedAt = DateTime.UtcNow
             };
-            _context.PhuHuynh_HocSinhs.Add(existingRelation);
+            _context.HocSinh_PhuHuynhs.Add(existingRelation);
         }
 
         await _context.SaveChangesAsync(cancellationToken);
@@ -138,7 +151,7 @@ public class StudentParentServiceImpl : IStudentParentService
 
     public async Task RemoveParentAsync(string studentId, string parentId, CancellationToken cancellationToken = default)
     {
-        var relation = await _context.PhuHuynh_HocSinhs
+        var relation = await _context.HocSinh_PhuHuynhs
             .FirstOrDefaultAsync(r => r.HocSinhId == studentId && r.PhuHuynhId == parentId, cancellationToken);
 
         if (relation == null)
@@ -146,7 +159,7 @@ public class StudentParentServiceImpl : IStudentParentService
             throw new NotFoundException($"Không tìm thấy liên kết giữa học sinh ({studentId}) và phụ huynh ({parentId}).");
         }
 
-        _context.PhuHuynh_HocSinhs.Remove(relation);
+        _context.HocSinh_PhuHuynhs.Remove(relation);
         await _context.SaveChangesAsync(cancellationToken);
     }
 }

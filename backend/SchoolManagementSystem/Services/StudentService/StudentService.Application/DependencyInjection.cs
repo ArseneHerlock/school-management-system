@@ -9,7 +9,6 @@ public static class DependencyInjection
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
         services.AddScoped<IStudentService, StudentServiceImpl>();
-        services.AddScoped<IParentService, ParentServiceImpl>();
         services.AddScoped<IStudentParentService, StudentParentServiceImpl>();
 
         return services;

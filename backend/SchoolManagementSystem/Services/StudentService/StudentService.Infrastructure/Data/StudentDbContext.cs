@@ -13,9 +13,7 @@ public class StudentDbContext : DbContext, IStudentDbContext
 
     public DbSet<HocSinh> HocSinhs => Set<HocSinh>();
 
-    public DbSet<PhuHuynh> PhuHuynhs => Set<PhuHuynh>();
-
-    public DbSet<PhuHuynh_HocSinh> PhuHuynh_HocSinhs => Set<PhuHuynh_HocSinh>();
+    public DbSet<HocSinh_PhuHuynh> HocSinh_PhuHuynhs => Set<HocSinh_PhuHuynh>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

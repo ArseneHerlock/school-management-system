@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using StudentService.Domain.Entities;
+using ParentService.Domain.Entities;
 
-namespace StudentService.Infrastructure.Data.EntityConfigurations;
+namespace ParentService.Infrastructure.Data.EntityConfigurations;
 
 public class PhuHuynhConfiguration : IEntityTypeConfiguration<PhuHuynh>
 {

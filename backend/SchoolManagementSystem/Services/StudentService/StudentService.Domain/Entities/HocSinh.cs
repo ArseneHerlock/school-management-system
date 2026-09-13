@@ -20,6 +20,6 @@ public class HocSinh
 
     public DateTime? UpdatedAt { get; set; }
 
-    // Navigation property
-    public virtual ICollection<PhuHuynh_HocSinh> PhuHuynh_HocSinhs { get; set; } = new List<PhuHuynh_HocSinh>();
+    // Navigation property - Bảng liên kết phụ huynh thuộc StudentService
+    public virtual ICollection<HocSinh_PhuHuynh> PhuHuynhLienKets { get; set; } = new List<HocSinh_PhuHuynh>();
 }

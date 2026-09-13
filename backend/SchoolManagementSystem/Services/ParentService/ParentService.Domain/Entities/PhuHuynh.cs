@@ -1,4 +1,4 @@
-namespace StudentService.Domain.Entities;
+namespace ParentService.Domain.Entities;
 
 public class PhuHuynh
 {
@@ -13,7 +13,4 @@ public class PhuHuynh
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public DateTime? UpdatedAt { get; set; }
-
-    // Navigation property
-    public virtual ICollection<PhuHuynh_HocSinh> PhuHuynh_HocSinhs { get; set; } = new List<PhuHuynh_HocSinh>();
 }

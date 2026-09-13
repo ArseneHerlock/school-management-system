@@ -6,8 +6,7 @@ namespace StudentService.Application.Interfaces;
 public interface IStudentDbContext
 {
     DbSet<HocSinh> HocSinhs { get; }
-    DbSet<PhuHuynh> PhuHuynhs { get; }
-    DbSet<PhuHuynh_HocSinh> PhuHuynh_HocSinhs { get; }
+    DbSet<HocSinh_PhuHuynh> HocSinh_PhuHuynhs { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

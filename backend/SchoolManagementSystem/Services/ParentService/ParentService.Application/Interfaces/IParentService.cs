@@ -1,6 +1,6 @@
-using StudentService.Application.DTOs;
+using ParentService.Application.DTOs;
 
-namespace StudentService.Application.Interfaces;
+namespace ParentService.Application.Interfaces;
 
 public interface IParentService
 {

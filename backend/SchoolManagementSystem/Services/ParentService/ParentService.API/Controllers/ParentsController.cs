@@ -1,21 +1,19 @@
 using Microsoft.AspNetCore.Mvc;
-using StudentService.Application.DTOs;
-using StudentService.Application.Exceptions;
-using StudentService.Application.Interfaces;
+using ParentService.Application.DTOs;
+using ParentService.Application.Exceptions;
+using ParentService.Application.Interfaces;
 
-namespace StudentService.API.Controllers;
+namespace ParentService.API.Controllers;
 
 [ApiController]
 [Route("api/parents")]
 public class ParentsController : ControllerBase
 {
     private readonly IParentService _parentService;
-    private readonly IStudentParentService _studentParentService;
 
-    public ParentsController(IParentService parentService, IStudentParentService studentParentService)
+    public ParentsController(IParentService parentService)
     {
         _parentService = parentService;
-        _studentParentService = studentParentService;
     }
 
     /// <summary>
@@ -80,23 +78,6 @@ public class ParentsController : ControllerBase
         catch (ValidationException ex)
         {
             return BadRequest(new { message = ex.Message });
-        }
-    }
-
-    /// <summary>
-    /// Tra cứu danh sách học sinh thuộc một phụ huynh
-    /// </summary>
-    [HttpGet("{parentId}/students")]
-    public async Task<IActionResult> GetStudents(string parentId, CancellationToken cancellationToken)
-    {
-        try
-        {
-            var result = await _studentParentService.GetStudentsByParentIdAsync(parentId, cancellationToken);
-            return Ok(result);
-        }
-        catch (NotFoundException ex)
-        {
-            return NotFound(new { message = ex.Message });
         }
     }
 }
