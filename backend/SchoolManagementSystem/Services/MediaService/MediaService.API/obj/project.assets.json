@@ -1131,14 +1131,18 @@
           "AutoMapper": "12.0.1",
           "AutoMapper.Extensions.Microsoft.DependencyInjection": "12.0.1",
           "MediaService.Domain": "1.0.0",
-          "MediatR": "12.2.0"
+          "MediatR": "12.2.0",
+          "Microsoft.EntityFrameworkCore": "8.0.10"
         },
         "compile": {
           "bin/placeholder/MediaService.Application.dll": {}
         },
         "runtime": {
           "bin/placeholder/MediaService.Application.dll": {}
-        }
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       },
       "MediaService.Domain/1.0.0": {
         "type": "project",
