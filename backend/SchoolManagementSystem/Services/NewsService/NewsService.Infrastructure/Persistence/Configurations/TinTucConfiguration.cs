@@ -36,15 +36,6 @@ public class TinTucConfiguration : IEntityTypeConfiguration<TinTuc>
             .HasForeignKey<ChiTietTinTuc>(c => c.TinTucId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // 1-N relationship with Media (using backing field)
-        builder.HasMany(t => t.DanhSachMedia)
-            .WithOne()
-            .HasForeignKey(m => m.TinTucId)
-            .OnDelete(DeleteBehavior.Cascade);
-
-        builder.Navigation(t => t.DanhSachMedia)
-            .UsePropertyAccessMode(PropertyAccessMode.Field);
-
         // Soft delete filter
         builder.HasQueryFilter(t => t.TrangThai != TrangThaiTinTuc.DaXoa);
     }

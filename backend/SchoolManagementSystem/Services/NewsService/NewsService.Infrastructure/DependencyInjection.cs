@@ -5,7 +5,6 @@ using NewsService.Application.Interfaces;
 using NewsService.Domain.Interfaces.Repositories;
 using NewsService.Infrastructure.Persistence;
 using NewsService.Infrastructure.Persistence.Repositories;
-using NewsService.Infrastructure.Storage;
 
 namespace NewsService.Infrastructure;
 
@@ -23,13 +22,9 @@ public static class DependencyInjection
 
         // Repositories
         services.AddScoped<ITinTucRepository, TinTucRepository>();
-        services.AddScoped<IMediaRepository, MediaRepository>();
 
         // Unit of Work
         services.AddScoped<IUnitOfWork, UnitOfWork>();
-
-        // File Storage
-        services.AddScoped<IFileStorageService, LocalFileStorageService>();
 
         return services;
     }

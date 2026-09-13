@@ -19,7 +19,6 @@ public class TinTucRepository : ITinTucRepository
         return await _context.TinTucs
             .IgnoreQueryFilters()          // bao gom ca ban nhap va da xoa
             .Include(t => t.ChiTiet)
-            .Include(t => t.DanhSachMedia)
             .FirstOrDefaultAsync(t => t.Id == id, ct);
     }
 
@@ -31,7 +30,6 @@ public class TinTucRepository : ITinTucRepository
         CancellationToken ct = default)
     {
         var query = _context.TinTucs
-            .Include(t => t.DanhSachMedia)
             .AsNoTracking()
             .AsQueryable();
 

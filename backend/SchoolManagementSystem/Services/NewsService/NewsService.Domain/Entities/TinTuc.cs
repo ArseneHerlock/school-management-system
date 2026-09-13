@@ -20,8 +20,6 @@ public class TinTuc : Entity
     // Navigation properties
     public ChiTietTinTuc? ChiTiet { get; private set; }
 
-    private readonly List<Media> _danhSachMedia = new();
-    public IReadOnlyCollection<Media> DanhSachMedia => _danhSachMedia.AsReadOnly();
 
     // EF Core constructor
     private TinTuc() { }
@@ -73,9 +71,7 @@ public class TinTuc : Entity
         ChiTiet = chiTiet;
     }
 
-    public void ThemMedia(Media media)
     {
         ArgumentNullException.ThrowIfNull(media);
-        _danhSachMedia.Add(media);
     }
 }

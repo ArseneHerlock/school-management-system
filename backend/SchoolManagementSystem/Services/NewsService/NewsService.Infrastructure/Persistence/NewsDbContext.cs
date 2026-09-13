@@ -9,7 +9,6 @@ public class NewsDbContext : DbContext
 
     public DbSet<TinTuc> TinTucs => Set<TinTuc>();
     public DbSet<ChiTietTinTuc> ChiTietTinTucs => Set<ChiTietTinTuc>();
-    public DbSet<Media> Medias => Set<Media>();
     public DbSet<NhanSu> NhanSus => Set<NhanSu>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

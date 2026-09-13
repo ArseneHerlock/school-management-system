@@ -9,15 +9,8 @@ public class TinTucMappingProfile : Profile
     public TinTucMappingProfile()
     {
         CreateMap<TinTuc, TinTucDto>()
-            .ForMember(d => d.NoiDung,
-                opt => opt.MapFrom(s => s.ChiTiet != null ? s.ChiTiet.NoiDung : null))
-            .ForMember(d => d.DanhSachMedia,
-                opt => opt.MapFrom(s => s.DanhSachMedia));
+            .ForMember(d => d.NoiDung, opt => opt.MapFrom(s => s.ChiTiet != null ? s.ChiTiet.NoiDung : null));
 
-        CreateMap<TinTuc, TinTucSummaryDto>()
-            .ForMember(d => d.SoLuongMedia,
-                opt => opt.MapFrom(s => s.DanhSachMedia.Count));
-
-        CreateMap<Media, MediaDto>();
+        CreateMap<TinTuc, TinTucSummaryDto>();
     }
 }

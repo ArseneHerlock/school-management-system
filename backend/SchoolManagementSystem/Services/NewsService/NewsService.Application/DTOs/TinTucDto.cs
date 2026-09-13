@@ -14,5 +14,4 @@ public record TinTucDto
     public DateTime? NgayXuatBan { get; init; }
     public Guid NhanSuId { get; init; }
     public string? NoiDung { get; init; }
-    public IReadOnlyList<MediaDto> DanhSachMedia { get; init; } = Array.Empty<MediaDto>();
 }

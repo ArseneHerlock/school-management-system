@@ -12,5 +12,4 @@ public record TinTucSummaryDto
     public DateTime NgayTao { get; init; }
     public DateTime? NgayXuatBan { get; init; }
     public Guid NhanSuId { get; init; }
-    public int SoLuongMedia { get; init; }
 }
