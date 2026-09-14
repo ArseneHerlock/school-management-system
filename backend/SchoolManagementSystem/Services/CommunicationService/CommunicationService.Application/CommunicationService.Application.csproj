@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CommunicationService.Domain\CommunicationService.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

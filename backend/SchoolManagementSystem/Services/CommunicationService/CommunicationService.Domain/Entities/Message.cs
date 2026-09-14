@@ -10,7 +10,7 @@ namespace CommunicationService.Domain.Entities
         public Guid MessageId { get; set; }
         public Guid MessageConversationId { get; set; }
         public Guid SenderUserId { get; set; }
-        public Guid ReceiverUserId { get; set; }
+
         public string MessageContent { get; set; } = string.Empty;
         public MessageType MessageType { get; set; }
         public DateTimeOffset MessageSentAt { get; set; }

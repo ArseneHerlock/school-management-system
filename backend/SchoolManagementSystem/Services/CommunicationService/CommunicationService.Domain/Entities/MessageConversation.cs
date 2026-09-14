@@ -11,10 +11,10 @@ namespace CommunicationService.Domain.Entities
         public Guid UserAId { get; set; }
         public Guid UserBId { get; set; }
 
-        public DateTime ConversationCreatedAt { get; set; }
+        public DateTimeOffset ConversationCreatedAt { get; set; }
         public DateTimeOffset? LastMessageSentAt { get; set; }
 
-     
+
 
         public ICollection<Message> Messages { get; set; } = new List<Message>();
 

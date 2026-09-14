@@ -3,12 +3,124 @@
   "WorkspaceRootPath": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CAE97ECF-2B15-4A96-A379-B7A670CD25EB}|Shared\\Contracts\\SchoolManagementSystem.Contracts\\SchoolManagementSystem.Contracts.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\shared\\contracts\\schoolmanagementsystem.contracts\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CAE97ECF-2B15-4A96-A379-B7A670CD25EB}|Shared\\Contracts\\SchoolManagementSystem.Contracts\\SchoolManagementSystem.Contracts.csproj|solutionrelative:shared\\contracts\\schoolmanagementsystem.contracts\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.infrastructure\\migrations\\20260914054312_removereceiveruserid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|solutionrelative:services\\communicationservice\\communicationservice.infrastructure\\migrations\\20260914054312_removereceiveruserid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7188966-3664-492D-BC3B-546FB8D17D7A}|Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\SchoolManagementSystem.BuildingBlocks.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\shared\\buildingblocks\\schoolmanagementsystem.buildingblocks\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7188966-3664-492D-BC3B-546FB8D17D7A}|Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\SchoolManagementSystem.BuildingBlocks.csproj|solutionrelative:shared\\buildingblocks\\schoolmanagementsystem.buildingblocks\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{42CA2EE6-AFA9-2AA2-AA85-9B2376FE3F3C}|Services\\CommunicationService\\CommunicationService.Domain\\CommunicationService.Domain.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.domain\\entities\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42CA2EE6-AFA9-2AA2-AA85-9B2376FE3F3C}|Services\\CommunicationService\\CommunicationService.Domain\\CommunicationService.Domain.csproj|solutionrelative:services\\communicationservice\\communicationservice.domain\\entities\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|solutionrelative:services\\communicationservice\\communicationservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914052723_FixCommunicationNullableFields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914052723_FixCommunicationNullableFields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.infrastructure\\configurations\\messageconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|solutionrelative:services\\communicationservice\\communicationservice.infrastructure\\configurations\\messageconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.infrastructure\\configurations\\messageconversationconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|solutionrelative:services\\communicationservice\\communicationservice.infrastructure\\configurations\\messageconversationconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42CA2EE6-AFA9-2AA2-AA85-9B2376FE3F3C}|Services\\CommunicationService\\CommunicationService.Domain\\CommunicationService.Domain.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.domain\\entities\\messageconversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42CA2EE6-AFA9-2AA2-AA85-9B2376FE3F3C}|Services\\CommunicationService\\CommunicationService.Domain\\CommunicationService.Domain.csproj|solutionrelative:services\\communicationservice\\communicationservice.domain\\entities\\messageconversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.api\\controllers\\messagescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|solutionrelative:services\\communicationservice\\communicationservice.api\\controllers\\messagescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.api\\controllers\\conversationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|solutionrelative:services\\communicationservice\\communicationservice.api\\controllers\\conversationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.api\\communicationservice.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|solutionrelative:services\\communicationservice\\communicationservice.api\\communicationservice.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.infrastructure\\dependencyinjection\\applicationserviceregistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|solutionrelative:services\\communicationservice\\communicationservice.infrastructure\\dependencyinjection\\applicationserviceregistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.infrastructure\\dependencyinjection\\infrastructureserviceregistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|solutionrelative:services\\communicationservice\\communicationservice.infrastructure\\dependencyinjection\\infrastructureserviceregistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\messages\\getmessages\\getmessageshandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\messages\\getmessages\\getmessageshandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.infrastructure\\persistence\\repositories\\messagerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|solutionrelative:services\\communicationservice\\communicationservice.infrastructure\\persistence\\repositories\\messagerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\messages\\getmessages\\getmessagesquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\messages\\getmessages\\getmessagesquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\messages\\sendmessage\\sendmessagehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\messages\\sendmessage\\sendmessagehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\interfaces\\imessagerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\interfaces\\imessagerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\messages\\sendmessage\\sendmessagecommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\messages\\sendmessage\\sendmessagecommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\conversations\\createconversation\\createconversationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\conversations\\createconversation\\createconversationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.infrastructure\\persistence\\communicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|solutionrelative:services\\communicationservice\\communicationservice.infrastructure\\persistence\\communicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.infrastructure\\persistence\\repositories\\messageconversationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|solutionrelative:services\\communicationservice\\communicationservice.infrastructure\\persistence\\repositories\\messageconversationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\conversations\\getconversation\\getconversationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\conversations\\getconversation\\getconversationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\conversations\\getconversation\\getconversationquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\conversations\\getconversation\\getconversationquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\interfaces\\imessageconversationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\interfaces\\imessageconversationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\conversations\\createconversation\\createconversationcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\conversations\\createconversation\\createconversationcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.application\\communicationservice.application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{403EDA38-3F7F-F61C-0009-3FB654ECEE76}|Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj|solutionrelative:services\\communicationservice\\communicationservice.application\\communicationservice.application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914031712_InitialCommunication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914031712_InitialCommunication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.api\\communicationservice.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|solutionrelative:services\\communicationservice\\communicationservice.api\\communicationservice.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F0B92662-E0F9-F434-4200-C89A8A763EFC}|Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj|solutionrelative:services\\communicationservice\\communicationservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\communicationservice\\communicationservice.infrastructure\\communicationservice.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{8061E423-F95A-3DBC-DF35-78A1B45C065A}|Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj|solutionrelative:services\\communicationservice\\communicationservice.infrastructure\\communicationservice.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -23,27 +135,391 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "RelativeDocumentMoniker": "Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "RelativeToolTip": "Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "20260914054312_RemoveReceiverUserId.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914054312_RemoveReceiverUserId.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914054312_RemoveReceiverUserId.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914054312_RemoveReceiverUserId.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914054312_RemoveReceiverUserId.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABIAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-07T04:55:09.446Z",
+              "WhenOpened": "2026-09-14T05:43:12.983Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20260914052723_FixCommunicationNullableFields.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914052723_FixCommunicationNullableFields.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914052723_FixCommunicationNullableFields.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914052723_FixCommunicationNullableFields.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914052723_FixCommunicationNullableFields.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T05:27:24.235Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MessageConversationConfiguration.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Configurations\\MessageConversationConfiguration.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Configurations\\MessageConversationConfiguration.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Configurations\\MessageConversationConfiguration.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Configurations\\MessageConversationConfiguration.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAkwBcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T05:24:00.457Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MessagesController.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\Controllers\\MessagesController.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.API\\Controllers\\MessagesController.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\Controllers\\MessagesController.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.API\\Controllers\\MessagesController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAswDEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T05:07:03.868Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\Program.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.API\\Program.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\Program.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.API\\Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:08:21.961Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "RelativeDocumentMoniker": "Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "RelativeToolTip": "Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
+              "Title": "Message.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Domain\\Entities\\Message.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Domain\\Entities\\Message.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Domain\\Entities\\Message.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Domain\\Entities\\Message.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA8wAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T02:35:04.796Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MessageConfiguration.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Configurations\\MessageConfiguration.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Configurations\\MessageConfiguration.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Configurations\\MessageConfiguration.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Configurations\\MessageConfiguration.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA7wBAAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T02:12:26.443Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ConversationsController.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\Controllers\\ConversationsController.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.API\\Controllers\\ConversationsController.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\Controllers\\ConversationsController.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.API\\Controllers\\ConversationsController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAUwCIAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T04:59:07.974Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MessageConversation.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Domain\\Entities\\MessageConversation.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Domain\\Entities\\MessageConversation.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Domain\\Entities\\MessageConversation.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Domain\\Entities\\MessageConversation.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwA4AAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T04:28:18.849Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CommunicationService.API.http",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.http",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.http",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.http",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-09-14T04:51:04.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ApplicationServiceRegistration.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\DependencyInjection\\ApplicationServiceRegistration.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\DependencyInjection\\ApplicationServiceRegistration.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\DependencyInjection\\ApplicationServiceRegistration.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\DependencyInjection\\ApplicationServiceRegistration.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T04:48:03.682Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MessageRepository.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\Repositories\\MessageRepository.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\Repositories\\MessageRepository.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\Repositories\\MessageRepository.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\Repositories\\MessageRepository.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAnwBcAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T04:22:42.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "GetMessagesQuery.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Messages\\GetMessages\\GetMessagesQuery.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Messages\\GetMessages\\GetMessagesQuery.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Messages\\GetMessages\\GetMessagesQuery.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Messages\\GetMessages\\GetMessagesQuery.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:32:42.606Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "SendMessageHandler.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Messages\\SendMessage\\SendMessageHandler.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Messages\\SendMessage\\SendMessageHandler.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Messages\\SendMessage\\SendMessageHandler.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Messages\\SendMessage\\SendMessageHandler.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAjwA0AAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:31:58.174Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "GetMessagesHandler.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Messages\\GetMessages\\GetMessagesHandler.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Messages\\GetMessages\\GetMessagesHandler.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Messages\\GetMessages\\GetMessagesHandler.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Messages\\GetMessages\\GetMessagesHandler.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAADwvxkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:32:28.524Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "InfrastructureServiceRegistration.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\DependencyInjection\\InfrastructureServiceRegistration.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\DependencyInjection\\InfrastructureServiceRegistration.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\DependencyInjection\\InfrastructureServiceRegistration.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\DependencyInjection\\InfrastructureServiceRegistration.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAABEAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:00:02.517Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "IMessageRepository.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Interfaces\\IMessageRepository.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Interfaces\\IMessageRepository.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Interfaces\\IMessageRepository.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Interfaces\\IMessageRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAB/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T04:21:17.355Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "SendMessageCommand.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Messages\\SendMessage\\SendMessageCommand.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Messages\\SendMessage\\SendMessageCommand.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Messages\\SendMessage\\SendMessageCommand.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Messages\\SendMessage\\SendMessageCommand.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA8AAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:31:50.563Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CreateConversationHandler.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Conversations\\CreateConversation\\CreateConversationHandler.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Conversations\\CreateConversation\\CreateConversationHandler.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Conversations\\CreateConversation\\CreateConversationHandler.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Conversations\\CreateConversation\\CreateConversationHandler.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAA1wBsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T04:00:17.949Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "GetConversationHandler.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Conversations\\GetConversation\\GetConversationHandler.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Conversations\\GetConversation\\GetConversationHandler.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Conversations\\GetConversation\\GetConversationHandler.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Conversations\\GetConversation\\GetConversationHandler.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAADwvxEAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:30:56.06Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "GetConversationQuery.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Conversations\\GetConversation\\GetConversationQuery.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Conversations\\GetConversation\\GetConversationQuery.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Conversations\\GetConversation\\GetConversationQuery.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Conversations\\GetConversation\\GetConversationQuery.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:30:47.5Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "MessageConversationRepository.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\Repositories\\MessageConversationRepository.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\Repositories\\MessageConversationRepository.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\Repositories\\MessageConversationRepository.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\Repositories\\MessageConversationRepository.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAA1wBcAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:52:34.101Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CommunicationDbContext.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\CommunicationDbContext.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\CommunicationDbContext.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\CommunicationDbContext.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Persistence\\CommunicationDbContext.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAQwBMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T02:42:50.616Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "IMessageConversationRepository.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Interfaces\\IMessageConversationRepository.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Interfaces\\IMessageConversationRepository.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Interfaces\\IMessageConversationRepository.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Interfaces\\IMessageConversationRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:37:11.995Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "CreateConversationCommand.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Conversations\\CreateConversation\\CreateConversationCommand.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\Conversations\\CreateConversation\\CreateConversationCommand.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\Conversations\\CreateConversation\\CreateConversationCommand.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\Conversations\\CreateConversation\\CreateConversationCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-14T03:27:43.809Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "CommunicationService.Application",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Application\\CommunicationService.Application.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-09-14T03:25:12.124Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "20260914031712_InitialCommunication.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914031712_InitialCommunication.cs",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914031712_InitialCommunication.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914031712_InitialCommunication.cs",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\Migrations\\20260914031712_InitialCommunication.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-07T04:42:48.451Z",
+              "WhenOpened": "2026-09-14T03:17:12.828Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "CommunicationService.API",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.API\\CommunicationService.API.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-09-14T03:08:49.035Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\appsettings.json",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.API\\appsettings.json",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.API\\appsettings.json",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-09-14T03:04:58.546Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "CommunicationService.Infrastructure",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj",
+              "RelativeDocumentMoniker": "Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj",
+              "RelativeToolTip": "Services\\CommunicationService\\CommunicationService.Infrastructure\\CommunicationService.Infrastructure.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-09-14T02:37:48.527Z",
               "EditorCaption": ""
             }
           ]
