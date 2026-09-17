@@ -1,12 +1,17 @@
 ﻿using CommunicationService.Application.Messages.GetMessages;
 using CommunicationService.Application.Messages.SendMessage;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+
+
 
 namespace CommunicationService.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class MessagesController : ControllerBase
     {
         private readonly SendMessageHandler _sendMessageHandler;
@@ -25,8 +30,17 @@ namespace CommunicationService.API.Controllers
             SendMessageCommand command,
             CancellationToken cancellationToken)
         {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+            if(userIdClaim is null)
+            {
+                return Unauthorized();
+
+            }
+            if (!Guid.TryParse(userIdClaim.Value, out var senderId)) return Unauthorized();
             var message = await _sendMessageHandler.Handle(
                 command,
+                senderId,
+
                 cancellationToken);
 
             return Ok(message);

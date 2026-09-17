@@ -1,5 +1,6 @@
 ﻿using CommunicationService.Application.Conversations.CreateConversation;
 using CommunicationService.Application.Conversations.GetConversation;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,6 +8,7 @@ namespace CommunicationService.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ConversationsController : ControllerBase
     {
         private readonly CreateConversationHandler _createConversationHandler;

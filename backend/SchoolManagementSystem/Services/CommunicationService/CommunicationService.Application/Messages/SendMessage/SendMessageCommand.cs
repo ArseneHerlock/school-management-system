@@ -9,7 +9,7 @@ namespace CommunicationService.Application.Messages.SendMessage
     {
         public Guid MessageConversationId { get; set; }
 
-        public Guid SenderUserId { get; set; }
+
 
         public string MessageContent { get; set; } = string.Empty;
 

@@ -13,13 +13,13 @@ namespace CommunicationService.Application.Messages.SendMessage
         {
             _messageRepository = messageRepository;
         }
-        public async Task<Message> Handle(SendMessageCommand command,CancellationToken cancellationToken = default)
+        public async Task<Message> Handle(SendMessageCommand command,Guid senderId,CancellationToken cancellationToken = default)
         {
             var message = new Message
             {
                 MessageId = Guid.NewGuid(),
                 MessageConversationId = command.MessageConversationId,
-                SenderUserId = command.SenderUserId,
+                SenderUserId=senderId,
                 MessageContent = command.MessageContent,
                 MessageType = command.MessageType,
                 MessageSentAt = DateTimeOffset.UtcNow
