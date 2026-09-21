@@ -9,24 +9,69 @@ namespace CommunicationService.Application.Messages.SendMessage
     public class SendMessageHandler
     {
         private readonly IMessageRepository _messageRepository;
-        public SendMessageHandler(IMessageRepository messageRepository)
+        private readonly IMessageConversationRepository _conversationRepository;
+        private readonly IMessageRealtimeNotifier _realtimeNotifier;
+
+        public SendMessageHandler(
+            IMessageRepository messageRepository,
+            IMessageConversationRepository conversationRepository,
+            IMessageRealtimeNotifier realtimeNotifier)
         {
             _messageRepository = messageRepository;
+            _conversationRepository = conversationRepository;
+            _realtimeNotifier = realtimeNotifier;
         }
-        public async Task<Message> Handle(SendMessageCommand command,Guid senderId,CancellationToken cancellationToken = default)
+
+        public async Task<Message> Handle(
+            SendMessageCommand command,
+            Guid senderUserId,
+            CancellationToken cancellationToken = default)
         {
+            var conversation = await _conversationRepository.GetByIdAsync(
+                command.MessageConversationId,
+                cancellationToken);
+
+            if (conversation is null)
+                throw new InvalidOperationException(
+                    "Message conversation does not exist.");
+
+            Guid receiverUserId;
+
+            if (conversation.UserAId == senderUserId)
+            {
+                receiverUserId = conversation.UserBId;
+            }
+            else if (conversation.UserBId == senderUserId)
+            {
+                receiverUserId = conversation.UserAId;
+            }
+            else
+            {
+                throw new UnauthorizedAccessException(
+                    "User is not a participant of this conversation.");
+            }
+
             var message = new Message
             {
                 MessageId = Guid.NewGuid(),
                 MessageConversationId = command.MessageConversationId,
-                SenderUserId=senderId,
+                SenderUserId = senderUserId,
                 MessageContent = command.MessageContent,
                 MessageType = command.MessageType,
                 MessageSentAt = DateTimeOffset.UtcNow
             };
-            await _messageRepository.AddAsync(message, cancellationToken);
+
+            await _messageRepository.AddAsync(
+                message,
+                cancellationToken);
+
+            await _realtimeNotifier.NotifyNewMessageAsync(
+                command.MessageConversationId,
+                receiverUserId,
+                message,
+                cancellationToken);
+
             return message;
-            
         }
     }
 }
