@@ -8,8 +8,6 @@ The Class Service handles the creation, update, and deletion of classes, as well
 
 ## 🐋 Docker
 
-> **Lưu ý:** Chức năng này sẽ được chạy bằng container từ Docker. Do đó, người sau chỉ cần pull image về chạy, không cần tải source code về máy trừ khi cần chỉnh sửa hoặc phát triển thêm tính năng.
-
 ### 📥 Pull Image
 
 ```bash
