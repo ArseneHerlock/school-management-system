@@ -3,4 +3,8 @@
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Application/SchoolManagementSystem.AuthService.Application.csproj" Id="0480f735-e0ea-4563-87c2-c0bcad3dfb78" />
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Domain/SchoolManagementSystem.AuthService.Domain.csproj" Id="c67c1860-ef12-4a70-9ff9-c94776dd1472" />
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Infrastructure/SchoolManagementSystem.AuthService.Infrastructure.csproj" />
+  <Project Path="Services/GradeService/GradeService.Domain/GradeService.Domain.csproj" />
+  <Project Path="Services/GradeService/GradeService.Application/GradeService.Application.csproj" />
+  <Project Path="Services/GradeService/GradeService.Infrastructure/GradeService.Infrastructure.csproj" />
+  <Project Path="Services/GradeService/GradeService.API/GradeService.API.csproj" />
 </Solution>
