@@ -1,5 +1,6 @@
 <Solution>
-  <Project Path="Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj" />
-  <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
-  <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
+  <Project Path="Services/StaffService/StaffService.API/StaffService.API.csproj" Id="11e0af39-dd40-4fa8-8ad6-be929548f4c0" />
+  <Project Path="Services/StaffService/StaffService.Application/StaffService.Application.csproj" Id="4c2b8cba-1838-4215-921b-afd55e6c858c" />
+  <Project Path="Services/StaffService/StaffService.Domain/StaffService.Domain.csproj" Id="cbea08fe-41aa-450c-8e89-d67b00f1c3c3" />
+  <Project Path="Services/StaffService/StaffService.Infrastructure/StaffService.Infrastructure.csproj" Id="030af3b4-39b6-4e17-8de3-83ccf43788ea" />
 </Solution>

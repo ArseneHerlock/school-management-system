@@ -1,0 +1,13 @@
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\bin\Debug\net10.0\StaffService.Domain.deps.json
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\bin\Debug\net10.0\StaffService.Domain.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\bin\Debug\net10.0\StaffService.Domain.pdb
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\StaffService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\StaffService.Domain.AssemblyInfoInputs.cache
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\StaffService.Domain.AssemblyInfo.cs
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\StaffService.Domain.csproj.CoreCompileInputs.cache
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\StaffService.Domain.sourcelink.json
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\StaffService.Domain.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\refint\StaffService.Domain.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\StaffService.Domain.pdb
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\ref\StaffService.Domain.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Domain\obj\Debug\net10.0\StaffSer.A5B5EB2B.Up2Date

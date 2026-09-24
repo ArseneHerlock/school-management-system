@@ -1,0 +1,16 @@
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\bin\Debug\net10.0\StaffService.Application.deps.json
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\bin\Debug\net10.0\StaffService.Application.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\bin\Debug\net10.0\StaffService.Application.pdb
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\bin\Debug\net10.0\StaffService.Domain.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\bin\Debug\net10.0\StaffService.Domain.pdb
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\StaffService.Application.csproj.AssemblyReference.cache
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\StaffService.Application.GeneratedMSBuildEditorConfig.editorconfig
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\StaffService.Application.AssemblyInfoInputs.cache
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\StaffService.Application.AssemblyInfo.cs
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\StaffService.Application.csproj.CoreCompileInputs.cache
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\StaffService.Application.sourcelink.json
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\StaffSer.B6706572.Up2Date
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\StaffService.Application.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\refint\StaffService.Application.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\StaffService.Application.pdb
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\StaffService\StaffService.Application\obj\Debug\net10.0\ref\StaffService.Application.dll
