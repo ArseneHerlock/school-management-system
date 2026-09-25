@@ -1,4 +1,5 @@
 ﻿using CommunicationService.Application.Interfaces;
+using CommunicationService.Application.Messages.DTOs;
 using CommunicationService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -22,7 +23,7 @@ namespace CommunicationService.Application.Messages.SendMessage
             _realtimeNotifier = realtimeNotifier;
         }
 
-        public async Task<Message> Handle(
+        public async Task<MessageResponse> Handle(
             SendMessageCommand command,
             Guid senderUserId,
             CancellationToken cancellationToken = default)
@@ -65,13 +66,25 @@ namespace CommunicationService.Application.Messages.SendMessage
                 message,
                 cancellationToken);
 
-            await _realtimeNotifier.NotifyNewMessageAsync(
-                command.MessageConversationId,
-                receiverUserId,
-                message,
-                cancellationToken);
+            var messageResponse = new MessageResponse
+            {
+                MessageId = message.MessageId,
+                MessageConversationId = message.MessageConversationId,
+                SenderUserId = message.SenderUserId,
+                MessageContent = message.MessageContent,
+                MessageType = message.MessageType,
+                MessageSentAt = message.MessageSentAt,
+                MessageEditAt = message.MessageEditAt,
+                MessageDelAt = message.MessageDelAt
+            };
 
-            return message;
+            await _realtimeNotifier.NotifyNewMessageAsync(
+            command.MessageConversationId,
+            receiverUserId,
+            messageResponse,
+            cancellationToken);
+
+            return messageResponse;
         }
     }
 }

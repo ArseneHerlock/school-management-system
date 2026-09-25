@@ -1,4 +1,5 @@
 ﻿using CommunicationService.Application.Interfaces;
+using CommunicationService.Application.Messages.DTOs;
 using Microsoft.AspNetCore.SignalR;
 
 namespace CommunicationService.API.Hubs
@@ -14,7 +15,7 @@ namespace CommunicationService.API.Hubs
 
             Guid conversationId,
             Guid receiverUserId,
-            object message,
+            MessageResponse message,
             CancellationToken cancellationToken = default
 
         )

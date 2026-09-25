@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CommunicationService.Application.Messages.DTOs;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -10,7 +11,7 @@ namespace CommunicationService.Application.Interfaces
 
             Guid conversationId,
             Guid receiverUserId,
-            object message,
+            MessageResponse message,
             CancellationToken cancellationToken=default
 
         );
