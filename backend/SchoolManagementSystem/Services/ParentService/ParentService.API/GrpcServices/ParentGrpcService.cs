@@ -29,13 +29,7 @@ public class ParentGrpcService : ParentProtoService.ParentProtoServiceBase
             throw new RpcException(new Status(StatusCode.NotFound, $"Không tìm thấy phụ huynh với mã {request.Id}"));
         }
 
-        return new ParentResponse
-        {
-            Id = parent.Id,
-            HoTen = parent.HoTen,
-            SoDienThoai = parent.SoDienThoai,
-            TaiKhoanId = parent.TaiKhoanId ?? string.Empty
-        };
+        return MapToProto(parent);
     }
 
     public override async Task<ParentListResponse> GetParentsByIds(GetParentsByIdsRequest request, ServerCallContext context)
@@ -51,13 +45,7 @@ public class ParentGrpcService : ParentProtoService.ParentProtoServiceBase
         var response = new ParentListResponse();
         foreach (var p in parents)
         {
-            response.Parents.Add(new ParentResponse
-            {
-                Id = p.Id,
-                HoTen = p.HoTen,
-                SoDienThoai = p.SoDienThoai,
-                TaiKhoanId = p.TaiKhoanId ?? string.Empty
-            });
+            response.Parents.Add(MapToProto(p));
         }
 
         return response;
@@ -76,4 +64,19 @@ public class ParentGrpcService : ParentProtoService.ParentProtoServiceBase
             Exists = exists
         };
     }
+
+    private static ParentResponse MapToProto(ParentService.Domain.Entities.PhuHuynh p) => new()
+    {
+        Id = p.Id,
+        HoTen = p.HoTen,
+        SoDienThoai = p.SoDienThoai,
+        TaiKhoanId = p.TaiKhoanId ?? string.Empty,
+        DiaChi = p.DiaChi ?? string.Empty,
+        MoiQuanHe = p.MoiQuanHe ?? string.Empty,
+        NgheNghiep = p.NgheNghiep ?? string.Empty,
+        Email = p.Email ?? string.Empty,
+        NoiLamViec = p.NoiLamViec ?? string.Empty,
+        Cccd = p.CCCD ?? string.Empty,
+        GioiTinh = p.GioiTinh ?? string.Empty
+    };
 }

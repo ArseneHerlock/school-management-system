@@ -31,6 +31,13 @@ message ParentResponse {
   string ho_ten = 2;
   string so_dien_thoai = 3;
   string tai_khoan_id = 4;
+  string dia_chi = 5;
+  string moi_quan_he = 6;
+  string nghe_nghiep = 7;
+  string email = 8;
+  string noi_lam_viec = 9;
+  string cccd = 10;
+  string gioi_tinh = 11;
 }
 
 message ParentListResponse {

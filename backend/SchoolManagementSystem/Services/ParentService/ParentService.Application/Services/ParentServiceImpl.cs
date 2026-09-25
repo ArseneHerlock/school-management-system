@@ -22,7 +22,13 @@ public class ParentServiceImpl : IParentService
         if (!string.IsNullOrWhiteSpace(searchTerm))
         {
             var term = searchTerm.Trim().ToLower();
-            query = query.Where(p => p.HoTen.ToLower().Contains(term) || p.SoDienThoai.Contains(term));
+            query = query.Where(p => p.HoTen.ToLower().Contains(term)
+                || p.SoDienThoai.Contains(term)
+                || (p.Email != null && p.Email.ToLower().Contains(term))
+                || (p.DiaChi != null && p.DiaChi.ToLower().Contains(term))
+                || (p.MoiQuanHe != null && p.MoiQuanHe.ToLower().Contains(term))
+                || (p.NgheNghiep != null && p.NgheNghiep.ToLower().Contains(term))
+                || (p.CCCD != null && p.CCCD.Contains(term)));
         }
 
         var parents = await query
@@ -71,6 +77,14 @@ public class ParentServiceImpl : IParentService
             Id = id,
             HoTen = dto.HoTen.Trim(),
             SoDienThoai = dto.SoDienThoai.Trim(),
+            Email = string.IsNullOrWhiteSpace(dto.Email) ? null : dto.Email.Trim(),
+            DiaChi = string.IsNullOrWhiteSpace(dto.DiaChi) ? null : dto.DiaChi.Trim(),
+            MoiQuanHe = string.IsNullOrWhiteSpace(dto.MoiQuanHe) ? null : dto.MoiQuanHe.Trim(),
+            NgheNghiep = string.IsNullOrWhiteSpace(dto.NgheNghiep) ? null : dto.NgheNghiep.Trim(),
+            NoiLamViec = string.IsNullOrWhiteSpace(dto.NoiLamViec) ? null : dto.NoiLamViec.Trim(),
+            CCCD = string.IsNullOrWhiteSpace(dto.CCCD) ? null : dto.CCCD.Trim(),
+            NgaySinh = dto.NgaySinh,
+            GioiTinh = string.IsNullOrWhiteSpace(dto.GioiTinh) ? null : dto.GioiTinh.Trim(),
             TaiKhoanId = string.IsNullOrWhiteSpace(dto.TaiKhoanId) ? null : dto.TaiKhoanId.Trim(),
             CreatedAt = DateTime.UtcNow
         };
@@ -101,6 +115,14 @@ public class ParentServiceImpl : IParentService
 
         parent.HoTen = dto.HoTen.Trim();
         parent.SoDienThoai = dto.SoDienThoai.Trim();
+        parent.Email = string.IsNullOrWhiteSpace(dto.Email) ? null : dto.Email.Trim();
+        parent.DiaChi = string.IsNullOrWhiteSpace(dto.DiaChi) ? null : dto.DiaChi.Trim();
+        parent.MoiQuanHe = string.IsNullOrWhiteSpace(dto.MoiQuanHe) ? null : dto.MoiQuanHe.Trim();
+        parent.NgheNghiep = string.IsNullOrWhiteSpace(dto.NgheNghiep) ? null : dto.NgheNghiep.Trim();
+        parent.NoiLamViec = string.IsNullOrWhiteSpace(dto.NoiLamViec) ? null : dto.NoiLamViec.Trim();
+        parent.CCCD = string.IsNullOrWhiteSpace(dto.CCCD) ? null : dto.CCCD.Trim();
+        parent.NgaySinh = dto.NgaySinh;
+        parent.GioiTinh = string.IsNullOrWhiteSpace(dto.GioiTinh) ? null : dto.GioiTinh.Trim();
         parent.TaiKhoanId = string.IsNullOrWhiteSpace(dto.TaiKhoanId) ? null : dto.TaiKhoanId.Trim();
         parent.UpdatedAt = DateTime.UtcNow;
 
@@ -114,6 +136,14 @@ public class ParentServiceImpl : IParentService
         Id = p.Id,
         HoTen = p.HoTen,
         SoDienThoai = p.SoDienThoai,
+        Email = p.Email,
+        DiaChi = p.DiaChi,
+        MoiQuanHe = p.MoiQuanHe,
+        NgheNghiep = p.NgheNghiep,
+        NoiLamViec = p.NoiLamViec,
+        CCCD = p.CCCD,
+        NgaySinh = p.NgaySinh,
+        GioiTinh = p.GioiTinh,
         TaiKhoanId = p.TaiKhoanId,
         CreatedAt = p.CreatedAt,
         UpdatedAt = p.UpdatedAt
