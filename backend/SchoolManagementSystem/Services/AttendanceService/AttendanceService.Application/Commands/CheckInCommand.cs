@@ -4,21 +4,31 @@ using System.Threading.Tasks;
 using AttendanceService.Domain.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using AttendanceService.Application.Interfaces;
 
 namespace AttendanceService.Application.Commands
 {
-    public class CheckInCommand : IRequest<Guid>
+    public class CheckInCommand : IRequest<CheckInResult>
     {
         public Guid HocSinhId { get; set; }
         public string TrangThai { get; set; } = "Có mặt";
     }
 
-    public class CheckInCommandHandler : IRequestHandler<CheckInCommand, Guid>
+    public class CheckInResult
     {
-        private readonly AttendanceService.Application.Interfaces.IAttendanceDbContext _context;
-        public CheckInCommandHandler(AttendanceService.Application.Interfaces.IAttendanceDbContext context) { _context = context; }
+        public Guid Id { get; set; }
+        public Guid HocSinhId { get; set; }
+        public string TrangThai { get; set; } = string.Empty;
+        public DateTime Ngay { get; set; }
+        public TimeSpan? GioDen { get; set; }
+    }
 
-        public async Task<Guid> Handle(CheckInCommand request, CancellationToken cancellationToken)
+    public class CheckInCommandHandler : IRequestHandler<CheckInCommand, CheckInResult>
+    {
+        private readonly IAttendanceDbContext _context;
+        public CheckInCommandHandler(IAttendanceDbContext context) => _context = context;
+
+        public async Task<CheckInResult> Handle(CheckInCommand request, CancellationToken cancellationToken)
         {
             var diemDanh = new DiemDanh
             {
@@ -28,12 +38,17 @@ namespace AttendanceService.Application.Commands
                 TrangThai = request.TrangThai,
                 GioDen = DateTime.UtcNow.TimeOfDay
             };
-            
             _context.DiemDanhs.Add(diemDanh);
             await _context.SaveChangesAsync(cancellationToken);
-            return diemDanh.Id;
+
+            return new CheckInResult
+            {
+                Id = diemDanh.Id,
+                HocSinhId = diemDanh.HocSinhId,
+                TrangThai = diemDanh.TrangThai,
+                Ngay = diemDanh.Ngay,
+                GioDen = diemDanh.GioDen
+            };
         }
     }
 }
-
-

@@ -126,3 +126,6 @@ C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceSe
 C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.API\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
 C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.API\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
 C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.API\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.API\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.API\bin\Debug\net8.0\RabbitMQ.Client.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.API\bin\Debug\net8.0\System.Net.WebSockets.WebSocketProtocol.dll

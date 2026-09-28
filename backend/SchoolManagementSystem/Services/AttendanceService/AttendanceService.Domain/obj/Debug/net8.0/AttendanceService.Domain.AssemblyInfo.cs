@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AttendanceService.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cacaa475e0711ef72b8dbc7b1d3a247aa5f1cf86")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f6f6995e875a87c1d72555129a3f3a92f4d5463")]
 [assembly: System.Reflection.AssemblyProductAttribute("AttendanceService.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AttendanceService.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

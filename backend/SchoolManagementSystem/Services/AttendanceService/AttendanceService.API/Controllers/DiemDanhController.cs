@@ -5,27 +5,56 @@ using AttendanceService.Application.Queries;
 using System;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.SignalR;
+using AttendanceService.API.Hubs;
+using AttendanceService.Infrastructure.Messaging;
 
 namespace AttendanceService.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    // [Authorize] // Bật lên khi tích hợp Auth hoàn chỉnh
     public class DiemDanhController : ControllerBase
     {
         private readonly IMediator _mediator;
+        private readonly IHubContext<AttendanceHub> _hubContext;
+        private readonly IRabbitMQPublisher _rabbitMQPublisher;
 
-        public DiemDanhController(IMediator mediator)
+        public DiemDanhController(
+            IMediator mediator,
+            IHubContext<AttendanceHub> hubContext,
+            IRabbitMQPublisher rabbitMQPublisher)
         {
             _mediator = mediator;
+            _hubContext = hubContext;
+            _rabbitMQPublisher = rabbitMQPublisher;
         }
 
         // POST /api/diemdanh/den
         [HttpPost("den")]
         public async Task<IActionResult> DiemDanhDen([FromBody] CheckInCommand command)
         {
-            var id = await _mediator.Send(command);
-            return Ok(new { Message = "Điểm danh đến thành công", DiemDanhId = id });
+            var result = await _mediator.Send(command);
+
+            // Publish lên RabbitMQ để các service khác lắng nghe
+            _rabbitMQPublisher.PublishAttendanceEvent(new AttendanceEvent
+            {
+                HocSinhId = result.HocSinhId,
+                TrangThai = result.TrangThai,
+                Ngay = result.Ngay,
+                GioDen = result.GioDen
+            });
+
+            // Push realtime qua SignalR cho frontend đang lắng nghe
+            await _hubContext.Clients.All.SendAsync("DiemDanhCapNhat", new
+            {
+                loai = "DEN",
+                hocSinhId = result.HocSinhId,
+                trangThai = result.TrangThai,
+                gioDen = result.GioDen?.ToString(@"hh\:mm\:ss"),
+                ngay = result.Ngay.ToString("yyyy-MM-dd")
+            });
+
+            return Ok(new { Message = "Điểm danh đến thành công", DiemDanhId = result.Id });
         }
 
         // POST /api/diemdanh/ve
@@ -34,10 +63,19 @@ namespace AttendanceService.API.Controllers
         {
             var success = await _mediator.Send(command);
             if (!success) return NotFound("Không tìm thấy bản ghi điểm danh đến hôm nay của học sinh này.");
+
+            // Push realtime qua SignalR
+            await _hubContext.Clients.All.SendAsync("DiemDanhCapNhat", new
+            {
+                loai = "VE",
+                hocSinhId = command.HocSinhId,
+                gioVe = DateTime.UtcNow.TimeOfDay.ToString(@"hh\:mm\:ss")
+            });
+
             return Ok(new { Message = "Điểm danh về thành công" });
         }
 
-        // GET /api/diemdanh/thongke/123?thang=9&nam=2026
+        // GET /api/diemdanh/thongke/{hocSinhId}?thang=9&nam=2026
         [HttpGet("thongke/{hocSinhId:guid}")]
         public async Task<IActionResult> ThongKe(Guid hocSinhId, [FromQuery] int thang, [FromQuery] int nam)
         {
