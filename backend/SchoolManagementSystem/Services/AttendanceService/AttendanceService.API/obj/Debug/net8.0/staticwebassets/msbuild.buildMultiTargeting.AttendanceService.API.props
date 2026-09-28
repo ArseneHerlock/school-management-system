@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\AttendanceService.API.props" />
-</Project>
