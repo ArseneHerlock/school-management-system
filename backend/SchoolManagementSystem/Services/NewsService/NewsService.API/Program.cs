@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using NewsService.API.Hubs;
 using NewsService.API.Middleware;
 using NewsService.Application;
 using NewsService.Infrastructure;
+using NewsService.Infrastructure.Messaging;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +16,12 @@ var builder = WebApplication.CreateBuilder(args);
 // ============================================================
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+
+// SignalR
+builder.Services.AddSignalR();
+
+// RabbitMQ Publisher (Singleton vì giữ connection lâu dài)
+builder.Services.AddSingleton<IRabbitMQPublisher, RabbitMQPublisher>();
 
 builder.Services.AddControllers();
 
@@ -76,15 +84,16 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
-// CORS (phat trien local)
+// CORS (phat trien local) — AllowCredentials bắt buộc cho SignalR
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
         policy.WithOrigins(builder.Configuration.GetSection("AllowedOrigins").Get<string[]>()
-                           ?? ["http://localhost:3000"])
+                           ?? ["http://localhost:3000", "http://localhost:5173"])
               .AllowAnyHeader()
-              .AllowAnyMethod();
+              .AllowAnyMethod()
+              .AllowCredentials(); // Bắt buộc cho SignalR WebSocket
     });
 });
 
@@ -112,6 +121,9 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// Map SignalR Hub endpoint
+app.MapHub<NewsHub>("/hubs/news");
 
 app.Run();
 

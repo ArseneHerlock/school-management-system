@@ -129,3 +129,6 @@ C:\school-management-system\backend\SchoolManagementSystem\Services\NewsService\
 C:\school-management-system\backend\SchoolManagementSystem\Services\NewsService\NewsService.API\obj\Debug\net8.0\NewsService.API.pdb
 C:\school-management-system\backend\SchoolManagementSystem\Services\NewsService\NewsService.API\obj\Debug\net8.0\NewsService.API.genruntimeconfig.cache
 C:\school-management-system\backend\SchoolManagementSystem\Services\NewsService\NewsService.API\obj\Debug\net8.0\ref\NewsService.API.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\NewsService\NewsService.API\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\NewsService\NewsService.API\bin\Debug\net8.0\RabbitMQ.Client.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\NewsService\NewsService.API\bin\Debug\net8.0\System.Net.WebSockets.WebSocketProtocol.dll

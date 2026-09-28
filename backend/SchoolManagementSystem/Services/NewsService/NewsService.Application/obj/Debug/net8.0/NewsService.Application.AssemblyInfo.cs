@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NewsService.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a29a6d633c6a8b99d17970c2d6443c6edd41b941")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a93e8ed01db7728497d58b5dbdb15c7640ff3d0d")]
 [assembly: System.Reflection.AssemblyProductAttribute("NewsService.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NewsService.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
