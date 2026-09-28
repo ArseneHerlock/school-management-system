@@ -1,0 +1,12 @@
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\bin\Debug\net8.0\AttendanceService.Domain.deps.json
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\bin\Debug\net8.0\AttendanceService.Domain.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\bin\Debug\net8.0\AttendanceService.Domain.pdb
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\obj\Debug\net8.0\AttendanceService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\obj\Debug\net8.0\AttendanceService.Domain.AssemblyInfoInputs.cache
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\obj\Debug\net8.0\AttendanceService.Domain.AssemblyInfo.cs
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\obj\Debug\net8.0\AttendanceService.Domain.csproj.CoreCompileInputs.cache
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\obj\Debug\net8.0\AttendanceService.Domain.sourcelink.json
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\obj\Debug\net8.0\AttendanceService.Domain.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\obj\Debug\net8.0\refint\AttendanceService.Domain.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\obj\Debug\net8.0\AttendanceService.Domain.pdb
+C:\school-management-system\backend\SchoolManagementSystem\Services\AttendanceService\AttendanceService.Domain\obj\Debug\net8.0\ref\AttendanceService.Domain.dll
