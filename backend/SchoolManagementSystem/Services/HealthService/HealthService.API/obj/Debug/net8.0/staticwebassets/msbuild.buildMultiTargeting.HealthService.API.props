@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\HealthService.API.props" />
-</Project>
