@@ -1,4 +1,5 @@
-﻿using CommunicationService.Application.Interfaces;
+﻿using CommunicationService.Application.Contracts;
+using CommunicationService.Application.Interfaces;
 using CommunicationService.Application.Messages.DTOs;
 using CommunicationService.Domain.Entities;
 using System;
@@ -11,16 +12,17 @@ namespace CommunicationService.Application.Messages.SendMessage
     {
         private readonly IMessageRepository _messageRepository;
         private readonly IMessageConversationRepository _conversationRepository;
-        private readonly IMessageRealtimeNotifier _realtimeNotifier;
+        private readonly IMessageEventPublisher _messageEventPublisher;
+
 
         public SendMessageHandler(
             IMessageRepository messageRepository,
             IMessageConversationRepository conversationRepository,
-            IMessageRealtimeNotifier realtimeNotifier)
+            IMessageEventPublisher messageEventPublisher)
         {
             _messageRepository = messageRepository;
             _conversationRepository = conversationRepository;
-            _realtimeNotifier = realtimeNotifier;
+            _messageEventPublisher = messageEventPublisher;
         }
 
         public async Task<MessageResponse> Handle(
@@ -66,6 +68,22 @@ namespace CommunicationService.Application.Messages.SendMessage
                 message,
                 cancellationToken);
 
+
+            var messageEvent = new MessageSentEvent
+            {
+                MessageId = message.MessageId,
+                MessageConversationId = message.MessageConversationId,
+                SenderUserId = message.SenderUserId,
+                ReceiverUserId = receiverUserId,
+                MessageContent = message.MessageContent,
+                MessageType = (int)message.MessageType,
+                MessageSentAt = message.MessageSentAt,
+                MessageEditAt = message.MessageEditAt,
+                MessageDelAt = message.MessageDelAt
+            };
+
+            await _messageEventPublisher.PublishMessageSentAsync(messageEvent, cancellationToken);
+
             var messageResponse = new MessageResponse
             {
                 MessageId = message.MessageId,
@@ -78,11 +96,11 @@ namespace CommunicationService.Application.Messages.SendMessage
                 MessageDelAt = message.MessageDelAt
             };
 
-            await _realtimeNotifier.NotifyNewMessageAsync(
-            command.MessageConversationId,
-            receiverUserId,
-            messageResponse,
-            cancellationToken);
+            //await _realtimeNotifier.NotifyNewMessageAsync(
+            //command.MessageConversationId,
+            //receiverUserId,
+            //messageResponse,
+            //cancellationToken);
 
             return messageResponse;
         }

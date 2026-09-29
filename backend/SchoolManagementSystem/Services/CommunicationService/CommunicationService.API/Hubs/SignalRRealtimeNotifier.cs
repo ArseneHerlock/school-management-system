@@ -20,6 +20,7 @@ namespace CommunicationService.API.Hubs
 
         )
         {
+
             await _hubContext.Clients.User(receiverUserId.ToString()).SendAsync("ReceiveMessage", conversationId, message, cancellationToken);
         }
 
