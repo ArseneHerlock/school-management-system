@@ -18,9 +18,13 @@ namespace StaffService.Application.Interfaces
             Position position,
             CancellationToken cancellationToken = default);
 
-        void Update(Position position);
+        Task UpdateAsync(
+            Position position,
+            CancellationToken cancellationToken = default);
 
-        void Delete(Position position);
+        Task DeleteAsync(
+            Position position,
+            CancellationToken cancellationToken = default);
 
         Task<bool> ExistsByCodeAsync(
             string positionCode,

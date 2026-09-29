@@ -26,9 +26,13 @@ namespace StaffService.Application.Interfaces
             Staff staff,
             CancellationToken cancellationToken = default);
 
-        void Update(Staff staff);
+        Task UpdateAsync(
+            Staff staff,
+            CancellationToken cancellationToken = default);
 
-        void Delete(Staff staff);
+        Task DeleteAsync(
+            Staff staff,
+            CancellationToken cancellationToken = default);
 
         Task<bool> ExistsByStaffCodeAsync(
             string staffCode,

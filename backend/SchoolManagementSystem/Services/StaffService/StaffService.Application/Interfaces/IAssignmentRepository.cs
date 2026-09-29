@@ -23,9 +23,13 @@ namespace StaffService.Application.Interfaces
             Assignment assignment,
             CancellationToken cancellationToken = default);
 
-        void Update(Assignment assignment);
+        Task UpdateAsync(
+            Assignment assignment,
+            CancellationToken cancellationToken = default);
 
-        void Delete(Assignment assignment);
+        Task DeleteAsync(
+            Assignment assignment,
+            CancellationToken cancellationToken = default);
 
         Task<bool> HasConflictAsync(
             Guid staffId,

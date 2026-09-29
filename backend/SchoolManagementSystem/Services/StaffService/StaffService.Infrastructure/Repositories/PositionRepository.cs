@@ -39,17 +39,29 @@ namespace StaffService.Infrastructure.Repositories
             Position position,
             CancellationToken cancellationToken = default)
         {
-            await _context.Positions.AddAsync(position, cancellationToken);
+            await _context.Positions.AddAsync(
+                position,
+                cancellationToken);
+
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
-        public void Update(Position position)
+        public async Task UpdateAsync(
+            Position position,
+            CancellationToken cancellationToken = default)
         {
             _context.Positions.Update(position);
+
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
-        public void Delete(Position position)
+        public async Task DeleteAsync(
+            Position position,
+            CancellationToken cancellationToken = default)
         {
             _context.Positions.Remove(position);
+
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
         public async Task<bool> ExistsByCodeAsync(

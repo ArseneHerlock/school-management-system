@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("StaffService.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6625cf6c850b161636b1c47dd05256af5e70fd05")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+62fc1a7584990ec69d2db946b3b2a2f44c781bc6")]
 [assembly: System.Reflection.AssemblyProductAttribute("StaffService.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("StaffService.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

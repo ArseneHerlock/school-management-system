@@ -1,19 +1,31 @@
+using StaffService.API.Middleware;
+using StaffService.Application;
 using StaffService.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Application
+builder.Services.AddApplication();
+
+// Infrastructure
 builder.Services.AddInfrastructure(
     builder.Configuration);
 
+// Global Exception Handling
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+// OpenAPI
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Global Exception Handler
+app.UseExceptionHandler();
+
+// OpenAPI
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

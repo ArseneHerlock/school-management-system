@@ -2,9 +2,6 @@
 using StaffService.Application.Interfaces;
 using StaffService.Domain.Entities;
 using StaffService.Infrastructure.Persistence;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace StaffService.Infrastructure.Repositories
 {
@@ -23,6 +20,7 @@ namespace StaffService.Infrastructure.Repositories
         {
             return await _context.Assignments
                 .Include(x => x.Staff)
+                    .ThenInclude(x => x.Position)
                 .FirstOrDefaultAsync(
                     x => x.AssignmentId == assignmentId,
                     cancellationToken);
@@ -55,16 +53,26 @@ namespace StaffService.Infrastructure.Repositories
             await _context.Assignments.AddAsync(
                 assignment,
                 cancellationToken);
+
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
-        public void Update(Assignment assignment)
+        public async Task UpdateAsync(
+            Assignment assignment,
+            CancellationToken cancellationToken = default)
         {
             _context.Assignments.Update(assignment);
+
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
-        public void Delete(Assignment assignment)
+        public async Task DeleteAsync(
+            Assignment assignment,
+            CancellationToken cancellationToken = default)
         {
             _context.Assignments.Remove(assignment);
+
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
         public async Task<bool> HasConflictAsync(
