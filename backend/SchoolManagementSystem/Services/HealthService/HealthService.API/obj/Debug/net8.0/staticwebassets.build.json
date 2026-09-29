@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "IQ8eiZ+d/2Ez6FpEaS/1JKvmq3Ri84cRgasotyw61l8=",
+  "Source": "HealthService.API",
+  "BasePath": "_content/HealthService.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
