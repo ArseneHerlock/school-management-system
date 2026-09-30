@@ -3,12 +3,52 @@
   "WorkspaceRootPath": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CAE97ECF-2B15-4A96-A379-B7A670CD25EB}|Shared\\Contracts\\SchoolManagementSystem.Contracts\\SchoolManagementSystem.Contracts.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\shared\\contracts\\schoolmanagementsystem.contracts\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CAE97ECF-2B15-4A96-A379-B7A670CD25EB}|Shared\\Contracts\\SchoolManagementSystem.Contracts\\SchoolManagementSystem.Contracts.csproj|solutionrelative:shared\\contracts\\schoolmanagementsystem.contracts\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4E7426C1-C637-4A28-9781-72BC47D225C3}|Services\\BillingService\\BillingService.API\\BillingService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{4E7426C1-C637-4A28-9781-72BC47D225C3}|Services\\BillingService\\BillingService.API\\BillingService.API.csproj|solutionrelative:services\\billingservice\\billingservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7188966-3664-492D-BC3B-546FB8D17D7A}|Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\SchoolManagementSystem.BuildingBlocks.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\shared\\buildingblocks\\schoolmanagementsystem.buildingblocks\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7188966-3664-492D-BC3B-546FB8D17D7A}|Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\SchoolManagementSystem.BuildingBlocks.csproj|solutionrelative:shared\\buildingblocks\\schoolmanagementsystem.buildingblocks\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Infrastructure\\Migrations\\20260930075516_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Services\\BillingService\\BillingService.Infrastructure\\Migrations\\20260930075516_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4E7426C1-C637-4A28-9781-72BC47D225C3}|Services\\BillingService\\BillingService.API\\BillingService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.api\\controllers\\billingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E7426C1-C637-4A28-9781-72BC47D225C3}|Services\\BillingService\\BillingService.API\\BillingService.API.csproj|solutionrelative:services\\billingservice\\billingservice.api\\controllers\\billingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8969AB4-AB58-4ABA-B1E9-39499E64F384}|Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.application\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8969AB4-AB58-4ABA-B1E9-39499E64F384}|Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj|solutionrelative:services\\billingservice\\billingservice.application\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8969AB4-AB58-4ABA-B1E9-39499E64F384}|Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.application\\services\\billingmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8969AB4-AB58-4ABA-B1E9-39499E64F384}|Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj|solutionrelative:services\\billingservice\\billingservice.application\\services\\billingmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4E7426C1-C637-4A28-9781-72BC47D225C3}|Services\\BillingService\\BillingService.API\\BillingService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E7426C1-C637-4A28-9781-72BC47D225C3}|Services\\BillingService\\BillingService.API\\BillingService.API.csproj|solutionrelative:services\\billingservice\\billingservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6BE569A5-C31A-42FE-A967-2BE95EA1E053}|Services\\BillingService\\BillingService.Infrastructure\\BillingService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.infrastructure\\billingservice.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{6BE569A5-C31A-42FE-A967-2BE95EA1E053}|Services\\BillingService\\BillingService.Infrastructure\\BillingService.Infrastructure.csproj|solutionrelative:services\\billingservice\\billingservice.infrastructure\\billingservice.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0030D83-A580-46CD-BB7F-D4972643FCB1}|Services\\BillingService\\BillingService.Domain\\BillingService.Domain.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.domain\\billingservice.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{E0030D83-A580-46CD-BB7F-D4972643FCB1}|Services\\BillingService\\BillingService.Domain\\BillingService.Domain.csproj|solutionrelative:services\\billingservice\\billingservice.domain\\billingservice.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8969AB4-AB58-4ABA-B1E9-39499E64F384}|Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.application\\billingservice.application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{B8969AB4-AB58-4ABA-B1E9-39499E64F384}|Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj|solutionrelative:services\\billingservice\\billingservice.application\\billingservice.application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4E7426C1-C637-4A28-9781-72BC47D225C3}|Services\\BillingService\\BillingService.API\\BillingService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.api\\billingservice.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{4E7426C1-C637-4A28-9781-72BC47D225C3}|Services\\BillingService\\BillingService.API\\BillingService.API.csproj|solutionrelative:services\\billingservice\\billingservice.api\\billingservice.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8969AB4-AB58-4ABA-B1E9-39499E64F384}|Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.application\\services\\refundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8969AB4-AB58-4ABA-B1E9-39499E64F384}|Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj|solutionrelative:services\\billingservice\\billingservice.application\\services\\refundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6BE569A5-C31A-42FE-A967-2BE95EA1E053}|Services\\BillingService\\BillingService.Infrastructure\\BillingService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\billingservice\\billingservice.infrastructure\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6BE569A5-C31A-42FE-A967-2BE95EA1E053}|Services\\BillingService\\BillingService.Infrastructure\\BillingService.Infrastructure.csproj|solutionrelative:services\\billingservice\\billingservice.infrastructure\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +58,162 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "RelativeDocumentMoniker": "Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "RelativeToolTip": "Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "20260930075516_InitialCreate.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Infrastructure\\Migrations\\20260930075516_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.Infrastructure\\Migrations\\20260930075516_InitialCreate.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Infrastructure\\Migrations\\20260930075516_InitialCreate.cs",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.Infrastructure\\Migrations\\20260930075516_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-07T04:55:09.446Z",
+              "WhenOpened": "2026-09-30T07:55:17.322Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "RelativeDocumentMoniker": "Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "RelativeToolTip": "Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.API\\appsettings.json",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.API\\appsettings.json",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.API\\appsettings.json",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-09-30T07:52:53.332Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BillingManager.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Application\\Services\\BillingManager.cs",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.Application\\Services\\BillingManager.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Application\\Services\\BillingManager.cs",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.Application\\Services\\BillingManager.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAQwCkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-07T04:42:48.451Z",
+              "WhenOpened": "2026-09-30T07:49:18.782Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.API\\Program.cs",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.API\\Program.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.API\\Program.cs",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.API\\Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAswBoAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-30T07:48:06.932Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BillingController.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.API\\Controllers\\BillingController.cs",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.API\\Controllers\\BillingController.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.API\\Controllers\\BillingController.cs",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.API\\Controllers\\BillingController.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwBUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-30T07:46:52.082Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "BillingService.API",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.API\\BillingService.API.csproj",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.API\\BillingService.API.csproj",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.API\\BillingService.API.csproj",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.API\\BillingService.API.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-09-30T07:45:08.29Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Application\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.Application\\DependencyInjection.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Application\\DependencyInjection.cs",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.Application\\DependencyInjection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-30T07:32:33.734Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BillingService.Application",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.Application\\BillingService.Application.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-09-30T07:28:11.034Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BillingService.Domain",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Domain\\BillingService.Domain.csproj",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.Domain\\BillingService.Domain.csproj",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Domain\\BillingService.Domain.csproj",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.Domain\\BillingService.Domain.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-09-30T07:28:47.82Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BillingService.Infrastructure",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Infrastructure\\BillingService.Infrastructure.csproj",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.Infrastructure\\BillingService.Infrastructure.csproj",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Infrastructure\\BillingService.Infrastructure.csproj",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.Infrastructure\\BillingService.Infrastructure.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-09-30T07:07:41.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RefundService.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Application\\Services\\RefundService.cs",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.Application\\Services\\RefundService.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Application\\Services\\RefundService.cs",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.Application\\Services\\RefundService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAnwBkAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-30T07:34:56.028Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Infrastructure\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "Services\\BillingService\\BillingService.Infrastructure\\DependencyInjection.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\BillingService\\BillingService.Infrastructure\\DependencyInjection.cs",
+              "RelativeToolTip": "Services\\BillingService\\BillingService.Infrastructure\\DependencyInjection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-30T07:30:03.362Z",
               "EditorCaption": ""
             }
           ]
