@@ -28,11 +28,14 @@ docker run -d -p 5070:8080 \
 
 | # | Method | Endpoint | Auth | Description |
 |---|--------|----------|------|-------------|
-| 1 | `POST` | `/api/suckhoe` | ADMIN | Nhập chỉ số 1 học sinh (upsert theo ngày) |
-| 2 | `POST` | `/api/suckhoe/hang-loat` | ADMIN | Nhập hàng loạt cho cả lớp |
-| 3 | `GET` | `/api/suckhoe/lich-su/{hocSinhId}?nam=2026` | — | Lịch sử chỉ số của 1 học sinh |
-| 4 | `POST` | `/api/suckhoe/ca-lop` | — | Chỉ số cả lớp trong 1 ngày |
-| 5 | `POST` | `/api/suckhoe/bmi` | — | Phân loại BMI chuẩn WHO cho cả lớp |
+| 1 | `POST` | `/api/suckhoe` | ADMIN | **[C]** Nhập chỉ số 1 học sinh (upsert theo ngày) |
+| 2 | `POST` | `/api/suckhoe/hang-loat` | ADMIN | **[C]** Nhập hàng loạt cho cả lớp |
+| 3 | `GET` | `/api/suckhoe/{id}` | — | **[R]** Lấy 1 bản ghi theo Id |
+| 4 | `GET` | `/api/suckhoe/lich-su/{hocSinhId}?nam=2026` | — | **[R]** Lịch sử chỉ số của 1 học sinh |
+| 5 | `POST` | `/api/suckhoe/ca-lop` | — | **[R]** Chỉ số cả lớp trong 1 ngày |
+| 6 | `POST` | `/api/suckhoe/bmi` | — | **[R]** Phân loại BMI chuẩn WHO cho cả lớp |
+| 7 | `PUT` | `/api/suckhoe/{id}` | ADMIN | **[U]** Cập nhật chỉ số 1 bản ghi theo Id |
+| 8 | `DELETE` | `/api/suckhoe/{id}` | ADMIN | **[D]** Xóa 1 bản ghi theo Id |
 
 ---
 

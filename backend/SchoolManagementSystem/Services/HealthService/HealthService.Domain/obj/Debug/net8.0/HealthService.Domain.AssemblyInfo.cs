@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HealthService.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9789d07a6ca90f5503105137c276bb2fa2fcbedf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+87e6874fa678660206917816da3d4d61bbb87bae")]
 [assembly: System.Reflection.AssemblyProductAttribute("HealthService.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HealthService.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
