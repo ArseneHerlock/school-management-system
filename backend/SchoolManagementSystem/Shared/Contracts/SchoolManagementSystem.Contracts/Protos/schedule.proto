@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+option csharp_namespace = "SchoolManagementSystem.Contracts.Protos";
+
+package schedule;
+
+service ScheduleGrpc {
+  rpc GetScheduleById (GetScheduleByIdRequest) returns (ScheduleModel);
+  rpc GetSchedules (GetSchedulesRequest) returns (GetSchedulesResponse);
+  rpc GetUpcomingSchedules (GetUpcomingSchedulesRequest) returns (GetUpcomingSchedulesResponse);
+}
+
+message GetScheduleByIdRequest {
+  string id = 1;
+  string role = 2;
+  string lop_id = 3;
+}
+
+message GetSchedulesRequest {
+  string role = 1;
+  string user_id = 2;
+  string lop_id = 3;
+  string from_date = 4;
+  string to_date = 5;
+  int32 thang = 6;
+  int32 nam = 7;
+}
+
+message ScheduleModel {
+  string id = 1;
+  string tieu_de = 2;
+  string mo_ta = 3;
+  int32 loai_su_kien = 4;
+  string ten_loai_su_kien = 5;
+  string ngay = 6;
+  string gio_bat_dau = 7;
+  string gio_ket_thuc = 8;
+  string dia_diem = 9;
+  string lop_id = 10;
+  string ten_lop = 11;
+  bool is_toan_truong = 12;
+  string nguoi_tao_id = 13;
+  string ten_nguoi_tao = 14;
+  string vai_tro_nguoi_tao = 15;
+  int32 trang_thai = 16;
+  string ten_trang_thai = 17;
+  string nguoi_duyet_id = 18;
+  string ten_nguoi_duyet = 19;
+  string ngay_duyet = 20;
+  string ly_do_tu_choi = 21;
+}
+
+message GetSchedulesResponse {
+  repeated ScheduleModel schedules = 1;
+}
+
+message GetUpcomingSchedulesRequest {
+  int32 days = 1;
+  string role = 2;
+  string lop_id = 3;
+}
+
+message UpcomingScheduleModel {
+  string id = 1;
+  string tieu_de = 2;
+  int32 loai_su_kien = 3;
+  string ten_loai_su_kien = 4;
+  string ngay = 5;
+  string gio_bat_dau = 6;
+  string relative_time = 7;
+  string dia_diem = 8;
+  string ten_lop = 9;
+}
+
+message GetUpcomingSchedulesResponse {
+  repeated UpcomingScheduleModel items = 1;
+}
