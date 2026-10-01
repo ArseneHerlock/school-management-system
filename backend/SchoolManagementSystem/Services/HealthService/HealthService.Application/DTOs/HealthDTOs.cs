@@ -1,13 +1,13 @@
-﻿namespace HealthService.Application.DTOs
+namespace HealthService.Application.DTOs
 {
     public class NhapChiSoDto
     {
         public Guid HocSinhId { get; set; }
         public DateTime NgayDo { get; set; } = DateTime.UtcNow;
-        public decimal? CanNang { get; set; }
-        public decimal? ChieuCao { get; set; }
-        public decimal? VongDau { get; set; }
-        public decimal? VongNguc { get; set; }
+        public decimal? CanNang { get; set; }   // kg
+        public decimal? ChieuCao { get; set; }  // cm
+        public decimal? VongDau { get; set; }   // cm
+        public decimal? VongNguc { get; set; }  // cm
         public string? GhiChu { get; set; }
     }
 
@@ -23,20 +23,29 @@
         public string? GhiChu { get; set; }
     }
 
-    // Kết quả phân nhóm FCM (Fuzzy C-Means đơn giản hóa bằng độ lệch chuẩn)
-    public class FcmPhanNhomDto
-    {
-        public decimal TrungBinhCanNang { get; set; }
-        public decimal DoLechChuan { get; set; }
-        public List<FcmHocSinhDto> NhomThap { get; set; } = new();
-        public List<FcmHocSinhDto> NhomBinhThuong { get; set; } = new();
-        public List<FcmHocSinhDto> NhomCao { get; set; } = new();
-    }
-
-    public class FcmHocSinhDto
+    // Kết quả phân loại BMI theo chuẩn WHO
+    public class BmiKetQuaDto
     {
         public Guid HocSinhId { get; set; }
-        public decimal CanNang { get; set; }
-        public string NhomFcm { get; set; } = string.Empty; // "THAP" | "BINH_THUONG" | "CAO"
+        public decimal CanNang { get; set; }            // kg
+        public decimal ChieuCao { get; set; }           // cm
+        public decimal Bmi { get; set; }                // kg/m²
+        public string PhanLoai { get; set; } = string.Empty;
+        // "CAN_NANG_THAP" | "BINH_THUONG" | "THUA_CAN" |
+        // "TIEN_BEO_PHI" | "BEO_PHI_DO_I" | "BEO_PHI_DO_II" | "BEO_PHI_DO_III"
+        public string PhanLoaiNhanHien { get; set; } = string.Empty; // tên hiển thị tiếng Việt
+    }
+
+    public class BmiCaLopDto
+    {
+        public DateTime NgayDo { get; set; }
+        public int TongSo { get; set; }
+        public List<BmiKetQuaDto> DanhSach { get; set; } = new();
+
+        // Thống kê nhanh số bé theo từng nhóm
+        public int SoCanNangThap { get; set; }
+        public int SoBinhThuong { get; set; }
+        public int SoThuaCan { get; set; }
+        public int SoBeoPhiCacLoai { get; set; }
     }
 }

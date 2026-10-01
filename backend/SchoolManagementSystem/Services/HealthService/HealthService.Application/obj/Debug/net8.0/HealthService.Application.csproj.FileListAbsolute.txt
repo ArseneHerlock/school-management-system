@@ -1,0 +1,16 @@
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\bin\Debug\net8.0\HealthService.Application.deps.json
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\bin\Debug\net8.0\HealthService.Application.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\bin\Debug\net8.0\HealthService.Application.pdb
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\bin\Debug\net8.0\HealthService.Domain.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\bin\Debug\net8.0\HealthService.Domain.pdb
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\HealthService.Application.csproj.AssemblyReference.cache
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\HealthService.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\HealthService.Application.AssemblyInfoInputs.cache
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\HealthService.Application.AssemblyInfo.cs
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\HealthService.Application.csproj.CoreCompileInputs.cache
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\HealthService.Application.sourcelink.json
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\HealthSe.426B9923.Up2Date
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\HealthService.Application.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\refint\HealthService.Application.dll
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\HealthService.Application.pdb
+C:\school-management-system\backend\SchoolManagementSystem\Services\HealthService\HealthService.Application\obj\Debug\net8.0\ref\HealthService.Application.dll
