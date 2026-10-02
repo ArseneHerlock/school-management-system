@@ -26,6 +26,11 @@
   <Project Path="Services/StaffService/StaffService.Domain/StaffService.Domain.csproj" Id="cbea08fe-41aa-450c-8e89-d67b00f1c3c3" />
   <Project Path="Services/StaffService/StaffService.Infrastructure/StaffService.Infrastructure.csproj" Id="030af3b4-39b6-4e17-8de3-83ccf43788ea" />
 
+  <Project Path="Services/GradeService/GradeService.Domain/GradeService.Domain.csproj" />
+  <Project Path="Services/GradeService/GradeService.Application/GradeService.Application.csproj" />
+  <Project Path="Services/GradeService/GradeService.Infrastructure/GradeService.Infrastructure.csproj" />
+  <Project Path="Services/GradeService/GradeService.API/GradeService.API.csproj" />
+
   <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
   <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
 </Solution>
