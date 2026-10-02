@@ -38,4 +38,9 @@
 
   <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
   <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
+
+  <Project Path="Services/NewsService/NewsService.Domain/NewsService.Domain.csproj" />
+  <Project Path="Services/NewsService/NewsService.Application/NewsService.Application.csproj" />
+  <Project Path="Services/NewsService/NewsService.Infrastructure/NewsService.Infrastructure.csproj" />
+  <Project Path="Services/NewsService/NewsService.API/NewsService.API.csproj" />
 </Solution>

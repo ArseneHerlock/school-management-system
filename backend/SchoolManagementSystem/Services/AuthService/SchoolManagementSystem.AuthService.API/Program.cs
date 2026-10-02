@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+=======
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+>>>>>>> origin/feature/news-service
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -72,7 +76,11 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddControllers();
 
+<<<<<<< HEAD
 builder.Services.AddOpenApi();
+=======
+builder.Services.AddEndpointsApiExplorer(); builder.Services.AddSwaggerGen();
+>>>>>>> origin/feature/news-service
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
@@ -86,7 +94,11 @@ using (var scope = app.Services.CreateScope())
 
 if (app.Environment.IsDevelopment())
 {
+<<<<<<< HEAD
     app.MapOpenApi();
+=======
+    app.UseSwagger(); app.UseSwaggerUI();
+>>>>>>> origin/feature/news-service
 }
 
 app.UseHttpsRedirection();
@@ -96,3 +108,7 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/feature/news-service
