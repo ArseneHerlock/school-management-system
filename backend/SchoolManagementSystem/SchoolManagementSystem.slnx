@@ -1,5 +1,6 @@
 <Solution>
 <<<<<<< HEAD
+<<<<<<< HEAD
   <Project Path="Services/BillingService/BillingService.API/BillingService.API.csproj" Id="4e7426c1-c637-4a28-9781-72bc47d225c3" />
   <Project Path="Services/BillingService/BillingService.Application/BillingService.Application.csproj" Id="b8969ab4-ab58-4aba-b1e9-39499e64f384" />
   <Project Path="Services/BillingService/BillingService.Domain/BillingService.Domain.csproj" Id="e0030d83-a580-46cd-bb7f-d4972643fcb1" />
@@ -10,4 +11,13 @@
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Domain/SchoolManagementSystem.AuthService.Domain.csproj" Id="c67c1860-ef12-4a70-9ff9-c94776dd1472" />
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Infrastructure/SchoolManagementSystem.AuthService.Infrastructure.csproj" />
 >>>>>>> feature/authentication
+=======
+  <Project Path="Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj" />
+  <Project Path="Services/StudentService/StudentService.Domain/StudentService.Domain.csproj" />
+  <Project Path="Services/StudentService/StudentService.Application/StudentService.Application.csproj" />
+  <Project Path="Services/StudentService/StudentService.Infrastructure/StudentService.Infrastructure.csproj" />
+  <Project Path="Services/StudentService/StudentService.API/StudentService.API.csproj" />
+  <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
+  <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
+>>>>>>> feature/student-service
 </Solution>
