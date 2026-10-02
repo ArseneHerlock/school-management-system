@@ -31,6 +31,11 @@
   <Project Path="Services/GradeService/GradeService.Infrastructure/GradeService.Infrastructure.csproj" />
   <Project Path="Services/GradeService/GradeService.API/GradeService.API.csproj" />
 
+  <Project Path="Services/ScheduleService/ScheduleService.Domain/ScheduleService.Domain.csproj" />
+  <Project Path="Services/ScheduleService/ScheduleService.Application/ScheduleService.Application.csproj" />
+  <Project Path="Services/ScheduleService/ScheduleService.Infrastructure/ScheduleService.Infrastructure.csproj" />
+  <Project Path="Services/ScheduleService/ScheduleService.API/ScheduleService.API.csproj" />
+
   <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
   <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
 </Solution>
