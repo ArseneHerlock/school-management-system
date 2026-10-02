@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Visual Studio
 .vs/
 =======
@@ -172,3 +173,20 @@ coverage/
 
 launchSettings.local.json
 >>>>>>> feature/BillingService
+=======
+# Chặn thư mục tạm của Visual Studio ở mọi cấp
+**/.vs/
+**/.idea/
+*.user
+*.suo
+
+# Chặn toàn bộ thư mục bin và obj ở mọi dự án con
+**/[Bb]in/
+**/[Oo]bj/
+
+# Chặn file cấu hình môi trường local
+appsettings.Development.json
+
+*.txt
+*
+>>>>>>> feature/authentication
