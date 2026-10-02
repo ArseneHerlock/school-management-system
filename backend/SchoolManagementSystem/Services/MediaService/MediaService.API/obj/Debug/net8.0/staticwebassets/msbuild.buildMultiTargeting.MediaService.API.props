@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\MediaService.API.props" />
-</Project>

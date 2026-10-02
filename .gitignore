@@ -2,6 +2,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Visual Studio
 .vs/
 =======
@@ -189,6 +190,8 @@ coverage/
 launchSettings.local.json
 >>>>>>> feature/BillingService
 =======
+=======
+>>>>>>> origin/feature/communication-service
 # Chặn thư mục tạm của Visual Studio ở mọi cấp
 **/.vs/
 **/.idea/
@@ -203,6 +206,7 @@ launchSettings.local.json
 appsettings.Development.json
 
 *.txt
+<<<<<<< HEAD
 *
 >>>>>>> feature/authentication
 =======
@@ -259,3 +263,6 @@ Desktop.ini
 *.swp
 *.swo
 >>>>>>> origin/feature/news-service
+=======
+*.docx
+>>>>>>> origin/feature/communication-service

@@ -43,4 +43,9 @@
   <Project Path="Services/NewsService/NewsService.Application/NewsService.Application.csproj" />
   <Project Path="Services/NewsService/NewsService.Infrastructure/NewsService.Infrastructure.csproj" />
   <Project Path="Services/NewsService/NewsService.API/NewsService.API.csproj" />
+
+  <Project Path="Services/CommunicationService/CommunicationService.API/CommunicationService.API.csproj" />
+  <Project Path="Services/CommunicationService/CommunicationService.Application/CommunicationService.Application.csproj" />
+  <Project Path="Services/CommunicationService/CommunicationService.Domain/CommunicationService.Domain.csproj" />
+  <Project Path="Services/CommunicationService/CommunicationService.Infrastructure/CommunicationService.Infrastructure.csproj" />
 </Solution>
