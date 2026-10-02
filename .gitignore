@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Visual Studio
 .vs/
 =======
@@ -13,11 +14,16 @@
 .vs/
 .vscode/
 
+=======
+# Visual Studio
+.vs/
+>>>>>>> feature/StaffService
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
 
+<<<<<<< HEAD
 # Visual Studio Code
 .vscode/*
 !.vscode/extensions.json
@@ -190,3 +196,7 @@ appsettings.Development.json
 *.txt
 *
 >>>>>>> feature/authentication
+=======
+**/bin/
+**/obj/
+>>>>>>> feature/StaffService
