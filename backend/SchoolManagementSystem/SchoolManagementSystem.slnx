@@ -1,23 +1,26 @@
 <Solution>
-<<<<<<< HEAD
-<<<<<<< HEAD
   <Project Path="Services/BillingService/BillingService.API/BillingService.API.csproj" Id="4e7426c1-c637-4a28-9781-72bc47d225c3" />
   <Project Path="Services/BillingService/BillingService.Application/BillingService.Application.csproj" Id="b8969ab4-ab58-4aba-b1e9-39499e64f384" />
   <Project Path="Services/BillingService/BillingService.Domain/BillingService.Domain.csproj" Id="e0030d83-a580-46cd-bb7f-d4972643fcb1" />
   <Project Path="Services/BillingService/BillingService.Infrastructure/BillingService.Infrastructure.csproj" Id="6be569a5-c31a-42fe-a967-2be95ea1e053" />
-=======
+
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.API/SchoolManagementSystem.AuthService.API.csproj" Id="c6dee820-2d5f-477a-9498-3c500ccbcbac" />
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Application/SchoolManagementSystem.AuthService.Application.csproj" Id="0480f735-e0ea-4563-87c2-c0bcad3dfb78" />
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Domain/SchoolManagementSystem.AuthService.Domain.csproj" Id="c67c1860-ef12-4a70-9ff9-c94776dd1472" />
   <Project Path="Services/AuthService/SchoolManagementSystem.AuthService.Infrastructure/SchoolManagementSystem.AuthService.Infrastructure.csproj" />
->>>>>>> feature/authentication
-=======
+
   <Project Path="Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj" />
+
   <Project Path="Services/StudentService/StudentService.Domain/StudentService.Domain.csproj" />
   <Project Path="Services/StudentService/StudentService.Application/StudentService.Application.csproj" />
   <Project Path="Services/StudentService/StudentService.Infrastructure/StudentService.Infrastructure.csproj" />
   <Project Path="Services/StudentService/StudentService.API/StudentService.API.csproj" />
+
+  <Project Path="Services/ParentService/ParentService.Domain/ParentService.Domain.csproj" />
+  <Project Path="Services/ParentService/ParentService.Application/ParentService.Application.csproj" />
+  <Project Path="Services/ParentService/ParentService.Infrastructure/ParentService.Infrastructure.csproj" />
+  <Project Path="Services/ParentService/ParentService.API/ParentService.API.csproj" />
+
   <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
   <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
->>>>>>> feature/student-service
 </Solution>
