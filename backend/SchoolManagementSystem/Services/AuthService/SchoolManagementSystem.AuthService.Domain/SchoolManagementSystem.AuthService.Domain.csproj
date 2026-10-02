@@ -1,17 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-<<<<<<< HEAD
     <TargetFramework>net10.0</TargetFramework>
-=======
-    <TargetFramework>net8.0</TargetFramework>
->>>>>>> origin/feature/news-service
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
 </Project>
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/feature/news-service

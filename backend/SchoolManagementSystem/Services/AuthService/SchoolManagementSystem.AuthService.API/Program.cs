@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-=======
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
->>>>>>> origin/feature/news-service
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -14,9 +10,12 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
 // Connect to Database
-var connectionString = builder.Configuration.GetConnectionString("AuthDb") ?? throw new InvalidOperationException("ConnectionString 'AuthDb' was not be found.");
+var connectionString = builder.Configuration.GetConnectionString("AuthDb")
+    ?? throw new InvalidOperationException("ConnectionString 'AuthDb' was not be found.");
+
 builder.Services.AddDbContext<AuthDbContext>(option => option.UseNpgsql(connectionString));
 builder.Services.AddDataProtection();
+
 // Set rule for password
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
 {
@@ -29,34 +28,34 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
     options.Lockout.MaxFailedAccessAttempts = 5;
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
 })
-    .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<AuthDbContext>()
-    .AddDefaultTokenProviders();
+.AddRoles<IdentityRole>()
+.AddEntityFrameworkStores<AuthDbContext>()
+.AddDefaultTokenProviders();
 
 builder.Services.AddInfrastructure();
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(option =>
     {
         option.TokenValidationParameters = new TokenValidationParameters
         {
-           
             ValidateIssuer = true,
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
 
-         
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
 
-            
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(
-                    builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("Jwt signing key is not configured")
+                    builder.Configuration["Jwt:Key"]
+                    ?? throw new InvalidOperationException("Jwt signing key is not configured")
                 )
             )
         };
     });
+
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("MustNotChangePassword", policy =>
@@ -76,29 +75,22 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddControllers();
 
-<<<<<<< HEAD
 builder.Services.AddOpenApi();
-=======
-builder.Services.AddEndpointsApiExplorer(); builder.Services.AddSwaggerGen();
->>>>>>> origin/feature/news-service
 
 var app = builder.Build();
+
 using (var scope = app.Services.CreateScope())
 {
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
     await IdentitySeeder.SeedRolesAsync(roleManager);
     await AdminSeeder.SeederAsync(userManager, roleManager, builder.Configuration);
 }
 
-
 if (app.Environment.IsDevelopment())
 {
-<<<<<<< HEAD
     app.MapOpenApi();
-=======
-    app.UseSwagger(); app.UseSwaggerUI();
->>>>>>> origin/feature/news-service
 }
 
 app.UseHttpsRedirection();
@@ -108,7 +100,3 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/feature/news-service
