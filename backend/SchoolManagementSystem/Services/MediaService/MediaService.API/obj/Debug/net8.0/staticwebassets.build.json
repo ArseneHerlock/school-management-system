@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "xcYVQbesBc7EwBDpSk1WcsCfqfDOX4kX+4bO3hIEhM4=",
+  "Source": "MediaService.API",
+  "BasePath": "_content/MediaService.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
