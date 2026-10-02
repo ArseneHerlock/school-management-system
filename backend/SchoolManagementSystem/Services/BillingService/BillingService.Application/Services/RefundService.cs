@@ -1,0 +1,52 @@
+using BillingService.Application.Abstractions.Persistence;
+using BillingService.Application.DTOs;
+using BillingService.Domain.Entities;
+using BillingService.Domain.Enums;
+
+namespace BillingService.Application.Services;
+
+public sealed class RefundService(
+    IPaymentRepository payments,
+    IRefundRepository refunds,
+    IUnitOfWork unitOfWork)
+{
+    public async Task<RefundResponse> CreateAsync(
+        CreateRefundRequest request,
+        CancellationToken cancellationToken)
+    {
+        var payment = await payments.GetAsync(request.PaymentId, cancellationToken)
+            ?? throw new KeyNotFoundException("Payment not found.");
+
+        if (payment.Status != PaymentStatus.Succeeded)
+        {
+            throw new InvalidOperationException(
+                "Only succeeded payments can be refunded.");
+        }
+
+        var alreadyRefunded = await refunds.GetCompletedAmountAsync(
+            payment.Id,
+            cancellationToken);
+
+        if (alreadyRefunded + request.Amount > payment.Amount)
+        {
+            throw new InvalidOperationException(
+                "Refund exceeds refundable amount.");
+        }
+
+        var refund = new Refund(
+            payment.Id,
+            request.Amount,
+            request.Reason);
+
+        refund.Complete();
+
+        await refunds.AddAsync(refund, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return new(
+            refund.Id,
+            refund.PaymentId,
+            refund.Amount,
+            refund.Status.ToString());
+    }
+}

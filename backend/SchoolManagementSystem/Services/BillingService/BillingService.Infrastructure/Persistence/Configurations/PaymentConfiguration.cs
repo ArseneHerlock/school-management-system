@@ -1,0 +1,3 @@
+using BillingService.Domain.Entities;using Microsoft.EntityFrameworkCore;using Microsoft.EntityFrameworkCore.Metadata.Builders;
+namespace BillingService.Infrastructure.Persistence.Configurations;
+public sealed class PaymentConfiguration:IEntityTypeConfiguration<Payment>{public void Configure(EntityTypeBuilder<Payment>b){b.ToTable("payments");b.HasKey(x=>x.Id);b.Property(x=>x.Amount).HasPrecision(18,2);b.Property(x=>x.IdempotencyKey).HasMaxLength(100).IsRequired();b.Property(x=>x.ExternalTransactionId).HasMaxLength(200);b.HasIndex(x=>x.IdempotencyKey).IsUnique();b.HasIndex(x=>x.ExternalTransactionId);}}
