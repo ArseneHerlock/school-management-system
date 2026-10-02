@@ -1,0 +1,788 @@
+{
+  "info": {
+    "_postman_id": "7a35c1f0-a63e-4537-8b01-schedule-service-tests",
+    "name": "ScheduleService - Kịch bản kiểm thử API",
+    "description": "Bộ kịch bản kiểm thử toàn diện cho microservice ScheduleService:\n1. Kiểm tra trạng thái & Dữ liệu mẫu khởi tạo\n2. Quy trình kiểm thử Thêm & Duyệt sự kiện (Teacher tạo -> Pending -> Admin duyệt / Admin từ chối)\n3. Kiểm thử phân quyền hiển thị (Parent chỉ xem Tiết học & Sự kiện trường đã duyệt; Teacher; Admin)\n4. Đầy đủ thao tác CRUD (Xem chi tiết, Cập nhật, Xóa với kiểm tra quyền)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5015",
+      "type": "string"
+    },
+    {
+      "key": "pendingScheduleId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "rejectedScheduleId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminScheduleId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Kiểm tra trạng thái & Dữ liệu mẫu (Health & Seed)",
+      "item": [
+        {
+          "name": "01 - Health Check (Kiểm tra Service đang chạy)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            },
+            "description": "Kiểm tra xem ScheduleService có phản hồi thành công trên cổng 5015 không."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Body confirms service running\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"ScheduleService\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Xem toàn bộ lịch (Admin View)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "admin"]
+            },
+            "description": "Lấy toàn bộ lịch trình ở mọi trạng thái và loại sự kiện dành cho Admin."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response is an array\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.be.an(\"array\");",
+                  "    pm.expect(json.length).to.be.above(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Danh sách sự kiện chờ phê duyệt (Pending)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "pending"]
+            },
+            "description": "Danh sách các sự kiện do Giáo viên tạo đang ở trạng thái Pending cần Admin duyệt."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"All returned items have TrangThai == Pending (0)\", function () {",
+                  "    var json = pm.response.json();",
+                  "    json.forEach(item => {",
+                  "        pm.expect(item.trangThai).to.eql(0);",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Thống kê sự kiện theo tháng",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/statistics?thang=10&nam=2026&lopId=lop-choid-2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "statistics"],
+              "query": [
+                { "key": "thang", "value": "10" },
+                { "key": "nam", "value": "2026" },
+                { "key": "lopId", "value": "lop-choid-2" }
+              ]
+            },
+            "description": "Thống kê số lượng theo loại sự kiện: Hoạt động, Họp, Kiểm tra, Lễ/nghỉ, Nhắc nhở, Tiết học..."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Statistics structure is valid\", function () {",
+                  "    var json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"tongSoSuKien\");",
+                  "    pm.expect(json).to.have.property(\"thang\", 10);",
+                  "    pm.expect(json).to.have.property(\"nam\", 2026);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Danh sách sự kiện sắp tới trong 7 ngày",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/upcoming?days=7",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "upcoming"],
+              "query": [
+                { "key": "days", "value": "7" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Upcoming list is an array\", function () {",
+                  "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. Luồng Phê duyệt sự kiện (Approval Workflow)",
+      "item": [
+        {
+          "name": "01 - Giáo viên tạo sự kiện (Tự động Pending)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tieuDe\": \"Hội thi vẽ tranh sáng tạo chào mừng 20/11\",\n  \"moTa\": \"Các bé tham gia vẽ tranh trên khổ giấy A3 chủ đề Thầy Cô và Mái Trường\",\n  \"loaiSuKien\": 1,\n  \"ngay\": \"2026-11-18\",\n  \"gioBatDau\": \"08:30\",\n  \"gioKetThuc\": \"10:30\",\n  \"diaDiem\": \"Sân trường\",\n  \"lopId\": \"lop-choid-2\",\n  \"tenLop\": \"Hoa Hướng Dương\",\n  \"isToanTruong\": false,\n  \"nguoiTaoId\": \"gv-lan-1\",\n  \"tenNguoiTao\": \"Cô Nguyễn Thị Lan\",\n  \"vaiTroNguoiTao\": \"GiaoVien\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules"]
+            },
+            "description": "Khi Giáo viên tạo sự kiện, hệ thống tự động gán TrangThai = Pending (0) để chờ Admin duyệt."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.test(\"Status is Pending (0)\", function () {",
+                  "    pm.expect(json.trangThai).to.eql(0);",
+                  "});",
+                  "pm.collectionVariables.set(\"pendingScheduleId\", json.id);",
+                  "console.log(\"Saved pendingScheduleId:\", json.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Xem chi tiết sự kiện vừa tạo theo ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/{{pendingScheduleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "{{pendingScheduleId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.test(\"Event matches created ID and is Pending\", function () {",
+                  "    pm.expect(json.id).to.eql(pm.collectionVariables.get(\"pendingScheduleId\"));",
+                  "    pm.expect(json.trangThai).to.eql(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Phụ huynh xem lịch (Xác minh sự kiện Pending KHÔNG xuất hiện)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/parent?lopId=lop-choid-2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "parent"],
+              "query": [
+                { "key": "lopId", "value": "lop-choid-2" }
+              ]
+            },
+            "description": "Phụ huynh không được phép nhìn thấy bất kỳ sự kiện nào đang ở trạng thái Pending."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var items = pm.response.json();",
+                  "var targetId = pm.collectionVariables.get(\"pendingScheduleId\");",
+                  "var found = items.some(x => x.id === targetId);",
+                  "pm.test(\"Pending event is NOT visible to Parent\", function () {",
+                  "    pm.expect(found).to.be.false;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Admin phê duyệt sự kiện (Approve)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nguoiDuyetId\": \"admin-1\",\n  \"tenNguoiDuyet\": \"Hiệu Trưởng\",\n  \"ghiChu\": \"Đồng ý duyệt tổ chức hội thi vẽ tranh 20/11 cho các bé.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/{{pendingScheduleId}}/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "{{pendingScheduleId}}", "approve"]
+            },
+            "description": "Admin duyệt sự kiện, trạng thái chuyển từ Pending sang Approved."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.test(\"Status is now Approved (1)\", function () {",
+                  "    pm.expect(json.trangThai).to.eql(1);",
+                  "    pm.expect(json.nguoiDuyetId).to.eql(\"admin-1\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Phụ huynh xem lại lịch (Xác minh sự kiện ĐÃ xuất hiện)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/parent?lopId=lop-choid-2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "parent"],
+              "query": [
+                { "key": "lopId", "value": "lop-choid-2" }
+              ]
+            },
+            "description": "Sau khi Admin phê duyệt, phụ huynh lớp Chồi đã có thể thấy sự kiện hoạt động này."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var items = pm.response.json();",
+                  "var targetId = pm.collectionVariables.get(\"pendingScheduleId\");",
+                  "var found = items.some(x => x.id === targetId);",
+                  "pm.test(\"Approved event IS NOW visible to Parent\", function () {",
+                  "    pm.expect(found).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 - Giáo viên tạo thêm sự kiện để test Từ chối (Pending)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tieuDe\": \"Cắm trại qua đêm tại sân trường\",\n  \"moTa\": \"Hoạt động cắm trại ngủ lều qua đêm cho trẻ lớp Chồi\",\n  \"loaiSuKien\": 1,\n  \"ngay\": \"2026-11-28\",\n  \"gioBatDau\": \"18:00\",\n  \"gioKetThuc\": \"06:00\",\n  \"diaDiem\": \"Sân trường\",\n  \"lopId\": \"lop-choid-2\",\n  \"tenLop\": \"Hoa Hướng Dương\",\n  \"isToanTruong\": false,\n  \"nguoiTaoId\": \"gv-lan-1\",\n  \"tenNguoiTao\": \"Cô Nguyễn Thị Lan\",\n  \"vaiTroNguoiTao\": \"GiaoVien\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.collectionVariables.set(\"rejectedScheduleId\", json.id);",
+                  "console.log(\"Saved rejectedScheduleId:\", json.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 - Admin từ chối sự kiện kèm lý do (Reject)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nguoiDuyetId\": \"admin-1\",\n  \"tenNguoiDuyet\": \"Hiệu Trưởng\",\n  \"lyDoTuChoi\": \"Không đảm bảo sức khoẻ và an toàn cho trẻ mầm non khi ngủ ngoài trời qua đêm.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/{{rejectedScheduleId}}/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "{{rejectedScheduleId}}", "reject"]
+            },
+            "description": "Admin từ chối sự kiện với lý do cụ thể."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.test(\"Status is Rejected (2) and reason is stored\", function () {",
+                  "    pm.expect(json.trangThai).to.eql(2);",
+                  "    pm.expect(json.lyDoTuChoi).to.include(\"Không đảm bảo sức khoẻ\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 - Phụ huynh xem lịch (Xác minh sự kiện Rejected KHÔNG xuất hiện)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/parent?lopId=lop-choid-2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "parent"],
+              "query": [
+                { "key": "lopId", "value": "lop-choid-2" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var items = pm.response.json();",
+                  "var rejId = pm.collectionVariables.get(\"rejectedScheduleId\");",
+                  "var found = items.some(x => x.id === rejId);",
+                  "pm.test(\"Rejected event is NOT visible to Parent\", function () {",
+                  "    pm.expect(found).to.be.false;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03. Kiểm thử phân quyền hiển thị (Role-based Visibility)",
+      "item": [
+        {
+          "name": "01 - Phụ huynh xem lịch (Chỉ Tiết học & Sự kiện trường đã duyệt)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/parent?lopId=lop-choid-2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "parent"],
+              "query": [
+                { "key": "lopId", "value": "lop-choid-2" }
+              ]
+            },
+            "description": "Kiểm tra quyền Phụ huynh: CHỈ thấy các sự kiện đã duyệt và chỉ thuộc loại Tiết học (6), Hoạt động (1), Lễ/nghỉ (4). Hoàn toàn KHÔNG thấy Họp (2) hay Nhắc nhở (5)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var items = pm.response.json();",
+                  "var allowedTypes = [1, 4, 6]; // HoatDong, LeNghi, TietHoc",
+                  "pm.test(\"All visible events must be Approved and allowed types only\", function () {",
+                  "    items.forEach(ev => {",
+                  "        pm.expect(ev.trangThai, \"Event must be Approved\").to.eql(1);",
+                  "        pm.expect(allowedTypes, \"Event type must be TietHoc, HoatDong, or LeNghi\").to.include(ev.loaiSuKien);",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Giáo viên xem lịch (Xem sự kiện đã duyệt, Lịch họp, Sự kiện mình tạo)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/teacher?teacherId=gv-lan-1&lopId=lop-choid-2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "teacher"],
+              "query": [
+                { "key": "teacherId", "value": "gv-lan-1" },
+                { "key": "lopId", "value": "lop-choid-2" }
+              ]
+            },
+            "description": "Giáo viên thấy được các buổi họp nội bộ (Hop = 2) và thấy được sự kiện do chính mình tạo."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var items = pm.response.json();",
+                  "var hasMeeting = items.some(x => x.loaiSuKien === 2);",
+                  "pm.test(\"Teacher CAN view Meeting (Hop) events\", function () {",
+                  "    pm.expect(hasMeeting).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Quản trị viên xem toàn bộ lịch (Tất cả trạng thái & mọi loại)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "admin"]
+            },
+            "description": "Admin có quyền lực cao nhất, thấy tất cả sự kiện Pending, Approved, Rejected."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var items = pm.response.json();",
+                  "pm.test(\"Admin receives full event list\", function () {",
+                  "    pm.expect(items.length).to.be.above(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04. Đầy đủ CRUD - Cập nhật & Xóa (Update & Delete)",
+      "item": [
+        {
+          "name": "01 - Admin tạo sự kiện mới (Tự động Approved ngay)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tieuDe\": \"Đêm hội Giáng Sinh 2026\",\n  \"moTa\": \"Tổ chức tiệc giáng sinh, phát quà cho toàn trường\",\n  \"loaiSuKien\": 1,\n  \"ngay\": \"2026-12-24\",\n  \"gioBatDau\": \"18:00\",\n  \"gioKetThuc\": \"20:30\",\n  \"diaDiem\": \"Hội trường lớn\",\n  \"isToanTruong\": true,\n  \"nguoiTaoId\": \"admin-1\",\n  \"tenNguoiTao\": \"Ban Giám Hiệu\",\n  \"vaiTroNguoiTao\": \"Admin\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules"]
+            },
+            "description": "Admin tạo sự kiện sẽ tự động được Approved ngay lập tức mà không cần qua bước duyệt."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201 Created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.test(\"Event created by Admin is auto Approved (1)\", function () {",
+                  "    pm.expect(json.trangThai).to.eql(1);",
+                  "});",
+                  "pm.collectionVariables.set(\"adminScheduleId\", json.id);",
+                  "console.log(\"Saved adminScheduleId:\", json.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Cập nhật thông tin sự kiện",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tieuDe\": \"Đêm hội Giáng Sinh 2026 & Tiệc buffet bánh ngọt\",\n  \"moTa\": \"Cập nhật thêm chương trình biểu diễn nhạc kịch của học sinh\",\n  \"loaiSuKien\": 1,\n  \"ngay\": \"2026-12-24\",\n  \"gioBatDau\": \"17:30\",\n  \"gioKetThuc\": \"21:00\",\n  \"diaDiem\": \"Hội trường lớn & Sân trung tâm\",\n  \"isToanTruong\": true,\n  \"nguoiCapNhatId\": \"admin-1\",\n  \"vaiTroNguoiCapNhat\": \"Admin\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/{{adminScheduleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "{{adminScheduleId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.test(\"Title updated successfully\", function () {",
+                  "    pm.expect(json.tieuDe).to.include(\"buffet\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Giáo viên khác không được xóa sự kiện của người khác (Test 400 Bad Request)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/{{adminScheduleId}}?userId=gv-khac-2&userRole=GiaoVien",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "{{adminScheduleId}}"],
+              "query": [
+                { "key": "userId", "value": "gv-khac-2" },
+                { "key": "userRole", "value": "GiaoVien" }
+              ]
+            },
+            "description": "Kiểm tra ràng buộc bảo mật: Giáo viên không thể xóa sự kiện do Admin hoặc giáo viên khác tạo."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Admin xóa sự kiện thành công",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/{{adminScheduleId}}?userId=admin-1&userRole=Admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "{{adminScheduleId}}"],
+              "query": [
+                { "key": "userId", "value": "admin-1" },
+                { "key": "userRole", "value": "Admin" }
+              ]
+            },
+            "description": "Admin có quyền xóa bất kỳ sự kiện nào."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Kiểm tra lại sự kiện đã xóa (Trả về 404 Not Found)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedules/{{adminScheduleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedules", "{{adminScheduleId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404 Not Found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
