@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using ParentService.API.GrpcServices;
 using ParentService.Application;
 using ParentService.Infrastructure;
@@ -23,6 +24,19 @@ using (var scope = app.Services.CreateScope())
     {
         var context = scope.ServiceProvider.GetRequiredService<ParentDbContext>();
         context.Database.EnsureCreated();
+
+        // Tự động bổ sung các cột mới vào bảng PhuHuynh nếu cơ sở dữ liệu đã tồn tại từ trước
+        var alterSql = @"
+            ALTER TABLE ""PhuHuynh""
+                ADD COLUMN IF NOT EXISTS ""Email"" VARCHAR(150) NULL,
+                ADD COLUMN IF NOT EXISTS ""DiaChi"" VARCHAR(500) NULL,
+                ADD COLUMN IF NOT EXISTS ""MoiQuanHe"" VARCHAR(50) NULL,
+                ADD COLUMN IF NOT EXISTS ""NgheNghiep"" VARCHAR(150) NULL,
+                ADD COLUMN IF NOT EXISTS ""NoiLamViec"" VARCHAR(250) NULL,
+                ADD COLUMN IF NOT EXISTS ""CCCD"" VARCHAR(20) NULL,
+                ADD COLUMN IF NOT EXISTS ""NgaySinh"" TIMESTAMP WITH TIME ZONE NULL,
+                ADD COLUMN IF NOT EXISTS ""GioiTinh"" VARCHAR(10) NULL;";
+        context.Database.ExecuteSqlRaw(alterSql);
     }
     catch (Exception ex)
     {
@@ -37,7 +51,10 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAuthorization();
 
