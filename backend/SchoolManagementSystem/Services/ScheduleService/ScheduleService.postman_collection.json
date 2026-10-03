@@ -37,9 +37,8 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/",
-              "host": ["{{baseUrl}}"],
-              "path": [""]
+              "raw": "{{baseUrl}}",
+              "host": ["{{baseUrl}}"]
             },
             "description": "Kiểm tra xem ScheduleService có phản hồi thành công trên cổng 5015 không."
           },
