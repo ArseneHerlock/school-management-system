@@ -14,7 +14,7 @@ builder.Services.AddInfrastructureServices(builder.Configuration);
 
 var app = builder.Build();
 
-// Auto-migrate or ensure database tables are created in PostgreSQL / InMemory
+// Auto-migrate or ensure database tables are created in PostgreSQL
 using (var scope = app.Services.CreateScope())
 {
     try
@@ -25,7 +25,7 @@ using (var scope = app.Services.CreateScope())
     catch (Exception ex)
     {
         var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "Lỗi trong quá trình khởi tạo cơ sở dữ liệu.");
+        logger.LogError(ex, "Lỗi trong quá trình khởi tạo cơ sở dữ liệu PostgreSQL.");
     }
 }
 
@@ -35,10 +35,14 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapGet("/", () => "StudentService API is running with PostgreSQL database.");
 
 app.Run();

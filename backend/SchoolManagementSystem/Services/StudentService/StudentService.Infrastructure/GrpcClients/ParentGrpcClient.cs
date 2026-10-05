@@ -75,8 +75,8 @@ public class ParentGrpcClient : IParentGrpcClient
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Lỗi khi gọi gRPC GetParentsByIds");
-            throw;
+            _logger.LogWarning("Không thể kết nối đến ParentService qua gRPC ({Message}). Trả về thông tin liên kết cơ bản.", ex.Message);
+            return new Dictionary<string, ParentGrpcDto>();
         }
     }
 

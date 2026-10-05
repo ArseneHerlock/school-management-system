@@ -12,20 +12,21 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
-        var rawConnStr = configuration.GetConnectionString("StudentDatabase");
+        var rawConnStr = configuration.GetConnectionString("StudentDatabase")
+                         ?? configuration.GetConnectionString("DefaultConnection");
 
-        if (string.IsNullOrWhiteSpace(rawConnStr) || rawConnStr.Equals("InMemory", StringComparison.OrdinalIgnoreCase))
+        if (string.IsNullOrWhiteSpace(rawConnStr))
         {
-            services.AddDbContext<StudentDbContext>(options =>
-                options.UseInMemoryDatabase("StudentDb"));
+            throw new InvalidOperationException(
+                "Connection string 'StudentDatabase' is not configured. " +
+                "Please configure Neon PostgreSQL connection string in appsettings.json or environment variables.");
         }
-        else
-        {
-            var effectiveConnStr = NormalizePostgreSqlConnectionString(rawConnStr);
 
-            services.AddDbContext<StudentDbContext>(options =>
-                options.UseNpgsql(effectiveConnStr, b => b.MigrationsAssembly(typeof(StudentDbContext).Assembly.FullName)));
-        }
+        var effectiveConnStr = NormalizePostgreSqlConnectionString(rawConnStr);
+
+        services.AddDbContext<StudentDbContext>(options =>
+            options.UseNpgsql(effectiveConnStr, b =>
+                b.MigrationsAssembly(typeof(StudentDbContext).Assembly.FullName)));
 
         services.AddScoped<IStudentDbContext>(provider => provider.GetRequiredService<StudentDbContext>());
 
