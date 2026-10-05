@@ -10,22 +10,19 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
-        var rawConnStr = configuration.GetConnectionString("ScheduleDatabase") 
-                         ?? configuration.GetConnectionString("DefaultConnection")
-                         ?? configuration.GetConnectionString("StudentDatabase");
+        var rawConnStr = configuration.GetConnectionString("ScheduleDatabase")
+                         ?? configuration.GetConnectionString("DefaultConnection");
 
-        if (string.IsNullOrWhiteSpace(rawConnStr) || rawConnStr.Equals("InMemory", StringComparison.OrdinalIgnoreCase))
-        {
-            services.AddDbContext<ScheduleDbContext>(options =>
-                options.UseInMemoryDatabase("ScheduleDb"));
-        }
-        else
-        {
-            var effectiveConnStr = NormalizePostgreSqlConnectionString(rawConnStr);
+        if (string.IsNullOrWhiteSpace(rawConnStr))
+            throw new InvalidOperationException(
+                "Connection string 'ScheduleDatabase' is not configured. " +
+                "Please set it in appsettings.json or environment variables.");
 
-            services.AddDbContext<ScheduleDbContext>(options =>
-                options.UseNpgsql(effectiveConnStr, b => b.MigrationsAssembly(typeof(ScheduleDbContext).Assembly.FullName)));
-        }
+        var effectiveConnStr = NormalizePostgreSqlConnectionString(rawConnStr);
+
+        services.AddDbContext<ScheduleDbContext>(options =>
+            options.UseNpgsql(effectiveConnStr, b =>
+                b.MigrationsAssembly(typeof(ScheduleDbContext).Assembly.FullName)));
 
         services.AddScoped<IScheduleDbContext>(provider => provider.GetRequiredService<ScheduleDbContext>());
 

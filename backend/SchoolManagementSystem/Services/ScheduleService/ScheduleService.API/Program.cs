@@ -24,9 +24,11 @@ using (var scope = app.Services.CreateScope())
     try
     {
         var context = scope.ServiceProvider.GetRequiredService<ScheduleDbContext>();
+
+        // Tao bang neu chua ton tai (lan dau deploy)
         context.Database.EnsureCreated();
 
-        // Seed sample data if empty to support UI matching screenshots
+        // Tu dong seed du lieu mau neu bang LichTrinh dang trong
         if (!context.LichTrinhs.Any())
         {
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
