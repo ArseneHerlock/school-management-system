@@ -21,6 +21,7 @@ services:
 
   attendance-service:
     image: ghcr.io/arseneherlock/school-attendance:latest
+    pull_policy: always
     container_name: school-attendance
     restart: unless-stopped
     ports:
@@ -41,6 +42,7 @@ services:
 
   auth-service:
     image: ghcr.io/arseneherlock/school-auth:latest
+    pull_policy: always
     container_name: school-auth
     restart: unless-stopped
     ports:
@@ -53,6 +55,7 @@ services:
 
   billing-service:
     image: ghcr.io/arseneherlock/school-billing:latest
+    pull_policy: always
     container_name: school-billing
     restart: unless-stopped
     ports:
@@ -65,6 +68,7 @@ services:
 
   class-service:
     image: ghcr.io/arseneherlock/school-class:latest
+    pull_policy: always
     container_name: school-class
     restart: unless-stopped
     ports:
@@ -77,6 +81,7 @@ services:
 
   communication-service:
     image: ghcr.io/arseneherlock/school-communication:latest
+    pull_policy: always
     container_name: school-communication
     restart: unless-stopped
     ports:
@@ -97,6 +102,7 @@ services:
 
   grade-service:
     image: ghcr.io/arseneherlock/school-grade:latest
+    pull_policy: always
     container_name: school-grade
     restart: unless-stopped
     ports:
@@ -109,6 +115,7 @@ services:
 
   health-service:
     image: ghcr.io/arseneherlock/school-health:latest
+    pull_policy: always
     container_name: school-health
     restart: unless-stopped
     ports:
@@ -121,6 +128,7 @@ services:
 
   media-service:
     image: ghcr.io/arseneherlock/school-media:latest
+    pull_policy: always
     container_name: school-media
     restart: unless-stopped
     ports:
@@ -135,6 +143,7 @@ services:
 
   news-service:
     image: ghcr.io/arseneherlock/school-news:latest
+    pull_policy: always
     container_name: school-news
     restart: unless-stopped
     ports:
@@ -157,6 +166,7 @@ services:
 
   parent-service:
     image: ghcr.io/arseneherlock/school-parent:latest
+    pull_policy: always
     container_name: school-parent
     restart: unless-stopped
     ports:
@@ -169,6 +179,7 @@ services:
 
   schedule-service:
     image: ghcr.io/arseneherlock/school-schedule:latest
+    pull_policy: always
     container_name: school-schedule
     restart: unless-stopped
     ports:
@@ -181,6 +192,7 @@ services:
 
   staff-service:
     image: ghcr.io/arseneherlock/school-staff:latest
+    pull_policy: always
     container_name: school-staff
     restart: unless-stopped
     ports:
@@ -193,6 +205,7 @@ services:
 
   student-service:
     image: ghcr.io/arseneherlock/school-student:latest
+    pull_policy: always
     container_name: school-student
     restart: unless-stopped
     ports:
