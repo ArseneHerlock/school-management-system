@@ -14,7 +14,7 @@ on:
 jobs:
   build-and-test:
     name: Build and Test Backend
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
       - name: Checkout source code
