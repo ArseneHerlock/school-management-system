@@ -1,4 +1,5 @@
 name: school-management-system
+
 services:
   rabbitmq:
     image: rabbitmq:3-management-alpine
@@ -19,7 +20,7 @@ services:
       - school-network
 
   attendance-service:
-    image: school-attendance:latest
+    image: ghcr.io/arseneherlock/school-attendance:latest
     container_name: school-attendance
     restart: unless-stopped
     ports:
@@ -39,7 +40,7 @@ services:
       - school-network
 
   auth-service:
-    image: school-auth:latest
+    image: ghcr.io/arseneherlock/school-auth:latest
     container_name: school-auth
     restart: unless-stopped
     ports:
@@ -51,7 +52,7 @@ services:
       - school-network
 
   billing-service:
-    image: school-billing:latest
+    image: ghcr.io/arseneherlock/school-billing:latest
     container_name: school-billing
     restart: unless-stopped
     ports:
@@ -63,7 +64,7 @@ services:
       - school-network
 
   class-service:
-    image: school-class:latest
+    image: ghcr.io/arseneherlock/school-class:latest
     container_name: school-class
     restart: unless-stopped
     ports:
@@ -75,7 +76,7 @@ services:
       - school-network
 
   communication-service:
-    image: school-communication:latest
+    image: ghcr.io/arseneherlock/school-communication:latest
     container_name: school-communication
     restart: unless-stopped
     ports:
@@ -95,7 +96,7 @@ services:
       - school-network
 
   grade-service:
-    image: school-grade:latest
+    image: ghcr.io/arseneherlock/school-grade:latest
     container_name: school-grade
     restart: unless-stopped
     ports:
@@ -107,7 +108,7 @@ services:
       - school-network
 
   health-service:
-    image: school-health:latest
+    image: ghcr.io/arseneherlock/school-health:latest
     container_name: school-health
     restart: unless-stopped
     ports:
@@ -119,7 +120,7 @@ services:
       - school-network
 
   media-service:
-    image: school-media:latest
+    image: ghcr.io/arseneherlock/school-media:latest
     container_name: school-media
     restart: unless-stopped
     ports:
@@ -133,7 +134,7 @@ services:
       - school-network
 
   news-service:
-    image: school-news:latest
+    image: ghcr.io/arseneherlock/school-news:latest
     container_name: school-news
     restart: unless-stopped
     ports:
@@ -155,7 +156,7 @@ services:
       - school-network
 
   parent-service:
-    image: school-parent:latest
+    image: ghcr.io/arseneherlock/school-parent:latest
     container_name: school-parent
     restart: unless-stopped
     ports:
@@ -167,7 +168,7 @@ services:
       - school-network
 
   schedule-service:
-    image: school-schedule:latest
+    image: ghcr.io/arseneherlock/school-schedule:latest
     container_name: school-schedule
     restart: unless-stopped
     ports:
@@ -179,7 +180,7 @@ services:
       - school-network
 
   staff-service:
-    image: school-staff:latest
+    image: ghcr.io/arseneherlock/school-staff:latest
     container_name: school-staff
     restart: unless-stopped
     ports:
@@ -191,7 +192,7 @@ services:
       - school-network
 
   student-service:
-    image: school-student:latest
+    image: ghcr.io/arseneherlock/school-student:latest
     container_name: school-student
     restart: unless-stopped
     ports:

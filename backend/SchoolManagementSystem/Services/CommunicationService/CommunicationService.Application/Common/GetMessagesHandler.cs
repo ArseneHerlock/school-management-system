@@ -1,8 +1,10 @@
 ﻿using CommunicationService.Application.Interfaces;
-using CommunicationService.Domain.Entities;
+using CommunicationService.Application.Messages.DTOs;
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace CommunicationService.Application.Messages.GetMessages
 {
@@ -16,13 +18,25 @@ namespace CommunicationService.Application.Messages.GetMessages
             _messageRepository = messageRepository;
         }
 
-        public async Task<List<Message>> Handle(
+        public async Task<List<MessageResponse>> Handle(
             GetMessagesQuery query,
             CancellationToken cancellationToken = default)
         {
-            return await _messageRepository.GetByConversationIdAsync(
+            var messages = await _messageRepository.GetByConversationIdAsync(
                 query.MessageConversationId,
                 cancellationToken);
+
+            return messages.Select(message => new MessageResponse
+            {
+                MessageId = message.MessageId,
+                MessageConversationId = message.MessageConversationId,
+                SenderUserId = message.SenderUserId,
+                MessageContent = message.MessageContent,
+                MessageType = message.MessageType,
+                MessageSentAt = message.MessageSentAt,
+                MessageEditAt = message.MessageEditAt,
+                MessageDelAt = message.MessageDelAt
+            }).ToList();
         }
     }
 }
