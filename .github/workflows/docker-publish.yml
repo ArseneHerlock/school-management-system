@@ -82,7 +82,7 @@ jobs:
 
       - name: Build and Push Health
         run: |
-          dotnet publish backend/SchoolManagementSystem/Services/HealthService/SchoolManagementSystem.HealthService.API/SchoolManagementSystem.HealthService.API.csproj \
+          dotnet publish backend/SchoolManagementSystem/Services/HealthService/HealthService.API/HealthService.API.csproj \
             -c Release -r linux-x64 /t:PublishContainer \
             -p:ContainerRegistry=ghcr.io \
             -p:ContainerRepository=${{ github.repository_owner }}/school-health \
