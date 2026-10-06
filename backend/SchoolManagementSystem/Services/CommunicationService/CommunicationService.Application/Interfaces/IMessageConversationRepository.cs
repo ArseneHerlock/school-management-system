@@ -1,13 +1,10 @@
-﻿using CommunicationService.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using CommunicationService.Domain.Entities;
 
-namespace CommunicationService.Application.Interfaces
+namespace CommunicationService.Application.Interfaces;
+
+public interface IMessageConversationRepository
 {
-    public interface IMessageConversationRepository
-    {
-        Task AddAsync(MessageConversation messageConversation, CancellationToken cancellationToken=default);
-        Task<MessageConversation> GetByIdAsync(Guid messageId, CancellationToken cancellationToken = default);
-    }
+    Task AddAsync(MessageConversation messageConversation, CancellationToken cancellationToken = default);
+    Task<MessageConversation?> GetByIdAsync(Guid messageId, CancellationToken cancellationToken = default);
+    Task<List<MessageConversation>> GetForUserAsync(Guid userId, CancellationToken cancellationToken = default);
 }

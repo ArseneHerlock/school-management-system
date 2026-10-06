@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using StaffService.Application.DTOs.Position;
 using StaffService.Application.Interfaces;
@@ -8,6 +9,7 @@ namespace StaffService.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+[Authorize]
     public class PositionController : ControllerBase
     {
         private readonly IPositionRepository _positionRepository;
@@ -36,7 +38,8 @@ namespace StaffService.API.Controllers
             return Ok(position);
         }
 
-        [HttpPost]
+        [Authorize(Roles = "ADMIN")]
+    [HttpPost]
         public async Task<ActionResult<Position>> Create(
             CreatePositionRequest request)
         {
@@ -65,7 +68,8 @@ namespace StaffService.API.Controllers
                 position);
         }
 
-        [HttpPut("{id:guid}")]
+        [Authorize(Roles = "ADMIN")]
+    [HttpPut("{id:guid}")]
         public async Task<ActionResult> Update(
             Guid id,
             UpdatePositionRequest request)
@@ -93,7 +97,8 @@ namespace StaffService.API.Controllers
             return NoContent();
         }
 
-        [HttpDelete("{id:guid}")]
+        [Authorize(Roles = "ADMIN")]
+    [HttpDelete("{id:guid}")]
         public async Task<ActionResult> Delete(Guid id)
         {
             var position =

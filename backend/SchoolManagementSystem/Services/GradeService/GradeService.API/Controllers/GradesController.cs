@@ -1,4 +1,5 @@
-﻿using GradeService.Application.DTOs;
+using Microsoft.AspNetCore.Authorization;
+using GradeService.Application.DTOs;
 using GradeService.Application.Exceptions;
 using GradeService.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -6,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace GradeService.API.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/grades")]
 public class GradesController : ControllerBase
 {
@@ -46,6 +48,7 @@ public class GradesController : ControllerBase
     /// <summary>
     /// Tạo mới một khối học
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateGradeDto dto, CancellationToken cancellationToken)
     {
@@ -63,6 +66,7 @@ public class GradesController : ControllerBase
     /// <summary>
     /// Cập nhật thông tin khối học
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateGradeDto dto, CancellationToken cancellationToken)
     {
@@ -84,6 +88,7 @@ public class GradesController : ControllerBase
     /// <summary>
     /// Xóa một khối học
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken)
     {

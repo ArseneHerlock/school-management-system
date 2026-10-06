@@ -1,4 +1,4 @@
-﻿using CommunicationService.Application.Interfaces;
+using CommunicationService.Application.Interfaces;
 using CommunicationService.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -14,6 +14,15 @@ namespace CommunicationService.Infrastructure.Persistence.Repositories
         {
             _dbContext = dbContext;
         }
+        public async Task<List<MessageConversation>> GetForUserAsync(Guid userId, CancellationToken cancellationToken = default)
+        {
+            return await _dbContext.MessageConversations
+                .AsNoTracking()
+                .Where(x => x.UserAId == userId || x.UserBId == userId)
+                .OrderByDescending(x => x.LastMessageSentAt ?? x.ConversationCreatedAt)
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task AddAsync(MessageConversation conversation,CancellationToken cancellationToken = default)
         {
             await _dbContext.MessageConversations.AddAsync(conversation, cancellationToken);

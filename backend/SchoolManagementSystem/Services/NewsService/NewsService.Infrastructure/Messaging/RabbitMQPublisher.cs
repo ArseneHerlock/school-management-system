@@ -1,81 +1,91 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.Json;
-using RabbitMQ.Client;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using NewsService.Application.Interfaces;
+using RabbitMQ.Client;
 
-namespace NewsService.Infrastructure.Messaging
+namespace NewsService.Infrastructure.Messaging;
+
+public sealed class RabbitMQPublisher : INewsEventPublisher, IDisposable
 {
-    public class NewsEvent
-    {
-        public Guid NewsId { get; set; }
-        public string TieuDe { get; set; } = string.Empty;
-        public string PhamVi { get; set; } = string.Empty; // GIAOVIEN, PHUHUYNH, HOCSINH
-        public DateTime NgayDang { get; set; }
-        public string Action { get; set; } = string.Empty; // CREATED, UPDATED, DELETED
-    }
+    private const string ExchangeName = "news.events";
+    private readonly ILogger<RabbitMQPublisher> _logger;
+    private readonly IConnection? _connection;
+    private readonly IModel? _channel;
+    private readonly object _publishLock = new();
 
-    public interface IRabbitMQPublisher
+    public RabbitMQPublisher(IConfiguration config, ILogger<RabbitMQPublisher> logger)
     {
-        void PublishNewsEvent(NewsEvent newsEvent);
-    }
+        _logger = logger;
 
-    public class RabbitMQPublisher : IRabbitMQPublisher, IDisposable
-    {
-        private readonly IConnection _connection;
-        private readonly IModel _channel;
-        private readonly ILogger<RabbitMQPublisher> _logger;
-        private const string ExchangeName = "news.events";
-
-        public RabbitMQPublisher(IConfiguration config, ILogger<RabbitMQPublisher> logger)
+        try
         {
-            _logger = logger;
             var factory = new ConnectionFactory
             {
                 HostName = config["RabbitMQ:Host"] ?? "localhost",
-                Port = int.Parse(config["RabbitMQ:Port"] ?? "5672"),
+                Port = int.TryParse(config["RabbitMQ:Port"], out var port) ? port : 5672,
                 UserName = config["RabbitMQ:Username"] ?? "guest",
                 Password = config["RabbitMQ:Password"] ?? "guest",
-                VirtualHost = config["RabbitMQ:VirtualHost"] ?? "/"
+                VirtualHost = config["RabbitMQ:VirtualHost"] ?? "/",
+                RequestedConnectionTimeout = TimeSpan.FromSeconds(5),
+                AutomaticRecoveryEnabled = true,
+                NetworkRecoveryInterval = TimeSpan.FromSeconds(10)
             };
 
-            try
-            {
-                _connection = factory.CreateConnection();
-                _channel = _connection.CreateModel();
-                _channel.ExchangeDeclare(ExchangeName, ExchangeType.Fanout, durable: true);
-                _logger.LogInformation("RabbitMQ connected successfully.");
-            }
-            catch (Exception ex)
-            {
-                _logger.LogWarning("RabbitMQ connection failed: {Message}. Events will not be published.", ex.Message);
-                _connection = null!;
-                _channel = null!;
-            }
+            _connection = factory.CreateConnection();
+            _channel = _connection.CreateModel();
+            _channel.ExchangeDeclare(ExchangeName, ExchangeType.Fanout, durable: true, autoDelete: false);
+            _logger.LogInformation("RabbitMQ connected successfully for NewsService.");
         }
-
-        public void PublishNewsEvent(NewsEvent newsEvent)
+        catch (Exception ex)
         {
-            if (_channel == null || !_channel.IsOpen)
-            {
-                _logger.LogWarning("RabbitMQ channel not available. Skipping publish.");
-                return;
-            }
-
-            var json = JsonSerializer.Serialize(newsEvent);
-            var body = Encoding.UTF8.GetBytes(json);
-            var props = _channel.CreateBasicProperties();
-            props.ContentType = "application/json";
-            props.DeliveryMode = 2;
-
-            _channel.BasicPublish(ExchangeName, routingKey: string.Empty, props, body);
-            _logger.LogInformation("Published news event: {Action} for NewsId: {Id}", newsEvent.Action, newsEvent.NewsId);
+            _logger.LogWarning(ex, "RabbitMQ unavailable. News events will be skipped until the service restarts.");
         }
+    }
 
-        public void Dispose()
+    public void Publish(NewsEvent newsEvent)
+    {
+        if (_channel is null || !_channel.IsOpen)
         {
-            _channel?.Close();
-            _connection?.Close();
+            _logger.LogWarning(
+                "RabbitMQ channel unavailable; skipping news event {Action} for {NewsId}.",
+                newsEvent.Action,
+                newsEvent.NewsId);
+            return;
         }
+
+        try
+        {
+            lock (_publishLock)
+            {
+                var body = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(newsEvent));
+                var properties = _channel.CreateBasicProperties();
+                properties.ContentType = "application/json";
+                properties.DeliveryMode = 2;
+
+                _channel.BasicPublish(ExchangeName, string.Empty, properties, body);
+            }
+            _logger.LogInformation(
+                "Published news event {Action} for {NewsId}.",
+                newsEvent.Action,
+                newsEvent.NewsId);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(
+                ex,
+                "Failed to publish news event {Action} for {NewsId}.",
+                newsEvent.Action,
+                newsEvent.NewsId);
+        }
+    }
+
+    public void Dispose()
+    {
+        try { _channel?.Close(); } catch { }
+        try { _connection?.Close(); } catch { }
+        _channel?.Dispose();
+        _connection?.Dispose();
     }
 }

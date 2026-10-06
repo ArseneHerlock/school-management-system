@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build-and-test:
+    name: Build and Test Backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        working-directory: ./backend/SchoolManagementSystem
+        run: dotnet restore SchoolManagementSystem.slnx
+
+      - name: Build solution
+        working-directory: ./backend/SchoolManagementSystem
+        run: dotnet build SchoolManagementSystem.slnx --configuration Release --no-restore
+
+      - name: Run tests
+        working-directory: ./backend/SchoolManagementSystem
+        run: dotnet test SchoolManagementSystem.slnx --configuration Release --no-build

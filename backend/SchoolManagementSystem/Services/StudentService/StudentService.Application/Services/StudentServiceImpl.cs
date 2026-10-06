@@ -27,7 +27,12 @@ public class StudentServiceImpl : IStudentService
 
         if (!string.IsNullOrWhiteSpace(lopId))
         {
-            query = query.Where(s => s.LopId == lopId);
+            if (!Guid.TryParse(lopId, out var parsedLopId))
+            {
+                throw new ValidationException("Mã lớp không hợp lệ.");
+            }
+
+            query = query.Where(s => s.LopId == parsedLopId);
         }
 
         if (!string.IsNullOrWhiteSpace(trangThai))
@@ -44,9 +49,14 @@ public class StudentServiceImpl : IStudentService
 
     public async Task<StudentDto> GetByIdAsync(string id, CancellationToken cancellationToken = default)
     {
+        if (!Guid.TryParse(id, out var studentId))
+        {
+            throw new ValidationException("Mã học sinh không hợp lệ.");
+        }
+
         var student = await _context.HocSinhs
             .AsNoTracking()
-            .FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
+            .FirstOrDefaultAsync(s => s.Id == studentId, cancellationToken);
 
         if (student == null)
         {
@@ -63,7 +73,25 @@ public class StudentServiceImpl : IStudentService
             throw new ValidationException("Tên học sinh không được để trống.");
         }
 
-        var id = string.IsNullOrWhiteSpace(dto.Id) ? Guid.NewGuid().ToString() : dto.Id.Trim();
+        Guid id;
+        if (string.IsNullOrWhiteSpace(dto.Id))
+        {
+            id = Guid.NewGuid();
+        }
+        else if (!Guid.TryParse(dto.Id.Trim(), out id))
+        {
+            throw new ValidationException("Mã học sinh không hợp lệ.");
+        }
+
+        Guid? lopId = null;
+        if (!string.IsNullOrWhiteSpace(dto.LopId))
+        {
+            if (!Guid.TryParse(dto.LopId.Trim(), out var parsedLopId))
+            {
+                throw new ValidationException("Mã lớp không hợp lệ.");
+            }
+            lopId = parsedLopId;
+        }
 
         var exists = await _context.HocSinhs.AnyAsync(s => s.Id == id, cancellationToken);
         if (exists)
@@ -78,7 +106,7 @@ public class StudentServiceImpl : IStudentService
             NgaySinh = dto.NgaySinh,
             GioiTinh = dto.GioiTinh.Trim(),
             DiaChi = dto.DiaChi.Trim(),
-            LopId = string.IsNullOrWhiteSpace(dto.LopId) ? null : dto.LopId.Trim(),
+            LopId = lopId,
             TrangThaiHoc = string.IsNullOrWhiteSpace(dto.TrangThaiHoc) ? "Đang học" : dto.TrangThaiHoc.Trim(),
             CreatedAt = DateTime.UtcNow
         };
@@ -91,7 +119,12 @@ public class StudentServiceImpl : IStudentService
 
     public async Task<StudentDto> UpdateAsync(string id, UpdateStudentDto dto, CancellationToken cancellationToken = default)
     {
-        var student = await _context.HocSinhs.FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
+        if (!Guid.TryParse(id, out var studentId))
+        {
+            throw new ValidationException("Mã học sinh không hợp lệ.");
+        }
+
+        var student = await _context.HocSinhs.FirstOrDefaultAsync(s => s.Id == studentId, cancellationToken);
         if (student == null)
         {
             throw new NotFoundException(nameof(HocSinh), id);
@@ -106,7 +139,18 @@ public class StudentServiceImpl : IStudentService
         student.NgaySinh = dto.NgaySinh;
         student.GioiTinh = dto.GioiTinh.Trim();
         student.DiaChi = dto.DiaChi.Trim();
-        student.LopId = string.IsNullOrWhiteSpace(dto.LopId) ? null : dto.LopId.Trim();
+        if (string.IsNullOrWhiteSpace(dto.LopId))
+        {
+            student.LopId = null;
+        }
+        else if (!Guid.TryParse(dto.LopId.Trim(), out var parsedLopId))
+        {
+            throw new ValidationException("Mã lớp không hợp lệ.");
+        }
+        else
+        {
+            student.LopId = parsedLopId;
+        }
         if (!string.IsNullOrWhiteSpace(dto.TrangThaiHoc))
         {
             student.TrangThaiHoc = dto.TrangThaiHoc.Trim();
@@ -120,12 +164,12 @@ public class StudentServiceImpl : IStudentService
 
     private static StudentDto MapToDto(HocSinh s) => new()
     {
-        Id = s.Id,
+        Id = s.Id.ToString(),
         TenHocSinh = s.TenHocSinh,
         NgaySinh = s.NgaySinh,
         GioiTinh = s.GioiTinh,
         DiaChi = s.DiaChi,
-        LopId = s.LopId,
+        LopId = s.LopId?.ToString(),
         TrangThaiHoc = s.TrangThaiHoc,
         CreatedAt = s.CreatedAt,
         UpdatedAt = s.UpdatedAt

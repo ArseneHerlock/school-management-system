@@ -5,7 +5,7 @@ using NewsService.Domain.Interfaces.Repositories;
 
 namespace NewsService.Infrastructure.Persistence.Repositories;
 
-public class TinTucRepository : ITinTucRepository
+public sealed class TinTucRepository : ITinTucRepository
 {
     private readonly NewsDbContext _context;
 
@@ -17,7 +17,7 @@ public class TinTucRepository : ITinTucRepository
     public async Task<TinTuc?> LayTheoIdAsync(Guid id, CancellationToken ct = default)
     {
         return await _context.TinTucs
-            .IgnoreQueryFilters()          // bao gom ca ban nhap va da xoa
+            .IgnoreQueryFilters()
             .Include(t => t.ChiTiet)
             .FirstOrDefaultAsync(t => t.Id == id, ct);
     }
@@ -29,6 +29,11 @@ public class TinTucRepository : ITinTucRepository
         PhamViApDung? phamVi = null,
         CancellationToken ct = default)
     {
+        if (trang < 1)
+            throw new ArgumentOutOfRangeException(nameof(trang));
+        if (soLuongMoiTrang is < 1 or > 100)
+            throw new ArgumentOutOfRangeException(nameof(soLuongMoiTrang));
+
         var query = _context.TinTucs
             .AsNoTracking()
             .AsQueryable();
@@ -37,9 +42,15 @@ public class TinTucRepository : ITinTucRepository
             query = query.Where(t => t.TrangThai == trangThai.Value);
 
         if (phamVi.HasValue)
-            query = query.Where(t => t.PhamVi == phamVi.Value || t.PhamVi == PhamViApDung.TatCa);
+        {
+            query = query.Where(t =>
+                t.PhamVi == phamVi.Value ||
+                t.PhamVi == PhamViApDung.TatCa);
+        }
 
-        query = query.OrderByDescending(t => t.NgayTao);
+        query = query
+            .OrderByDescending(t => t.NgayTao)
+            .ThenByDescending(t => t.Id);
 
         var total = await query.CountAsync(ct);
         var items = await query
@@ -52,13 +63,12 @@ public class TinTucRepository : ITinTucRepository
 
     public async Task ThemAsync(TinTuc tinTuc, CancellationToken ct = default)
     {
+        ArgumentNullException.ThrowIfNull(tinTuc);
         await _context.TinTucs.AddAsync(tinTuc, ct);
     }
 
-    public async Task<bool> TonTaiAsync(Guid id, CancellationToken ct = default)
-    {
-        return await _context.TinTucs
+    public Task<bool> TonTaiAsync(Guid id, CancellationToken ct = default) =>
+        _context.TinTucs
             .IgnoreQueryFilters()
             .AnyAsync(t => t.Id == id, ct);
-    }
 }

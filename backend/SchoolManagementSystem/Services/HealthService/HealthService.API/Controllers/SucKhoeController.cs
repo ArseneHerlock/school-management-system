@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace HealthService.API.Controllers
 {
     [ApiController]
+[Authorize]
     [Route("api/[controller]")]
     public class SucKhoeController : ControllerBase
     {
@@ -22,6 +23,7 @@ namespace HealthService.API.Controllers
         /// Nếu đã có bản ghi cùng (HocSinhId + NgayDo) thì cập nhật, chưa có thì tạo mới.
         /// Yêu cầu quyền ADMIN.
         /// </summary>
+        [Authorize(Roles = "ADMIN,GIAO_VIEN")]
         [HttpPost]
         [Authorize(Roles = "ADMIN")]
         public async Task<IActionResult> NhapChiSo([FromBody] NhapChiSoCommand command)
@@ -35,6 +37,7 @@ namespace HealthService.API.Controllers
         /// (tương ứng nút "Lưu chỉ số cả lớp" trên UI giáo viên).
         /// Yêu cầu quyền ADMIN.
         /// </summary>
+        [Authorize(Roles = "ADMIN,GIAO_VIEN")]
         [HttpPost("hang-loat")]
         [Authorize(Roles = "ADMIN")]
         public async Task<IActionResult> NhapHangLoat([FromBody] NhapHangLoatCommand command)
@@ -78,6 +81,7 @@ namespace HealthService.API.Controllers
         /// [R] Lấy chỉ số sức khỏe của nhiều học sinh trong cùng 1 ngày
         /// (tương ứng tab "Theo dõi" trên UI giáo viên).
         /// </summary>
+        [Authorize(Roles = "ADMIN,GIAO_VIEN")]
         [HttpPost("ca-lop")]
         public async Task<IActionResult> CaLop([FromBody] GetChiSoTheoCaLopQuery query)
         {
@@ -97,6 +101,7 @@ namespace HealthService.API.Controllers
         ///   35.0 – 39.9           → Béo phì độ II
         ///   ≥ 40                  → Béo phì độ III
         /// </summary>
+        [Authorize(Roles = "ADMIN,GIAO_VIEN")]
         [HttpPost("bmi")]
         public async Task<IActionResult> PhanLoaiBmi([FromBody] GetBmiCaLopQuery query)
         {

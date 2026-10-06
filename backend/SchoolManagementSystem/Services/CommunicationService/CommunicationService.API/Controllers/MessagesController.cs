@@ -1,5 +1,6 @@
-﻿using CommunicationService.Application.Messages.GetMessages;
+using CommunicationService.Application.Messages.GetMessages;
 using CommunicationService.Application.Messages.SendMessage;
+using CommunicationService.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -16,13 +17,16 @@ namespace CommunicationService.API.Controllers
     {
         private readonly SendMessageHandler _sendMessageHandler;
         private readonly GetMessagesHandler _getMessagesHandler;
+        private readonly IMessageConversationRepository _conversationRepository;
 
         public MessagesController(
             SendMessageHandler sendMessageHandler,
-            GetMessagesHandler getMessagesHandler)
+            GetMessagesHandler getMessagesHandler,
+            IMessageConversationRepository conversationRepository)
         {
             _sendMessageHandler = sendMessageHandler;
             _getMessagesHandler = getMessagesHandler;
+            _conversationRepository = conversationRepository;
         }
 
         [HttpPost]
@@ -51,6 +55,14 @@ namespace CommunicationService.API.Controllers
             Guid messageConversationId,
             CancellationToken cancellationToken)
         {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim is null || !Guid.TryParse(userIdClaim.Value, out var userId))
+                return Unauthorized();
+
+            var conversation = await _conversationRepository.GetByIdAsync(messageConversationId, cancellationToken);
+            if (conversation is null) return NotFound();
+            if (conversation.UserAId != userId && conversation.UserBId != userId) return Forbid();
+
             var query = new GetMessagesQuery
             {
                 MessageConversationId = messageConversationId

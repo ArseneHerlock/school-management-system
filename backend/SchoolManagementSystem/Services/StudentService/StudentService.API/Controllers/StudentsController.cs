@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudentService.Application.DTOs;
 using StudentService.Application.Exceptions;
@@ -6,6 +7,7 @@ using StudentService.Application.Interfaces;
 namespace StudentService.API.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/students")]
 public class StudentsController : ControllerBase
 {
@@ -24,8 +26,15 @@ public class StudentsController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] string? search, [FromQuery] string? lopId, [FromQuery] string? trangThai, CancellationToken cancellationToken)
     {
-        var result = await _studentService.GetAllAsync(search, lopId, trangThai, cancellationToken);
-        return Ok(result);
+        try
+        {
+            var result = await _studentService.GetAllAsync(search, lopId, trangThai, cancellationToken);
+            return Ok(result);
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     /// <summary>
@@ -43,11 +52,31 @@ public class StudentsController : ControllerBase
         {
             return NotFound(new { message = ex.Message });
         }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpGet("parent/{parentId}")]
+    [Authorize(Roles = "PHU_HUYNH,ADMIN")]
+    public async Task<IActionResult> GetChildrenByParent(string parentId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var result = await _studentParentService.GetStudentsByParentIdAsync(parentId, cancellationToken);
+            return Ok(result);
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
     }
 
     /// <summary>
     /// Tạo mới hồ sơ học sinh
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateStudentDto dto, CancellationToken cancellationToken)
     {
@@ -65,6 +94,7 @@ public class StudentsController : ControllerBase
     /// <summary>
     /// Cập nhật thông tin học sinh theo ID
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateStudentDto dto, CancellationToken cancellationToken)
     {
@@ -98,11 +128,16 @@ public class StudentsController : ControllerBase
         {
             return NotFound(new { message = ex.Message });
         }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     /// <summary>
     /// Liên kết học sinh với phụ huynh / người giám hộ
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpPost("{studentId}/parents")]
     public async Task<IActionResult> AssignParent(string studentId, [FromBody] AssignParentDto dto, CancellationToken cancellationToken)
     {
@@ -124,6 +159,7 @@ public class StudentsController : ControllerBase
     /// <summary>
     /// Xóa liên kết giữa học sinh và phụ huynh
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpDelete("{studentId}/parents/{parentId}")]
     public async Task<IActionResult> RemoveParent(string studentId, string parentId, CancellationToken cancellationToken)
     {
@@ -135,6 +171,10 @@ public class StudentsController : ControllerBase
         catch (NotFoundException ex)
         {
             return NotFound(new { message = ex.Message });
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
         }
     }
 }

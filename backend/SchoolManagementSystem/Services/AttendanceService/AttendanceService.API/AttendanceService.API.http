@@ -1,6 +1,0 @@
-@AttendanceService.API_HostAddress = http://localhost:5227
-
-GET {{AttendanceService.API_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

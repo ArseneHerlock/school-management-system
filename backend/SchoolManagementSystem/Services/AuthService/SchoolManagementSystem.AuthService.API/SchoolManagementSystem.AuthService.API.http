@@ -1,6 +1,0 @@
-@SchoolManagementSystem.AuthService.API_HostAddress = http://localhost:5049
-
-GET {{SchoolManagementSystem.AuthService.API_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

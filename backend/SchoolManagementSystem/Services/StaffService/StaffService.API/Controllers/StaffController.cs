@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+using Microsoft.AspNetCore.Authorization;
+using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using StaffService.Application.DTOs.Staff;
@@ -10,6 +11,7 @@ namespace StaffService.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+[Authorize]
     public class StaffController : ControllerBase
     {
         private readonly IStaffRepository _staffRepository;
@@ -47,6 +49,7 @@ namespace StaffService.API.Controllers
             return Ok(MapToDto(staff));
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPost]
         public async Task<ActionResult<StaffDto>> Create(
             CreateStaffRequest request)
@@ -113,6 +116,7 @@ namespace StaffService.API.Controllers
                 result);
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpPut("{id:guid}")]
         public async Task<ActionResult> Update(
             Guid id,
@@ -181,6 +185,7 @@ namespace StaffService.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "ADMIN")]
         [HttpDelete("{id:guid}")]
         public async Task<ActionResult> Delete(Guid id)
         {

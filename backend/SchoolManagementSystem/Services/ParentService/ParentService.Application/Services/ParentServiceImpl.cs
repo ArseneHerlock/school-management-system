@@ -38,6 +38,13 @@ public class ParentServiceImpl : IParentService
         return parents.Select(MapToDto);
     }
 
+    public async Task<ParentDto?> GetByTaiKhoanIdAsync(string taiKhoanId, CancellationToken cancellationToken = default)
+    {
+        var parent = await _context.PhuHuynhs.AsNoTracking()
+            .FirstOrDefaultAsync(p => p.TaiKhoanId == taiKhoanId, cancellationToken);
+        return parent is null ? null : MapToDto(parent);
+    }
+
     public async Task<ParentDto> GetByIdAsync(string id, CancellationToken cancellationToken = default)
     {
         var parent = await _context.PhuHuynhs

@@ -19,7 +19,12 @@ public class StudentParentServiceImpl : IStudentParentService
 
     public async Task<IEnumerable<ParentOfStudentDto>> GetParentsByStudentIdAsync(string studentId, CancellationToken cancellationToken = default)
     {
-        var studentExists = await _context.HocSinhs.AnyAsync(s => s.Id == studentId, cancellationToken);
+        if (!Guid.TryParse(studentId, out var parsedStudentId))
+        {
+            throw new ValidationException("Mã học sinh không hợp lệ.");
+        }
+
+        var studentExists = await _context.HocSinhs.AnyAsync(s => s.Id == parsedStudentId, cancellationToken);
         if (!studentExists)
         {
             throw new NotFoundException(nameof(HocSinh), studentId);
@@ -27,7 +32,7 @@ public class StudentParentServiceImpl : IStudentParentService
 
         var relations = await _context.HocSinh_PhuHuynhs
             .AsNoTracking()
-            .Where(r => r.HocSinhId == studentId)
+            .Where(r => r.HocSinhId == parsedStudentId)
             .OrderByDescending(r => r.LaLienHeChinh)
             .ThenByDescending(r => r.CreatedAt)
             .ToListAsync(cancellationToken);
@@ -73,12 +78,12 @@ public class StudentParentServiceImpl : IStudentParentService
 
         return relations.Select(r => new StudentOfParentDto
         {
-            StudentId = r.HocSinhId,
+            StudentId = r.HocSinhId.ToString(),
             TenHocSinh = r.HocSinh.TenHocSinh,
             NgaySinh = r.HocSinh.NgaySinh,
             GioiTinh = r.HocSinh.GioiTinh,
             DiaChi = r.HocSinh.DiaChi,
-            LopId = r.HocSinh.LopId,
+            LopId = r.HocSinh.LopId?.ToString(),
             TrangThaiHoc = r.HocSinh.TrangThaiHoc,
             QuanHe = r.QuanHe,
             LaLienHeChinh = r.LaLienHeChinh,
@@ -88,7 +93,12 @@ public class StudentParentServiceImpl : IStudentParentService
 
     public async Task<ParentOfStudentDto> AssignParentAsync(string studentId, AssignParentDto dto, CancellationToken cancellationToken = default)
     {
-        var student = await _context.HocSinhs.FirstOrDefaultAsync(s => s.Id == studentId, cancellationToken);
+        if (!Guid.TryParse(studentId, out var parsedStudentId))
+        {
+            throw new ValidationException("Mã học sinh không hợp lệ.");
+        }
+
+        var student = await _context.HocSinhs.FirstOrDefaultAsync(s => s.Id == parsedStudentId, cancellationToken);
         if (student == null)
         {
             throw new NotFoundException(nameof(HocSinh), studentId);
@@ -104,7 +114,7 @@ public class StudentParentServiceImpl : IStudentParentService
         if (dto.LaLienHeChinh)
         {
             var otherLinks = await _context.HocSinh_PhuHuynhs
-                .Where(r => r.HocSinhId == studentId && r.PhuHuynhId != dto.ParentId && r.LaLienHeChinh)
+                .Where(r => r.HocSinhId == parsedStudentId && r.PhuHuynhId != dto.ParentId && r.LaLienHeChinh)
                 .ToListAsync(cancellationToken);
 
             foreach (var link in otherLinks)
@@ -114,7 +124,7 @@ public class StudentParentServiceImpl : IStudentParentService
         }
 
         var existingRelation = await _context.HocSinh_PhuHuynhs
-            .FirstOrDefaultAsync(r => r.HocSinhId == studentId && r.PhuHuynhId == dto.ParentId, cancellationToken);
+            .FirstOrDefaultAsync(r => r.HocSinhId == parsedStudentId && r.PhuHuynhId == dto.ParentId, cancellationToken);
 
         if (existingRelation != null)
         {
@@ -126,7 +136,7 @@ public class StudentParentServiceImpl : IStudentParentService
             existingRelation = new HocSinh_PhuHuynh
             {
                 Id = Guid.NewGuid().ToString(),
-                HocSinhId = studentId,
+                HocSinhId = parsedStudentId,
                 PhuHuynhId = dto.ParentId,
                 QuanHe = string.IsNullOrWhiteSpace(dto.QuanHe) ? "Người giám hộ" : dto.QuanHe.Trim(),
                 LaLienHeChinh = dto.LaLienHeChinh,
@@ -151,8 +161,13 @@ public class StudentParentServiceImpl : IStudentParentService
 
     public async Task RemoveParentAsync(string studentId, string parentId, CancellationToken cancellationToken = default)
     {
+        if (!Guid.TryParse(studentId, out var parsedStudentId))
+        {
+            throw new ValidationException("Mã học sinh không hợp lệ.");
+        }
+
         var relation = await _context.HocSinh_PhuHuynhs
-            .FirstOrDefaultAsync(r => r.HocSinhId == studentId && r.PhuHuynhId == parentId, cancellationToken);
+            .FirstOrDefaultAsync(r => r.HocSinhId == parsedStudentId && r.PhuHuynhId == parentId, cancellationToken);
 
         if (relation == null)
         {

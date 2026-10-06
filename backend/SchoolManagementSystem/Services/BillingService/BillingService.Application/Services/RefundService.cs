@@ -10,6 +10,9 @@ public sealed class RefundService(
     IRefundRepository refunds,
     IUnitOfWork unitOfWork)
 {
+    public async Task<IReadOnlyList<RefundResponse>> GetAllAsync(Guid? paymentId, CancellationToken ct)
+        => (await refunds.GetAllAsync(paymentId, ct)).Select(x => new RefundResponse(x.Id,x.PaymentId,x.Amount,x.Status.ToString())).ToList();
+
     public async Task<RefundResponse> CreateAsync(
         CreateRefundRequest request,
         CancellationToken cancellationToken)

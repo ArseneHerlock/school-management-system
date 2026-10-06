@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 using MediaService.Application.Features.Media.Commands.UploadMedia;
 using MediaService.Application.Features.Media.Commands.DeleteMedia;
 using MediaService.Application.Features.Media.Queries.GetMedia;
@@ -23,7 +23,7 @@ public class MediaController : ControllerBase
     }
 
     [HttpPost("upload")]
-    [Authorize] // Có thể thêm Roles = "ADMIN,NhanSu" nếu cần
+    [Authorize(Roles = "ADMIN,NHAN_SU,GIAO_VIEN")]
     public async Task<IActionResult> Upload([FromForm] IFormFile file)
     {
         if (file == null || file.Length == 0) return BadRequest("No file provided.");

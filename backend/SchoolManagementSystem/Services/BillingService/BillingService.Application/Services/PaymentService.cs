@@ -4,6 +4,9 @@ using BillingService.Domain.Entities;
 namespace BillingService.Application.Services;
 public sealed class PaymentService(IPaymentRepository payments,IInvoiceRepository invoices,IUnitOfWork unitOfWork)
 {
+    public async Task<IReadOnlyList<PaymentResponse>> GetAllAsync(Guid? invoiceId, CancellationToken ct)
+        => (await payments.GetAllAsync(invoiceId, ct)).Select(Map).ToList();
+
     public async Task<PaymentResponse> CreateAsync(CreatePaymentRequest r,CancellationToken ct)
     {
         var existing=await payments.GetByIdempotencyKeyAsync(r.IdempotencyKey,ct);

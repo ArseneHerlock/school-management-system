@@ -2,7 +2,7 @@ namespace StudentService.Domain.Entities;
 
 public class HocSinh
 {
-    public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid Id { get; set; } = Guid.NewGuid();
 
     public string TenHocSinh { get; set; } = string.Empty;
 
@@ -12,7 +12,7 @@ public class HocSinh
 
     public string DiaChi { get; set; } = string.Empty;
 
-    public string? LopId { get; set; }
+    public Guid? LopId { get; set; }
 
     public string TrangThaiHoc { get; set; } = "Đang học";
 

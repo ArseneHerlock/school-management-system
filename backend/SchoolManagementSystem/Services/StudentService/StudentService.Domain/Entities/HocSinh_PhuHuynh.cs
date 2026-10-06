@@ -4,7 +4,7 @@ public class HocSinh_PhuHuynh
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
 
-    public string HocSinhId { get; set; } = string.Empty;
+    public Guid HocSinhId { get; set; }
 
     /// <summary>
     /// Mã tham chiếu phụ huynh sang ParentService thông qua gRPC

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ParentService.Application.DTOs;
 using ParentService.Application.Exceptions;
@@ -6,6 +7,7 @@ using ParentService.Application.Interfaces;
 namespace ParentService.API.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/parents")]
 public class ParentsController : ControllerBase
 {
@@ -29,6 +31,17 @@ public class ParentsController : ControllerBase
     /// <summary>
     /// Tra cứu thông tin chi tiết phụ huynh theo ID
     /// </summary>
+    [HttpGet("me")]
+    [Authorize(Roles = "PHU_HUYNH")]
+    public async Task<IActionResult> GetCurrentParent(CancellationToken cancellationToken)
+    {
+        var accountId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (string.IsNullOrWhiteSpace(accountId)) return Unauthorized();
+
+        var result = await _parentService.GetByTaiKhoanIdAsync(accountId, cancellationToken);
+        return result is null ? NotFound(new { message = "Không tìm thấy hồ sơ phụ huynh cho tài khoản hiện tại." }) : Ok(result);
+    }
+
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(string id, CancellationToken cancellationToken)
     {
@@ -46,6 +59,7 @@ public class ParentsController : ControllerBase
     /// <summary>
     /// Thêm thông tin phụ huynh mới
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateParentDto dto, CancellationToken cancellationToken)
     {
@@ -63,6 +77,7 @@ public class ParentsController : ControllerBase
     /// <summary>
     /// Cập nhật thông tin phụ huynh theo ID
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateParentDto dto, CancellationToken cancellationToken)
     {

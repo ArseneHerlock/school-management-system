@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ScheduleService.Application.DTOs;
 using ScheduleService.Application.Exceptions;
@@ -7,6 +8,7 @@ using ScheduleService.Domain.Enums;
 namespace ScheduleService.API.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/schedules")]
 public class SchedulesController : ControllerBase
 {
@@ -158,6 +160,7 @@ public class SchedulesController : ControllerBase
     /// <summary>
     /// Thêm sự kiện mới (Admin tạo tự động duyệt, Giáo viên tạo sẽ ở trạng thái Pending chờ duyệt)
     /// </summary>
+    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateScheduleDto dto, CancellationToken cancellationToken)
     {
@@ -175,6 +178,7 @@ public class SchedulesController : ControllerBase
     /// <summary>
     /// Cập nhật thông tin sự kiện
     /// </summary>
+    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateScheduleDto dto, CancellationToken cancellationToken)
     {
@@ -196,6 +200,7 @@ public class SchedulesController : ControllerBase
     /// <summary>
     /// Xóa sự kiện (Admin có thể xóa mọi sự kiện, Giáo viên chỉ xóa được sự kiện do mình tạo)
     /// </summary>
+    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(
         string id,
@@ -221,6 +226,7 @@ public class SchedulesController : ControllerBase
     /// <summary>
     /// Admin phê duyệt sự kiện
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpPut("{id}/approve")]
     public async Task<IActionResult> Approve(string id, [FromBody] ApproveScheduleDto dto, CancellationToken cancellationToken)
     {
@@ -238,6 +244,7 @@ public class SchedulesController : ControllerBase
     /// <summary>
     /// Admin từ chối phê duyệt sự kiện kèm lý do
     /// </summary>
+    [Authorize(Roles = "ADMIN")]
     [HttpPut("{id}/reject")]
     public async Task<IActionResult> Reject(string id, [FromBody] RejectScheduleDto dto, CancellationToken cancellationToken)
     {

@@ -1,87 +1,270 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using MediatR;
+using AttendanceService.API.Hubs;
 using AttendanceService.Application.Commands;
 using AttendanceService.Application.Queries;
-using System;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.SignalR;
-using AttendanceService.API.Hubs;
+using AttendanceService.Infrastructure.Data;
 using AttendanceService.Infrastructure.Messaging;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
+using Microsoft.EntityFrameworkCore;
 
-namespace AttendanceService.API.Controllers
+namespace AttendanceService.API.Controllers;
+
+[ApiController]
+[Authorize]
+[Route("api/[controller]")]
+public class DiemDanhController : ControllerBase
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class DiemDanhController : ControllerBase
+    private readonly IMediator _mediator;
+    private readonly IHubContext<AttendanceHub> _hubContext;
+    private readonly IRabbitMQPublisher _rabbitMQPublisher;
+    private readonly AttendanceDbContext _dbContext;
+
+    public DiemDanhController(
+        IMediator mediator,
+        IHubContext<AttendanceHub> hubContext,
+        IRabbitMQPublisher rabbitMQPublisher,
+        AttendanceDbContext dbContext)
     {
-        private readonly IMediator _mediator;
-        private readonly IHubContext<AttendanceHub> _hubContext;
-        private readonly IRabbitMQPublisher _rabbitMQPublisher;
+        _mediator = mediator;
+        _hubContext = hubContext;
+        _rabbitMQPublisher = rabbitMQPublisher;
+        _dbContext = dbContext;
+    }
 
-        public DiemDanhController(
-            IMediator mediator,
-            IHubContext<AttendanceHub> hubContext,
-            IRabbitMQPublisher rabbitMQPublisher)
+    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [HttpPost("den")]
+    public async Task<IActionResult> DiemDanhDen(
+        [FromBody] CheckInCommand command,
+        CancellationToken cancellationToken)
+    {
+        var result = await _mediator.Send(command, cancellationToken);
+
+        _rabbitMQPublisher.PublishAttendanceEvent(new AttendanceEvent
         {
-            _mediator = mediator;
-            _hubContext = hubContext;
-            _rabbitMQPublisher = rabbitMQPublisher;
+            HocSinhId = result.HocSinhId,
+            TrangThai = result.TrangThai,
+            Ngay = result.Ngay,
+            GioDen = result.GioDen
+        });
+
+        await _hubContext.Clients.All.SendAsync("DiemDanhCapNhat", new
+        {
+            loai = "DEN",
+            hocSinhId = result.HocSinhId,
+            trangThai = result.TrangThai,
+            gioDen = result.GioDen?.ToString(@"hh\:mm\:ss"),
+            ngay = result.Ngay.ToString("yyyy-MM-dd")
+        }, cancellationToken);
+
+        return Ok(new
+        {
+            Message = "Điểm danh đến thành công",
+            DiemDanhId = result.Id
+        });
+    }
+
+    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [HttpPost("ve")]
+    public async Task<IActionResult> DiemDanhVe(
+        [FromBody] CheckOutCommand command,
+        CancellationToken cancellationToken)
+    {
+        var success = await _mediator.Send(command, cancellationToken);
+        if (!success)
+        {
+            return NotFound("Không tìm thấy bản ghi điểm danh đến hôm nay của học sinh này.");
         }
 
-        // POST /api/diemdanh/den
-        [HttpPost("den")]
-        public async Task<IActionResult> DiemDanhDen([FromBody] CheckInCommand command)
+        await _hubContext.Clients.All.SendAsync("DiemDanhCapNhat", new
         {
-            var result = await _mediator.Send(command);
+            loai = "VE",
+            hocSinhId = command.HocSinhId,
+            gioVe = DateTime.UtcNow.TimeOfDay.ToString(@"hh\:mm\:ss")
+        }, cancellationToken);
 
-            // Publish lên RabbitMQ để các service khác lắng nghe
-            _rabbitMQPublisher.PublishAttendanceEvent(new AttendanceEvent
+        return Ok(new { Message = "Điểm danh về thành công" });
+    }
+
+    /// <summary>
+    /// Lấy bản ghi điểm danh của học sinh trong ngày hiện tại.
+    /// </summary>
+    [HttpGet("today/{hocSinhId:guid}")]
+    public async Task<IActionResult> Today(Guid hocSinhId, CancellationToken cancellationToken)
+    {
+        var today = DateTime.UtcNow.Date;
+        var record = await _dbContext.DiemDanhs
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                x => x.HocSinhId == hocSinhId && x.Ngay.Date == today,
+                cancellationToken);
+
+        if (record is null)
+        {
+            return Ok(new
             {
-                HocSinhId = result.HocSinhId,
-                TrangThai = result.TrangThai,
-                Ngay = result.Ngay,
-                GioDen = result.GioDen
+                ngay = today.ToString("yyyy-MM-dd"),
+                coBanGhi = false,
+                data = (object?)null
             });
-
-            // Push realtime qua SignalR cho frontend đang lắng nghe
-            await _hubContext.Clients.All.SendAsync("DiemDanhCapNhat", new
-            {
-                loai = "DEN",
-                hocSinhId = result.HocSinhId,
-                trangThai = result.TrangThai,
-                gioDen = result.GioDen?.ToString(@"hh\:mm\:ss"),
-                ngay = result.Ngay.ToString("yyyy-MM-dd")
-            });
-
-            return Ok(new { Message = "Điểm danh đến thành công", DiemDanhId = result.Id });
         }
 
-        // POST /api/diemdanh/ve
-        [HttpPost("ve")]
-        public async Task<IActionResult> DiemDanhVe([FromBody] CheckOutCommand command)
+        return Ok(new
         {
-            var success = await _mediator.Send(command);
-            if (!success) return NotFound("Không tìm thấy bản ghi điểm danh đến hôm nay của học sinh này.");
-
-            // Push realtime qua SignalR
-            await _hubContext.Clients.All.SendAsync("DiemDanhCapNhat", new
+            ngay = today.ToString("yyyy-MM-dd"),
+            coBanGhi = true,
+            data = new
             {
-                loai = "VE",
-                hocSinhId = command.HocSinhId,
-                gioVe = DateTime.UtcNow.TimeOfDay.ToString(@"hh\:mm\:ss")
-            });
+                record.Id,
+                record.HocSinhId,
+                record.TrangThai,
+                record.GioDen,
+                record.GioVe
+            }
+        });
+    }
 
-            return Ok(new { Message = "Điểm danh về thành công" });
-        }
-
-        // GET /api/diemdanh/thongke/{hocSinhId}?thang=9&nam=2026
-        [HttpGet("thongke/{hocSinhId:guid}")]
-        public async Task<IActionResult> ThongKe(Guid hocSinhId, [FromQuery] int thang, [FromQuery] int nam)
+    /// <summary>
+    /// Lấy toàn bộ lịch sử điểm danh của học sinh trong khoảng thời gian.
+    /// Nếu không truyền from/to thì lấy toàn bộ lịch sử.
+    /// </summary>
+    [HttpGet("history/{hocSinhId:guid}")]
+    public async Task<IActionResult> History(
+        Guid hocSinhId,
+        [FromQuery] DateTime? from,
+        [FromQuery] DateTime? to,
+        CancellationToken cancellationToken)
+    {
+        if (from.HasValue && to.HasValue && from.Value.Date > to.Value.Date)
         {
-            var query = new GetStudentStatsQuery { HocSinhId = hocSinhId, Thang = thang, Nam = nam };
-            var result = await _mediator.Send(query);
-            return Ok(new { ThongKe = result });
+            return BadRequest(new { message = "Ngày bắt đầu không được lớn hơn ngày kết thúc." });
         }
+
+        var query = _dbContext.DiemDanhs
+            .AsNoTracking()
+            .Where(x => x.HocSinhId == hocSinhId);
+
+        if (from.HasValue)
+        {
+            var fromDate = from.Value.Date;
+            query = query.Where(x => x.Ngay >= fromDate);
+        }
+
+        if (to.HasValue)
+        {
+            var toExclusive = to.Value.Date.AddDays(1);
+            query = query.Where(x => x.Ngay < toExclusive);
+        }
+
+        var records = await query
+            .OrderByDescending(x => x.Ngay)
+            .ThenByDescending(x => x.GioDen)
+            .Select(x => new
+            {
+                x.Id,
+                x.HocSinhId,
+                x.Ngay,
+                x.TrangThai,
+                x.GioDen,
+                x.GioVe
+            })
+            .ToListAsync(cancellationToken);
+
+        return Ok(new
+        {
+            hocSinhId,
+            from = from?.Date.ToString("yyyy-MM-dd"),
+            to = to?.Date.ToString("yyyy-MM-dd"),
+            total = records.Count,
+            data = records
+        });
+    }
+
+    /// <summary>
+    /// Lấy thống kê điểm danh theo tháng với dữ liệu có cấu trúc để frontend sử dụng.
+    /// </summary>
+    [HttpGet("monthly/{hocSinhId:guid}")]
+    public async Task<IActionResult> Monthly(
+        Guid hocSinhId,
+        [FromQuery] int thang,
+        [FromQuery] int nam,
+        CancellationToken cancellationToken)
+    {
+        if (thang is < 1 or > 12)
+        {
+            return BadRequest(new { message = "Tháng phải nằm trong khoảng từ 1 đến 12." });
+        }
+
+        if (nam < 1 || nam > 9999)
+        {
+            return BadRequest(new { message = "Năm không hợp lệ." });
+        }
+
+        var records = await _dbContext.DiemDanhs
+            .AsNoTracking()
+            .Where(x =>
+                x.HocSinhId == hocSinhId &&
+                x.Ngay.Year == nam &&
+                x.Ngay.Month == thang)
+            .OrderBy(x => x.Ngay)
+            .ToListAsync(cancellationToken);
+
+        var coMat = records.Count(x => x.TrangThai == "Có mặt");
+        var vangMat = records.Count(x => x.TrangThai != "Có mặt");
+        var coGioDen = records.Count(x => x.GioDen.HasValue);
+        var coGioVe = records.Count(x => x.GioVe.HasValue);
+
+        return Ok(new
+        {
+            hocSinhId,
+            thang,
+            nam,
+            tongNgayCoBanGhi = records.Count,
+            coMat,
+            vangMat,
+            coGioDen,
+            coGioVe,
+            data = records.Select(x => new
+            {
+                x.Id,
+                x.HocSinhId,
+                x.Ngay,
+                x.TrangThai,
+                x.GioDen,
+                x.GioVe
+            })
+        });
+    }
+
+    /// <summary>
+    /// Giữ API thống kê cũ để tương thích frontend hiện tại.
+    /// </summary>
+    [HttpGet("thongke/{hocSinhId:guid}")]
+    public async Task<IActionResult> ThongKe(
+        Guid hocSinhId,
+        [FromQuery] int thang,
+        [FromQuery] int nam,
+        CancellationToken cancellationToken)
+    {
+        if (thang is < 1 or > 12)
+        {
+            return BadRequest(new { message = "Tháng phải nằm trong khoảng từ 1 đến 12." });
+        }
+
+        if (nam < 1 || nam > 9999)
+        {
+            return BadRequest(new { message = "Năm không hợp lệ." });
+        }
+
+        var query = new GetStudentStatsQuery
+        {
+            HocSinhId = hocSinhId,
+            Thang = thang,
+            Nam = nam
+        };
+
+        var result = await _mediator.Send(query, cancellationToken);
+        return Ok(new { ThongKe = result });
     }
 }

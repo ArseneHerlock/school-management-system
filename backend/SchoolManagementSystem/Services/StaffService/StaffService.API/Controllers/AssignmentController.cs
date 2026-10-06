@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using StaffService.Application.DTOs.Assignment;
 using StaffService.Application.Interfaces;
@@ -8,6 +9,7 @@ namespace StaffService.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+[Authorize]
     public class AssignmentController : ControllerBase
     {
         private readonly IAssignmentRepository _assignmentRepository;
@@ -69,7 +71,8 @@ namespace StaffService.API.Controllers
         // =========================================================
         // POST: api/Assignment
         // =========================================================
-        [HttpPost]
+        [Authorize(Roles = "ADMIN")]
+    [HttpPost]
         public async Task<ActionResult<AssignmentDto>> Create(
             CreateAssignmentRequest request)
         {
@@ -124,7 +127,8 @@ namespace StaffService.API.Controllers
         // =========================================================
         // PUT: api/Assignment/{id}
         // =========================================================
-        [HttpPut("{id:guid}")]
+        [Authorize(Roles = "ADMIN")]
+    [HttpPut("{id:guid}")]
         public async Task<ActionResult> Update(
             Guid id,
             UpdateAssignmentRequest request)
@@ -177,7 +181,8 @@ namespace StaffService.API.Controllers
         // =========================================================
         // DELETE: api/Assignment/{id}
         // =========================================================
-        [HttpDelete("{id:guid}")]
+        [Authorize(Roles = "ADMIN")]
+    [HttpDelete("{id:guid}")]
         public async Task<ActionResult> Delete(Guid id)
         {
             var assignment =
