@@ -1,0 +1,212 @@
+name: school-management-system
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: school-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - school-network
+
+  attendance-service:
+    image: school-attendance:latest
+    container_name: school-attendance
+    restart: unless-stopped
+    ports:
+      - "5068:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - school-network
+
+  auth-service:
+    image: school-auth:latest
+    container_name: school-auth
+    restart: unless-stopped
+    ports:
+      - "5049:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    networks:
+      - school-network
+
+  billing-service:
+    image: school-billing:latest
+    container_name: school-billing
+    restart: unless-stopped
+    ports:
+      - "5257:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    networks:
+      - school-network
+
+  class-service:
+    image: school-class:latest
+    container_name: school-class
+    restart: unless-stopped
+    ports:
+      - "5069:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    networks:
+      - school-network
+
+  communication-service:
+    image: school-communication:latest
+    container_name: school-communication
+    restart: unless-stopped
+    ports:
+      - "5093:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - school-network
+
+  grade-service:
+    image: school-grade:latest
+    container_name: school-grade
+    restart: unless-stopped
+    ports:
+      - "5053:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    networks:
+      - school-network
+
+  health-service:
+    image: school-health:latest
+    container_name: school-health
+    restart: unless-stopped
+    ports:
+      - "5070:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    networks:
+      - school-network
+
+  media-service:
+    image: school-media:latest
+    container_name: school-media
+    restart: unless-stopped
+    ports:
+      - "5067:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    volumes:
+      - media-uploads:/app/uploads
+    networks:
+      - school-network
+
+  news-service:
+    image: school-news:latest
+    container_name: school-news
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    volumes:
+      - news-uploads:/app/uploads
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - school-network
+
+  parent-service:
+    image: school-parent:latest
+    container_name: school-parent
+    restart: unless-stopped
+    ports:
+      - "5051:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    networks:
+      - school-network
+
+  schedule-service:
+    image: school-schedule:latest
+    container_name: school-schedule
+    restart: unless-stopped
+    ports:
+      - "5015:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    networks:
+      - school-network
+
+  staff-service:
+    image: school-staff:latest
+    container_name: school-staff
+    restart: unless-stopped
+    ports:
+      - "5286:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    networks:
+      - school-network
+
+  student-service:
+    image: school-student:latest
+    container_name: school-student
+    restart: unless-stopped
+    ports:
+      - "5050:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      GrpcSettings__ParentServiceUrl: http://parent-service:8080
+    networks:
+      - school-network
+
+networks:
+  school-network:
+    driver: bridge
+
+volumes:
+  media-uploads:
+  news-uploads:

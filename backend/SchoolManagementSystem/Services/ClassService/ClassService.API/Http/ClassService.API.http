@@ -1,0 +1,6 @@
+@ClassService.API_HostAddress = http://localhost:5220
+
+GET {{ClassService.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,3 @@
+using BillingService.Domain.Entities;using Microsoft.EntityFrameworkCore;using Microsoft.EntityFrameworkCore.Metadata.Builders;
+namespace BillingService.Infrastructure.Persistence.Configurations;
+public sealed class InvoiceConfiguration:IEntityTypeConfiguration<Invoice>{public void Configure(EntityTypeBuilder<Invoice>b){b.ToTable("invoices");b.HasKey(x=>x.Id);b.Property(x=>x.InvoiceNumber).HasMaxLength(50).IsRequired();b.HasIndex(x=>x.InvoiceNumber).IsUnique();b.Property(x=>x.SubTotal).HasPrecision(18,2);b.Property(x=>x.DiscountAmount).HasPrecision(18,2);b.Property(x=>x.TotalAmount).HasPrecision(18,2);b.Property(x=>x.PaidAmount).HasPrecision(18,2);b.HasMany(x=>x.Items).WithOne().HasForeignKey(x=>x.InvoiceId).OnDelete(DeleteBehavior.Cascade);}}

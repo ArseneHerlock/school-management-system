@@ -1,0 +1,3 @@
+using BillingService.Domain.Entities;using Microsoft.EntityFrameworkCore;using Microsoft.EntityFrameworkCore.Metadata.Builders;
+namespace BillingService.Infrastructure.Persistence.Configurations;
+public sealed class FeeConfiguration:IEntityTypeConfiguration<Fee>{public void Configure(EntityTypeBuilder<Fee>b){b.ToTable("fees");b.HasKey(x=>x.Id);b.Property(x=>x.Name).HasMaxLength(200).IsRequired();b.Property(x=>x.Description).HasMaxLength(1000);b.Property(x=>x.Amount).HasPrecision(18,2);b.Property(x=>x.Unit).HasMaxLength(50).IsRequired();b.Property(x=>x.SchoolYear).HasMaxLength(20).IsRequired();b.HasIndex(x=>new{x.SchoolYear,x.ChargeType,x.IsActive});}}

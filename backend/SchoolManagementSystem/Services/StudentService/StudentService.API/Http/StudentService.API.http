@@ -1,0 +1,87 @@
+@StudentService_HostAddress = http://localhost:5050
+
+### 1. Lấy danh sách học sinh
+GET {{StudentService_HostAddress}}/api/students
+Accept: application/json
+
+### 2. Tạo hồ sơ học sinh mới
+POST {{StudentService_HostAddress}}/api/students
+Content-Type: application/json
+
+{
+  "id": "HS001",
+  "tenHocSinh": "Nguyễn Văn An",
+  "ngaySinh": "2020-05-15T00:00:00Z",
+  "gioiTinh": "Nam",
+  "diaChi": "123 Đường Lê Lợi, Phường 1, Quận 1, TP.HCM",
+  "lopId": "LOP_MAM_01",
+  "trangThaiHoc": "Đang học"
+}
+
+### 3. Tra cứu chi tiết học sinh theo ID
+GET {{StudentService_HostAddress}}/api/students/HS001
+Accept: application/json
+
+### 4. Cập nhật thông tin học sinh
+PUT {{StudentService_HostAddress}}/api/students/HS001
+Content-Type: application/json
+
+{
+  "tenHocSinh": "Nguyễn Văn An (Cập nhật)",
+  "ngaySinh": "2020-05-15T00:00:00Z",
+  "gioiTinh": "Nam",
+  "diaChi": "456 Đường Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP.HCM",
+  "lopId": "LOP_CHOI_01",
+  "trangThaiHoc": "Đang học"
+}
+
+### 5. Lấy danh sách phụ huynh
+GET {{StudentService_HostAddress}}/api/parents
+Accept: application/json
+
+### 6. Thêm thông tin phụ huynh mới
+POST {{StudentService_HostAddress}}/api/parents
+Content-Type: application/json
+
+{
+  "id": "PH001",
+  "hoTen": "Nguyễn Văn Bình",
+  "soDienThoai": "0912345678",
+  "taiKhoanId": "TK_PH_001"
+}
+
+### 7. Tra cứu chi tiết phụ huynh theo ID
+GET {{StudentService_HostAddress}}/api/parents/PH001
+Accept: application/json
+
+### 8. Cập nhật thông tin phụ huynh
+PUT {{StudentService_HostAddress}}/api/parents/PH001
+Content-Type: application/json
+
+{
+  "hoTen": "Nguyễn Văn Bình (Bố)",
+  "soDienThoai": "0987654321",
+  "taiKhoanId": "TK_PH_001"
+}
+
+### 9. Tra cứu phụ huynh của học sinh
+GET {{StudentService_HostAddress}}/api/students/HS001/parents
+Accept: application/json
+
+### 10. Tra cứu học sinh thuộc phụ huynh
+GET {{StudentService_HostAddress}}/api/parents/PH001/students
+Accept: application/json
+
+### 11. Liên kết học sinh với phụ huynh/người giám hộ
+POST {{StudentService_HostAddress}}/api/students/HS001/parents
+Content-Type: application/json
+
+{
+  "parentId": "PH001",
+  "quanHe": "Bố",
+  "laLienHeChinh": true
+}
+
+### 12. Hủy liên kết giữa học sinh và phụ huynh
+DELETE {{StudentService_HostAddress}}/api/students/HS001/parents/PH001
+Accept: application/json
