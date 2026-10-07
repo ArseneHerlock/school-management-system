@@ -1,11 +1,9 @@
-```yaml
 name: Docker Publish
 
 on:
   push:
     branches:
       - develop
-
   workflow_dispatch:
 
 permissions:
@@ -139,7 +137,7 @@ jobs:
 
       - name: Build and Push Leave
         run: |
-          dotnet publish backend/SchoolManagementSystem/Services/LeaveService/API/LeaveService.API.csproj \
+          dotnet publish backend/SchoolManagementSystem/Services/LeaveService/LeaveService.API/LeaveService.API.csproj \
             -c Release -r linux-x64 /t:PublishContainer \
             -p:ContainerRegistry=ghcr.io \
             -p:ContainerRepository=${{ github.repository_owner }}/school-leave \
@@ -147,9 +145,8 @@ jobs:
 
       - name: Build and Push Assessment
         run: |
-          dotnet publish backend/SchoolManagementSystem/Services/AssessmentService/API/AssessmentService.API.csproj \
+          dotnet publish backend/SchoolManagementSystem/Services/AssessmentService/AssessmentService.API/AssessmentService.API.csproj \
             -c Release -r linux-x64 /t:PublishContainer \
             -p:ContainerRegistry=ghcr.io \
             -p:ContainerRepository=${{ github.repository_owner }}/school-assessment \
             -p:ContainerImageTag=latest
-```
