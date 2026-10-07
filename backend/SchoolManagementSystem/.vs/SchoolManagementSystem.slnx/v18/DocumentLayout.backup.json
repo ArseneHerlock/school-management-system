@@ -3,12 +3,24 @@
   "WorkspaceRootPath": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CAE97ECF-2B15-4A96-A379-B7A670CD25EB}|Shared\\Contracts\\SchoolManagementSystem.Contracts\\SchoolManagementSystem.Contracts.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\shared\\contracts\\schoolmanagementsystem.contracts\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CAE97ECF-2B15-4A96-A379-B7A670CD25EB}|Shared\\Contracts\\SchoolManagementSystem.Contracts\\SchoolManagementSystem.Contracts.csproj|solutionrelative:shared\\contracts\\schoolmanagementsystem.contracts\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{667BA9B0-8FEE-D164-019E-15142F9DC426}|Services\\ScheduleService\\API\\ScheduleService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\scheduleservice\\api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{667BA9B0-8FEE-D164-019E-15142F9DC426}|Services\\ScheduleService\\API\\ScheduleService.API.csproj|solutionrelative:services\\scheduleservice\\api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7188966-3664-492D-BC3B-546FB8D17D7A}|Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\SchoolManagementSystem.BuildingBlocks.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\shared\\buildingblocks\\schoolmanagementsystem.buildingblocks\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7188966-3664-492D-BC3B-546FB8D17D7A}|Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\SchoolManagementSystem.BuildingBlocks.csproj|solutionrelative:shared\\buildingblocks\\schoolmanagementsystem.buildingblocks\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{667BA9B0-8FEE-D164-019E-15142F9DC426}|Services\\ScheduleService\\API\\ScheduleService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\scheduleservice\\api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{667BA9B0-8FEE-D164-019E-15142F9DC426}|Services\\ScheduleService\\API\\ScheduleService.API.csproj|solutionrelative:services\\scheduleservice\\api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22A229FB-50A2-0180-5EB4-ED4175C7B5C0}|Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\scheduleservice\\infrastructure\\migrations\\20261007041703_initialize-schedule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22A229FB-50A2-0180-5EB4-ED4175C7B5C0}|Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj|solutionrelative:services\\scheduleservice\\infrastructure\\migrations\\20261007041703_initialize-schedule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22A229FB-50A2-0180-5EB4-ED4175C7B5C0}|Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\scheduleservice\\infrastructure\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22A229FB-50A2-0180-5EB4-ED4175C7B5C0}|Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj|solutionrelative:services\\scheduleservice\\infrastructure\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22A229FB-50A2-0180-5EB4-ED4175C7B5C0}|Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\scheduleservice\\infrastructure\\scheduleservice.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{22A229FB-50A2-0180-5EB4-ED4175C7B5C0}|Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj|solutionrelative:services\\scheduleservice\\infrastructure\\scheduleservice.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +30,71 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "RelativeDocumentMoniker": "Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "RelativeToolTip": "Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "Configuration.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\Infrastructure\\Configuration.cs",
+              "RelativeDocumentMoniker": "Services\\ScheduleService\\Infrastructure\\Configuration.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\Infrastructure\\Configuration.cs",
+              "RelativeToolTip": "Services\\ScheduleService\\Infrastructure\\Configuration.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAkwBQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-07T04:55:09.446Z",
+              "WhenOpened": "2026-10-07T04:21:00.68Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\API\\Program.cs",
+              "RelativeDocumentMoniker": "Services\\ScheduleService\\API\\Program.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\API\\Program.cs",
+              "RelativeToolTip": "Services\\ScheduleService\\API\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T04:20:46.6Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "RelativeDocumentMoniker": "Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "RelativeToolTip": "Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "appsettings.json",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\API\\appsettings.json",
+              "RelativeDocumentMoniker": "Services\\ScheduleService\\API\\appsettings.json",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\API\\appsettings.json",
+              "RelativeToolTip": "Services\\ScheduleService\\API\\appsettings.json",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAmwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-07T04:17:26.458Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "20261007041703_Initialize-Schedule.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\Infrastructure\\Migrations\\20261007041703_Initialize-Schedule.cs",
+              "RelativeDocumentMoniker": "Services\\ScheduleService\\Infrastructure\\Migrations\\20261007041703_Initialize-Schedule.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\Infrastructure\\Migrations\\20261007041703_Initialize-Schedule.cs",
+              "RelativeToolTip": "Services\\ScheduleService\\Infrastructure\\Migrations\\20261007041703_Initialize-Schedule.cs",
+              "ViewState": "AgIAAFAAAAAAAAAAAAAowGMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-07T04:42:48.451Z",
+              "WhenOpened": "2026-10-07T04:17:04.133Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ScheduleService.Infrastructure",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj",
+              "RelativeDocumentMoniker": "Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj",
+              "RelativeToolTip": "Services\\ScheduleService\\Infrastructure\\ScheduleService.Infrastructure.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-10-07T04:15:30.422Z",
               "EditorCaption": ""
             }
           ]

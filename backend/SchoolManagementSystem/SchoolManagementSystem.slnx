@@ -1,9 +1,6 @@
 <Solution>
-  <Project Path="Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj" />
-  <Project Path="Services/ScheduleService/ScheduleService.Domain/ScheduleService.Domain.csproj" />
-  <Project Path="Services/ScheduleService/ScheduleService.Application/ScheduleService.Application.csproj" />
-  <Project Path="Services/ScheduleService/ScheduleService.Infrastructure/ScheduleService.Infrastructure.csproj" />
-  <Project Path="Services/ScheduleService/ScheduleService.API/ScheduleService.API.csproj" />
-  <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
-  <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
+  <Project Path="Services/ScheduleService/API/ScheduleService.API.csproj" />
+  <Project Path="Services/ScheduleService/Application/ScheduleService.Application.csproj" />
+  <Project Path="Services/ScheduleService/Domain/ScheduleService.Domain.csproj" />
+  <Project Path="Services/ScheduleService/Infrastructure/ScheduleService.Infrastructure.csproj" />
 </Solution>

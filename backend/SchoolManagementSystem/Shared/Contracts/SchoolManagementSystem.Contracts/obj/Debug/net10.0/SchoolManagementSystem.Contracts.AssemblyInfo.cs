@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SchoolManagementSystem.Contracts")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e454319d009ed93ea32cf2e3ddbcb4c5a04dc628")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4d47d8dafaf4aa1717d05037d088a277d0b6b2f7")]
 [assembly: System.Reflection.AssemblyProductAttribute("SchoolManagementSystem.Contracts")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SchoolManagementSystem.Contracts")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
