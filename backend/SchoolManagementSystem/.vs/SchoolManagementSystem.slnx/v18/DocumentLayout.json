@@ -3,12 +3,28 @@
   "WorkspaceRootPath": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CAE97ECF-2B15-4A96-A379-B7A670CD25EB}|Shared\\Contracts\\SchoolManagementSystem.Contracts\\SchoolManagementSystem.Contracts.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\shared\\contracts\\schoolmanagementsystem.contracts\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CAE97ECF-2B15-4A96-A379-B7A670CD25EB}|Shared\\Contracts\\SchoolManagementSystem.Contracts\\SchoolManagementSystem.Contracts.csproj|solutionrelative:shared\\contracts\\schoolmanagementsystem.contracts\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.Infrastructure\\Migrations\\20261007025743_InitialLeave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Services\\LeaveService\\LeaveService.Infrastructure\\Migrations\\20261007025743_InitialLeave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7188966-3664-492D-BC3B-546FB8D17D7A}|Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\SchoolManagementSystem.BuildingBlocks.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\shared\\buildingblocks\\schoolmanagementsystem.buildingblocks\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7188966-3664-492D-BC3B-546FB8D17D7A}|Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\SchoolManagementSystem.BuildingBlocks.csproj|solutionrelative:shared\\buildingblocks\\schoolmanagementsystem.buildingblocks\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6E834673-3EA3-0534-947E-83356AEA276A}|Services\\LeaveService\\LeaveService.API\\LeaveService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\leaveservice\\leaveservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{6E834673-3EA3-0534-947E-83356AEA276A}|Services\\LeaveService\\LeaveService.API\\LeaveService.API.csproj|solutionrelative:services\\leaveservice\\leaveservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6E834673-3EA3-0534-947E-83356AEA276A}|Services\\LeaveService\\LeaveService.API\\LeaveService.API.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\leaveservice\\leaveservice.api\\grpc\\statusgrpcservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6E834673-3EA3-0534-947E-83356AEA276A}|Services\\LeaveService\\LeaveService.API\\LeaveService.API.csproj|solutionrelative:services\\leaveservice\\leaveservice.api\\grpc\\statusgrpcservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26CED31C-83C0-C972-495A-B9129974A705}|Services\\LeaveService\\LeaveService.Infrastructure\\LeaveService.Infrastructure.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\leaveservice\\leaveservice.infrastructure\\messaging\\rabbitmqpublisher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26CED31C-83C0-C972-495A-B9129974A705}|Services\\LeaveService\\LeaveService.Infrastructure\\LeaveService.Infrastructure.csproj|solutionrelative:services\\leaveservice\\leaveservice.infrastructure\\messaging\\rabbitmqpublisher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8D719E09-1446-23CF-B59D-C5DFA9C45CF0}|Services\\LeaveService\\LeaveService.Application\\LeaveService.Application.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\leaveservice\\leaveservice.application\\dtos\\leavedtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8D719E09-1446-23CF-B59D-C5DFA9C45CF0}|Services\\LeaveService\\LeaveService.Application\\LeaveService.Application.csproj|solutionrelative:services\\leaveservice\\leaveservice.application\\dtos\\leavedtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41203F5B-0EAD-3AC3-3331-36769DC50DB4}|Services\\LeaveService\\LeaveService.Domain\\LeaveService.Domain.csproj|f:\\github\\school-management-system\\backend\\schoolmanagementsystem\\services\\leaveservice\\leaveservice.domain\\entities\\leaverequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41203F5B-0EAD-3AC3-3331-36769DC50DB4}|Services\\LeaveService\\LeaveService.Domain\\LeaveService.Domain.csproj|solutionrelative:services\\leaveservice\\leaveservice.domain\\entities\\leaverequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -23,28 +39,77 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "RelativeDocumentMoniker": "Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "RelativeToolTip": "Shared\\Contracts\\SchoolManagementSystem.Contracts\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "20261007025743_InitialLeave.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.Infrastructure\\Migrations\\20261007025743_InitialLeave.cs",
+              "RelativeDocumentMoniker": "Services\\LeaveService\\LeaveService.Infrastructure\\Migrations\\20261007025743_InitialLeave.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.Infrastructure\\Migrations\\20261007025743_InitialLeave.cs",
+              "RelativeToolTip": "Services\\LeaveService\\LeaveService.Infrastructure\\Migrations\\20261007025743_InitialLeave.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-07T04:55:09.446Z",
+              "WhenOpened": "2026-10-07T02:57:44.196Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "RelativeDocumentMoniker": "Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "RelativeToolTip": "Shared\\BuildingBlocks\\SchoolManagementSystem.BuildingBlocks\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-07T04:42:48.451Z",
+              "Title": "appsettings.json",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.API\\appsettings.json",
+              "RelativeDocumentMoniker": "Services\\LeaveService\\LeaveService.API\\appsettings.json",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.API\\appsettings.json",
+              "RelativeToolTip": "Services\\LeaveService\\LeaveService.API\\appsettings.json",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABcAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-07T02:55:12.112Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StatusGrpcService.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.API\\Grpc\\StatusGrpcService.cs",
+              "RelativeDocumentMoniker": "Services\\LeaveService\\LeaveService.API\\Grpc\\StatusGrpcService.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.API\\Grpc\\StatusGrpcService.cs",
+              "RelativeToolTip": "Services\\LeaveService\\LeaveService.API\\Grpc\\StatusGrpcService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T02:37:28.961Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LeaveDtos.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.Application\\DTOs\\LeaveDtos.cs",
+              "RelativeDocumentMoniker": "Services\\LeaveService\\LeaveService.Application\\DTOs\\LeaveDtos.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.Application\\DTOs\\LeaveDtos.cs",
+              "RelativeToolTip": "Services\\LeaveService\\LeaveService.Application\\DTOs\\LeaveDtos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T02:33:57.97Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LeaveRequest.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.Domain\\Entities\\LeaveRequest.cs",
+              "RelativeDocumentMoniker": "Services\\LeaveService\\LeaveService.Domain\\Entities\\LeaveRequest.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.Domain\\Entities\\LeaveRequest.cs",
+              "RelativeToolTip": "Services\\LeaveService\\LeaveService.Domain\\Entities\\LeaveRequest.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAA5wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T02:33:44.813Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RabbitMqPublisher.cs",
+              "DocumentMoniker": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.Infrastructure\\Messaging\\RabbitMqPublisher.cs",
+              "RelativeDocumentMoniker": "Services\\LeaveService\\LeaveService.Infrastructure\\Messaging\\RabbitMqPublisher.cs",
+              "ToolTip": "F:\\GitHub\\school-management-system\\backend\\SchoolManagementSystem\\Services\\LeaveService\\LeaveService.Infrastructure\\Messaging\\RabbitMqPublisher.cs",
+              "RelativeToolTip": "Services\\LeaveService\\LeaveService.Infrastructure\\Messaging\\RabbitMqPublisher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T02:33:22.085Z"
             }
           ]
         }

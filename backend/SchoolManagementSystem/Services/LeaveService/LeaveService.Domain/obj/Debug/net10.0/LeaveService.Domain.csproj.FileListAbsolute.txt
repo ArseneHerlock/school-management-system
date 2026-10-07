@@ -1,0 +1,13 @@
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\bin\Debug\net10.0\LeaveService.Domain.deps.json
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\bin\Debug\net10.0\LeaveService.Domain.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\bin\Debug\net10.0\LeaveService.Domain.pdb
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\LeaveService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\LeaveService.Domain.AssemblyInfoInputs.cache
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\LeaveService.Domain.AssemblyInfo.cs
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\LeaveService.Domain.csproj.CoreCompileInputs.cache
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\LeaveService.Domain.sourcelink.json
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\LeaveService.Domain.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\refint\LeaveService.Domain.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\LeaveService.Domain.pdb
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\ref\LeaveService.Domain.dll
+F:\GitHub\school-management-system\backend\SchoolManagementSystem\Services\LeaveService\LeaveService.Domain\obj\Debug\net10.0\LeaveSer.2A7D02C7.Up2Date

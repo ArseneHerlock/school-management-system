@@ -1,5 +1,6 @@
 <Solution>
-  <Project Path="Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj" />
-  <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
-  <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
+  <Project Path="Services/LeaveService/LeaveService.API/LeaveService.API.csproj" />
+  <Project Path="Services/LeaveService/LeaveService.Application/LeaveService.Application.csproj" />
+  <Project Path="Services/LeaveService/LeaveService.Domain/LeaveService.Domain.csproj" />
+  <Project Path="Services/LeaveService/LeaveService.Infrastructure/LeaveService.Infrastructure.csproj" />
 </Solution>

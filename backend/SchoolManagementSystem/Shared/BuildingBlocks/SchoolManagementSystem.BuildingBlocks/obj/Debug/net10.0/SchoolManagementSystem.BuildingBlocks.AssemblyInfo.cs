@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SchoolManagementSystem.BuildingBlocks")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e454319d009ed93ea32cf2e3ddbcb4c5a04dc628")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cacaa475e0711ef72b8dbc7b1d3a247aa5f1cf86")]
 [assembly: System.Reflection.AssemblyProductAttribute("SchoolManagementSystem.BuildingBlocks")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SchoolManagementSystem.BuildingBlocks")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
