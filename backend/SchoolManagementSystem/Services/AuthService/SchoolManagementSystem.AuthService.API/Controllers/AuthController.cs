@@ -31,6 +31,10 @@ namespace SchoolManagementSystem.AuthService.API.Controllers
             return Ok(result);
         }
 
+        [HttpGet("users")]
+        [Authorize(Roles = "ADMIN")]
+        public async Task<IActionResult> GetUsers() => Ok(await _authService.GetUsersAsync());
+
         [HttpPost("users")]
         [Authorize(Roles ="ADMIN")]
 

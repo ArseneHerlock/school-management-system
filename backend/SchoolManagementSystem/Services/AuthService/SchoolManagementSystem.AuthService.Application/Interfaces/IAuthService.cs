@@ -8,6 +8,7 @@ namespace SchoolManagementSystem.AuthService.Application.Interfaces
     public interface IAuthService
     {
         Task<LoginResponse?> LoginAsync(LoginRequest loginRequest);
+        Task<IReadOnlyList<UserSummaryDto>> GetUsersAsync();
         Task<CreateUserResponse> CreateUserAsync(CreateUserRequest createUserRequest);
         Task<bool> ChangeRoleAsync(string UserId, string role);
         Task<bool> ChangeStatusAsync(string userId, string status);

@@ -1,5 +1,27 @@
 <Solution>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/ScheduleService/" />
+  <Folder Name="/Services/ScheduleService/API/">
+    <Project Path="Services/ScheduleService/API/ScheduleService.API.csproj" />
+  </Folder>
+  <Folder Name="/Services/ScheduleService/Application/">
+    <Project Path="Services/ScheduleService/Application/ScheduleService.Application.csproj" />
+  </Folder>
+  <Folder Name="/Services/ScheduleService/Domain/">
+    <Project Path="Services/ScheduleService/Domain/ScheduleService.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Services/ScheduleService/Infrastructure/">
+    <Project Path="Services/ScheduleService/Infrastructure/ScheduleService.Infrastructure.csproj" />
+  </Folder>
   <Project Path="Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj" />
+  <Project Path="Services/AssessmentService/AssessmentService.API/AssessmentService.API.csproj" />
+  <Project Path="Services/AssessmentService/AssessmentService.Application/AssessmentService.Application.csproj" />
+  <Project Path="Services/AssessmentService/AssessmentService.Domain/AssessmentService.Domain.csproj" />
+  <Project Path="Services/AssessmentService/AssessmentService.Infrastructure/AssessmentService.Infrastructure.csproj" />
+  <Project Path="Services/LeaveService/LeaveService.API/LeaveService.API.csproj" />
+  <Project Path="Services/LeaveService/LeaveService.Application/LeaveService.Application.csproj" />
+  <Project Path="Services/LeaveService/LeaveService.Domain/LeaveService.Domain.csproj" />
+  <Project Path="Services/LeaveService/LeaveService.Infrastructure/LeaveService.Infrastructure.csproj" />
   <Project Path="Services/AttendanceService/AttendanceService.API/AttendanceService.API.csproj" />
   <Project Path="Services/AttendanceService/AttendanceService.Application/AttendanceService.Application.csproj" />
   <Project Path="Services/AttendanceService/AttendanceService.Domain/AttendanceService.Domain.csproj" />
@@ -40,11 +62,6 @@
   <Project Path="Services/ParentService/ParentService.Application/ParentService.Application.csproj" />
   <Project Path="Services/ParentService/ParentService.Domain/ParentService.Domain.csproj" />
   <Project Path="Services/ParentService/ParentService.Infrastructure/ParentService.Infrastructure.csproj" />
-  <Project Path="Services/ScheduleService/ScheduleService.API/ScheduleService.API.csproj" />
-  <Project Path="Services/ScheduleService/ScheduleService.Application/ScheduleService.Application.csproj" />
-  <Project Path="Services/ScheduleService/ScheduleService.Domain/ScheduleService.Domain.csproj" />
-  <Project Path="Services/ScheduleService/ScheduleService.Infrastructure/ScheduleService.Infrastructure.csproj" />
-  <Project Path="Services/ScheduleService/ScheduleService.Tests/ScheduleService.Tests.csproj" />
   <Project Path="Services/StaffService/StaffService.API/StaffService.API.csproj" />
   <Project Path="Services/StaffService/StaffService.Application/StaffService.Application.csproj" />
   <Project Path="Services/StaffService/StaffService.Domain/StaffService.Domain.csproj" />

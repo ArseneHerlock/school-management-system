@@ -24,6 +24,15 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
             _configuration = configuration;
         }
 
+        public async Task<IReadOnlyList<UserSummaryDto>> GetUsersAsync()
+        {
+            var users = _userManager.Users.OrderBy(x => x.UserName).ToList();
+            var result = new List<UserSummaryDto>(users.Count);
+            foreach (var user in users)
+                result.Add(new UserSummaryDto(user.Id, user.UserName ?? string.Empty, user.Email, user.Status.ToString(), user.MustChangePassword, (await _userManager.GetRolesAsync(user)).ToList()));
+            return result;
+        }
+
         public async Task<LoginResponse?> LoginAsync(LoginRequest request)
         {
             var user = await _userManager.FindByNameAsync(

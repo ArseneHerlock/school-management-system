@@ -1,0 +1,6 @@
+syntax = "proto3";
+option csharp_namespace = "ServiceStatus";
+package service_status;
+service ServiceStatus { rpc GetStatus(StatusRequest) returns (StatusResponse); }
+message StatusRequest {}
+message StatusResponse { string service = 1; string status = 2; string timestampUtc = 3; }

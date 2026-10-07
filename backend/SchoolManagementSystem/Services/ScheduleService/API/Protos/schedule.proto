@@ -1,0 +1,14 @@
+syntax = "proto3";
+option csharp_namespace = "ScheduleService.API.Grpc";
+package schedule;
+
+service ScheduleGrpc {
+  rpc GetSchedule (GetScheduleRequest) returns (ScheduleReply);
+  rpc GetSchedules (GetSchedulesRequest) returns (ScheduleListReply);
+}
+
+message GetScheduleRequest { string id = 1; string role = 2; string class_id = 3; }
+message GetSchedulesRequest { string from = 1; string to = 2; string class_id = 3; string teacher_id = 4; string role = 5; }
+message ScheduleReply { string id = 1; string title = 2; string type = 3; string date = 4; string start_time = 5; string end_time = 6; string class_id = 7; string status = 8; repeated TeacherReply teachers = 9; }
+message ScheduleListReply { repeated ScheduleReply items = 1; }
+message TeacherReply { string teacher_id = 1; string subject = 2; }
