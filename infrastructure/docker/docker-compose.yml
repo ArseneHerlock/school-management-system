@@ -1,6 +1,73 @@
 name: school-management-system
 
 services:
+
+  api-gateway:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/Dockerfile
+    container_name: school-api-gateway
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8081
+    depends_on:
+      - auth-service
+      - communication-service
+      - student-service
+      - parent-service
+      - schedule-service
+      - leave-service
+      - assessment-service
+    networks:
+      - school-network
+
+  assessment-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/AssessmentService/AssessmentService.API/Dockerfile
+    container_name: school-assessment
+    restart: unless-stopped
+    ports:
+      - "5291:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+      RabbitMQ__VirtualHost: /
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - school-network
+
+  leave-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/LeaveService/LeaveService.API/Dockerfile
+    container_name: school-leave
+    restart: unless-stopped
+    ports:
+      - "5290:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+      RabbitMQ__VirtualHost: /
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - school-network
+
   rabbitmq:
     image: rabbitmq:3-management-alpine
     container_name: school-rabbitmq
@@ -214,7 +281,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
-      GrpcSettings__ParentServiceUrl: http://parent-service:8081
+      GrpcSettings__ParentServiceUrl: http://parent-service:8080
     networks:
       - school-network
 

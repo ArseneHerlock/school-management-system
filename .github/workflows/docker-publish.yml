@@ -1,3 +1,4 @@
+```yaml
 name: Docker Publish
 
 on:
@@ -114,7 +115,7 @@ jobs:
 
       - name: Build and Push Schedule
         run: |
-          dotnet publish backend/SchoolManagementSystem/Services/ScheduleService/ScheduleService.API/ScheduleService.API.csproj \
+          dotnet publish backend/SchoolManagementSystem/Services/ScheduleService/API/ScheduleService.API.csproj \
             -c Release -r linux-x64 /t:PublishContainer \
             -p:ContainerRegistry=ghcr.io \
             -p:ContainerRepository=${{ github.repository_owner }}/school-schedule \
@@ -135,3 +136,20 @@ jobs:
             -p:ContainerRegistry=ghcr.io \
             -p:ContainerRepository=${{ github.repository_owner }}/school-student \
             -p:ContainerImageTag=latest
+
+      - name: Build and Push Leave
+        run: |
+          dotnet publish backend/SchoolManagementSystem/Services/LeaveService/API/LeaveService.API.csproj \
+            -c Release -r linux-x64 /t:PublishContainer \
+            -p:ContainerRegistry=ghcr.io \
+            -p:ContainerRepository=${{ github.repository_owner }}/school-leave \
+            -p:ContainerImageTag=latest
+
+      - name: Build and Push Assessment
+        run: |
+          dotnet publish backend/SchoolManagementSystem/Services/AssessmentService/API/AssessmentService.API.csproj \
+            -c Release -r linux-x64 /t:PublishContainer \
+            -p:ContainerRegistry=ghcr.io \
+            -p:ContainerRepository=${{ github.repository_owner }}/school-assessment \
+            -p:ContainerImageTag=latest
+```
