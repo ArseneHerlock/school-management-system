@@ -1,5 +1,6 @@
 <Solution>
-  <Project Path="Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj" />
-  <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
-  <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
+  <Project Path="Services/AssessmentService/AssessmentService.API/AssessmentService.API.csproj" />
+  <Project Path="Services/AssessmentService/AssessmentService.Application/AssessmentService.Application.csproj" />
+  <Project Path="Services/AssessmentService/AssessmentService.Domain/AssessmentService.Domain.csproj" />
+  <Project Path="Services/AssessmentService/AssessmentService.Infrastructure/AssessmentService.Infrastructure.csproj" />
 </Solution>
