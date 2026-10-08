@@ -1,10 +1,8 @@
-﻿using CommunicationService.Application.Contracts;
+using CommunicationService.Application.Contracts;
 using CommunicationService.Application.Interfaces;
 using CommunicationService.Application.Messages.DTOs;
 using CommunicationService.Domain.Entities;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CommunicationService.Application.Messages.SendMessage
 {
@@ -13,16 +11,18 @@ namespace CommunicationService.Application.Messages.SendMessage
         private readonly IMessageRepository _messageRepository;
         private readonly IMessageConversationRepository _conversationRepository;
         private readonly IMessageEventPublisher _messageEventPublisher;
-
+        private readonly IMessageRealtimeNotifier _realtimeNotifier;
 
         public SendMessageHandler(
             IMessageRepository messageRepository,
             IMessageConversationRepository conversationRepository,
-            IMessageEventPublisher messageEventPublisher)
+            IMessageEventPublisher messageEventPublisher,
+            IMessageRealtimeNotifier realtimeNotifier)
         {
             _messageRepository = messageRepository;
             _conversationRepository = conversationRepository;
             _messageEventPublisher = messageEventPublisher;
+            _realtimeNotifier = realtimeNotifier;
         }
 
         public async Task<MessageResponse> Handle(
@@ -59,7 +59,7 @@ namespace CommunicationService.Application.Messages.SendMessage
                 MessageId = Guid.NewGuid(),
                 MessageConversationId = command.MessageConversationId,
                 SenderUserId = senderUserId,
-                MessageContent = command.MessageContent,
+                MessageContent = command.MessageContent.Trim(),
                 MessageType = command.MessageType,
                 MessageSentAt = DateTimeOffset.UtcNow
             };
@@ -67,22 +67,6 @@ namespace CommunicationService.Application.Messages.SendMessage
             await _messageRepository.AddAsync(
                 message,
                 cancellationToken);
-
-
-            var messageEvent = new MessageSentEvent
-            {
-                MessageId = message.MessageId,
-                MessageConversationId = message.MessageConversationId,
-                SenderUserId = message.SenderUserId,
-                ReceiverUserId = receiverUserId,
-                MessageContent = message.MessageContent,
-                MessageType = (int)message.MessageType,
-                MessageSentAt = message.MessageSentAt,
-                MessageEditAt = message.MessageEditAt,
-                MessageDelAt = message.MessageDelAt
-            };
-
-            await _messageEventPublisher.PublishMessageSentAsync(messageEvent, cancellationToken);
 
             var messageResponse = new MessageResponse
             {
@@ -96,11 +80,31 @@ namespace CommunicationService.Application.Messages.SendMessage
                 MessageDelAt = message.MessageDelAt
             };
 
-            //await _realtimeNotifier.NotifyNewMessageAsync(
-            //command.MessageConversationId,
-            //receiverUserId,
-            //messageResponse,
-            //cancellationToken);
+            // 1. Phát event cho RabbitMQ như trước.
+            var messageEvent = new MessageSentEvent
+            {
+                MessageId = message.MessageId,
+                MessageConversationId = message.MessageConversationId,
+                SenderUserId = message.SenderUserId,
+                ReceiverUserId = receiverUserId,
+                MessageContent = message.MessageContent,
+                MessageType = (int)message.MessageType,
+                MessageSentAt = message.MessageSentAt,
+                MessageEditAt = message.MessageEditAt,
+                MessageDelAt = message.MessageDelAt
+            };
+
+            await _messageEventPublisher.PublishMessageSentAsync(
+                messageEvent,
+                cancellationToken);
+
+            // 2. Gửi SignalR trực tiếp để client nhận ngay.
+            // RabbitMQ vẫn được giữ cho event-driven workflow/fallback.
+            await _realtimeNotifier.NotifyNewMessageAsync(
+                message.MessageConversationId,
+                receiverUserId,
+                messageResponse,
+                cancellationToken);
 
             return messageResponse;
         }
