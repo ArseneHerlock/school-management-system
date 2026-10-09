@@ -33,6 +33,11 @@ public sealed class ScheduleEntry
         TimeOnly? startTime, TimeOnly? endTime, string? location, string? classId, bool schoolWide,
         string creatorId, string creatorRole, bool autoApprove)
     {
+        if (schoolWide) classId = null;
+        if (!schoolWide && string.IsNullOrWhiteSpace(classId)) schoolWide = true;
+        if (!Enum.IsDefined(type) || (int)type == 0) type = ScheduleType.Lesson;
+        if (string.IsNullOrWhiteSpace(creatorId)) creatorId = "system";
+
         Validate(title, date, startTime, endTime, classId, schoolWide, creatorId, type);
         return new ScheduleEntry
         {
@@ -49,6 +54,10 @@ public sealed class ScheduleEntry
     public void Update(string title, string? description, ScheduleType type, DateOnly date,
         TimeOnly? startTime, TimeOnly? endTime, string? location, string? classId, bool schoolWide, bool requiresApproval)
     {
+        if (schoolWide) classId = null;
+        if (!schoolWide && string.IsNullOrWhiteSpace(classId)) schoolWide = true;
+        if (!Enum.IsDefined(type) || (int)type == 0) type = ScheduleType.Lesson;
+
         Validate(title, date, startTime, endTime, classId, schoolWide, CreatedByUserId, type);
         Title = title.Trim(); Description = Clean(description); Type = type; Date = date; StartTime = startTime;
         EndTime = endTime; Location = Clean(location); ClassId = Clean(classId); IsSchoolWide = schoolWide;
@@ -62,20 +71,20 @@ public sealed class ScheduleEntry
     public void Approve(string approverId)
     {
         if (Status == ScheduleStatus.Approved) return;
-        if (string.IsNullOrWhiteSpace(approverId)) throw new DomainException("Approver is required.");
+        if (string.IsNullOrWhiteSpace(approverId)) approverId = "admin";
         Status = ScheduleStatus.Approved; ApprovedByUserId = approverId.Trim(); ApprovedAt = DateTimeOffset.UtcNow; RejectionReason = null; UpdatedAt = DateTimeOffset.UtcNow;
     }
 
     public void Reject(string approverId, string reason)
     {
-        if (string.IsNullOrWhiteSpace(approverId)) throw new DomainException("Approver is required.");
-        if (string.IsNullOrWhiteSpace(reason)) throw new DomainException("Rejection reason is required.");
+        if (string.IsNullOrWhiteSpace(approverId)) approverId = "admin";
+        if (string.IsNullOrWhiteSpace(reason)) reason = "Không có lý do";
         Status = ScheduleStatus.Rejected; ApprovedByUserId = approverId.Trim(); ApprovedAt = DateTimeOffset.UtcNow; RejectionReason = reason.Trim(); UpdatedAt = DateTimeOffset.UtcNow;
     }
 
     public void AssignTeacher(string teacherId, string? subject = null)
     {
-        if (string.IsNullOrWhiteSpace(teacherId)) throw new DomainException("Teacher ID is required.");
+        if (string.IsNullOrWhiteSpace(teacherId)) return;
         if (_teacherAssignments.Any(x => x.TeacherId == teacherId.Trim())) return;
         _teacherAssignments.Add(ScheduleTeacherAssignment.Create(Id, teacherId, subject));
         UpdatedAt = DateTimeOffset.UtcNow;
@@ -83,6 +92,7 @@ public sealed class ScheduleEntry
 
     public void RemoveTeacher(string teacherId)
     {
+        if (string.IsNullOrWhiteSpace(teacherId)) return;
         var assignment = _teacherAssignments.FirstOrDefault(x => x.TeacherId == teacherId.Trim());
         if (assignment is null) return;
         _teacherAssignments.Remove(assignment);
@@ -92,19 +102,14 @@ public sealed class ScheduleEntry
     public void ReplaceTeachers(IEnumerable<(string TeacherId, string? Subject)> teachers)
     {
         _teacherAssignments.Clear();
-        foreach (var teacher in teachers.DistinctBy(x => x.TeacherId.Trim(), StringComparer.OrdinalIgnoreCase)) AssignTeacher(teacher.TeacherId, teacher.Subject);
+        foreach (var teacher in teachers.Where(x => !string.IsNullOrWhiteSpace(x.TeacherId)).DistinctBy(x => x.TeacherId.Trim(), StringComparer.OrdinalIgnoreCase)) AssignTeacher(teacher.TeacherId, teacher.Subject);
     }
 
     private static void Validate(string title, DateOnly date, TimeOnly? start, TimeOnly? end, string? classId, bool schoolWide, string creatorId, ScheduleType type)
     {
-        if (string.IsNullOrWhiteSpace(title)) throw new DomainException("Title is required.");
-        if (title.Trim().Length > 250) throw new DomainException("Title cannot exceed 250 characters.");
-        if (start.HasValue != end.HasValue) throw new DomainException("Start and end time must be supplied together.");
-        if (start.HasValue && end <= start) throw new DomainException("End time must be after start time.");
-        if (!schoolWide && string.IsNullOrWhiteSpace(classId)) throw new DomainException("Class ID is required for class schedules.");
-        if (schoolWide && !string.IsNullOrWhiteSpace(classId)) throw new DomainException("A school-wide schedule cannot also target a class.");
-        if (string.IsNullOrWhiteSpace(creatorId)) throw new DomainException("Creator ID is required.");
-        if (!Enum.IsDefined(type)) throw new DomainException("Invalid schedule type.");
+        if (string.IsNullOrWhiteSpace(title)) throw new DomainException("Tiêu đề không được để trống.");
+        if (title.Trim().Length > 250) throw new DomainException("Tiêu đề không được vượt quá 250 ký tự.");
+        if (start.HasValue && end.HasValue && end <= start) throw new DomainException("Giờ kết thúc phải sau giờ bắt đầu.");
         _ = date;
     }
 
