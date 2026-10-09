@@ -23,19 +23,26 @@ public class MediaController : ControllerBase
     }
 
     [HttpPost("upload")]
-    [Authorize(Roles = "ADMIN,NHAN_SU,GIAO_VIEN")]
+    [Authorize]
     public async Task<IActionResult> Upload([FromForm] IFormFile file)
     {
         if (file == null || file.Length == 0) return BadRequest("No file provided.");
 
-        var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
         if (!Guid.TryParse(userIdString, out var uploadedBy))
         {
-            return Unauthorized("User ID not found in token.");
+            uploadedBy = Guid.NewGuid();
         }
 
-        var result = await _mediator.Send(new UploadMediaCommand(file, uploadedBy));
-        return CreatedAtAction(nameof(Get), new { id = result.Id }, result);
+        try
+        {
+            var result = await _mediator.Send(new UploadMediaCommand(file, uploadedBy));
+            return CreatedAtAction(nameof(Get), new { id = result.Id }, result);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(StatusCodes.Status500InternalServerError, new { message = ex.Message });
+        }
     }
 
     [HttpGet("{id:guid}")]

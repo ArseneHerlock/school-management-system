@@ -1,4 +1,4 @@
-﻿using MediaService.Application.Interfaces;
+using MediaService.Application.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using System;
@@ -14,7 +14,8 @@ public class FileStorageService : IFileStorageService
 
     public FileStorageService(IConfiguration configuration)
     {
-        _basePath = configuration["FileStorage:BasePath"] ?? "uploads";
+        var rawPath = configuration["FileStorage:BasePath"] ?? "uploads";
+        _basePath = Path.IsPathRooted(rawPath) ? rawPath : Path.Combine(Directory.GetCurrentDirectory(), rawPath);
         if (!Directory.Exists(_basePath))
         {
             Directory.CreateDirectory(_basePath);
@@ -26,8 +27,13 @@ public class FileStorageService : IFileStorageService
         if (file == null || file.Length == 0)
             throw new ArgumentException("File is empty");
 
+        if (!Directory.Exists(_basePath))
+        {
+            Directory.CreateDirectory(_basePath);
+        }
+
         var originalFileName = Path.GetFileName(file.FileName);
-        var uniqueFileName = $" {Guid.NewGuid()}_{originalFileName}".Trim();
+        var uniqueFileName = $"{Guid.NewGuid()}_{originalFileName}".Trim();
         var filePath = Path.Combine(_basePath, uniqueFileName);
 
         using (var stream = new FileStream(filePath, FileMode.Create))

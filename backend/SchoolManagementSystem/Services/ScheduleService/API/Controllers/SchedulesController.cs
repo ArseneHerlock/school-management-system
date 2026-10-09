@@ -13,12 +13,26 @@ namespace ScheduleService.API.Controllers;
 public sealed class SchedulesController(IScheduleApplicationService service) : ControllerBase
 {
     [HttpGet]
+    [HttpGet("parent")]
+    [HttpGet("teacher")]
     [Authorize]
-    public async Task<IActionResult> Get([FromQuery] DateOnly? from, [FromQuery] DateOnly? to, [FromQuery] string? classId, [FromQuery] string? teacherId, [FromQuery] ScheduleStatus? status, [FromQuery] ScheduleType? type, CancellationToken ct)
+    public async Task<IActionResult> Get([FromQuery] DateOnly? from, [FromQuery] DateOnly? to, [FromQuery] string? classId, [FromQuery] string? lopId, [FromQuery] string? teacherId, [FromQuery] ScheduleStatus? status, [FromQuery] ScheduleType? type, [FromQuery] int? thang, [FromQuery] int? nam, CancellationToken ct)
     {
         var role = CurrentRole(); var userId = CurrentUserId();
+        classId = string.IsNullOrWhiteSpace(classId) ? lopId : classId;
         if (role == "teacher") teacherId = userId;
         if (role == "parent") classId = classId ?? null;
+
+        if (!from.HasValue && thang.HasValue && nam.HasValue)
+        {
+            try
+            {
+                from = new DateOnly(nam.Value, thang.Value, 1);
+                to = from.Value.AddMonths(1).AddDays(-1);
+            }
+            catch {}
+        }
+
         var result = await service.GetAsync(new ScheduleFilter(from, to, classId, teacherId, role == "admin" ? status : null, type), role, userId, ct);
         return Ok(result);
     }
