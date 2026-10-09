@@ -10,7 +10,7 @@ namespace MediaService.Infrastructure.Services;
 
 public class FileStorageService : IFileStorageService
 {
-    private readonly string _basePath;
+    private string _basePath;
 
     public FileStorageService(IConfiguration configuration)
     {
