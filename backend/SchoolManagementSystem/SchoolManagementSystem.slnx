@@ -13,6 +13,11 @@
   <Folder Name="/Services/ScheduleService/Infrastructure/">
     <Project Path="Services/ScheduleService/Infrastructure/ScheduleService.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/Services/LearningService/" />
+  <Folder Name="/Services/LearningService/API/"><Project Path="Services/LearningService/LearningService.API/LearningService.API.csproj" /></Folder>
+  <Folder Name="/Services/LearningService/Application/"><Project Path="Services/LearningService/LearningService.Application/LearningService.Application.csproj" /></Folder>
+  <Folder Name="/Services/LearningService/Domain/"><Project Path="Services/LearningService/LearningService.Domain/LearningService.Domain.csproj" /></Folder>
+  <Folder Name="/Services/LearningService/Infrastructure/"><Project Path="Services/LearningService/LearningService.Infrastructure/LearningService.Infrastructure.csproj" /></Folder>
   <Project Path="Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj" />
   <Project Path="Services/AssessmentService/AssessmentService.API/AssessmentService.API.csproj" />
   <Project Path="Services/AssessmentService/AssessmentService.Application/AssessmentService.Application.csproj" />

@@ -1,0 +1,6 @@
+syntax = "proto3";
+option csharp_namespace = "LearningService.API.Protos";
+package learning;
+service LearningQuery { rpc GetGoodChildSummary(GoodChildSummaryRequest) returns (GoodChildSummaryResponse); }
+message GoodChildSummaryRequest { string child_id = 1; int32 month = 2; int32 year = 3; }
+message GoodChildSummaryResponse { string child_id = 1; int32 month = 2; int32 year = 3; int32 daily_flower_count = 4; int32 bonus_flower_count = 5; string teacher_comment = 6; }

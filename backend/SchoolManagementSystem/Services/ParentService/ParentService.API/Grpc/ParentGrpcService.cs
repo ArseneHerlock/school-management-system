@@ -16,6 +16,21 @@ public class ParentGrpcService : ParentProtoService.ParentProtoServiceBase
         _logger = logger;
     }
 
+    public override async Task<ParentResponse> GetParentByAccountId(GetParentByAccountIdRequest request, ServerCallContext context)
+    {
+        if (string.IsNullOrWhiteSpace(request.AccountId))
+            throw new RpcException(new Status(StatusCode.InvalidArgument, "AccountId is required."));
+
+        var parent = await _context.PhuHuynhs
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.TaiKhoanId == request.AccountId, context.CancellationToken);
+
+        if (parent == null)
+            throw new RpcException(new Status(StatusCode.NotFound, "Không tìm thấy hồ sơ phụ huynh theo tài khoản."));
+
+        return MapToProto(parent);
+    }
+
     public override async Task<ParentResponse> GetParentById(GetParentByIdRequest request, ServerCallContext context)
     {
         _logger.LogInformation("gRPC call GetParentById with ID: {Id}", request.Id);

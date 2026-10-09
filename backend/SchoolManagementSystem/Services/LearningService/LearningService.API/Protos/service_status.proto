@@ -1,0 +1,6 @@
+syntax = "proto3";
+option csharp_namespace = "LearningService.API.Protos";
+package learningstatus;
+service LearningStatus { rpc GetStatus(StatusRequest) returns (StatusResponse); }
+message StatusRequest {}
+message StatusResponse { string service = 1; string status = 2; string timestamp_utc = 3; }

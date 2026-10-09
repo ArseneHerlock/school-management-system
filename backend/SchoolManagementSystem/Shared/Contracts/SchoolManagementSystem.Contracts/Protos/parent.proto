@@ -6,12 +6,17 @@ package parent;
 
 service ParentProtoService {
   rpc GetParentById (GetParentByIdRequest) returns (ParentResponse);
+  rpc GetParentByAccountId (GetParentByAccountIdRequest) returns (ParentResponse);
   rpc GetParentsByIds (GetParentsByIdsRequest) returns (ParentListResponse);
   rpc CheckParentExists (CheckParentExistsRequest) returns (CheckParentExistsResponse);
 }
 
 message GetParentByIdRequest {
   string id = 1;
+}
+
+message GetParentByAccountIdRequest {
+  string account_id = 1;
 }
 
 message GetParentsByIdsRequest {

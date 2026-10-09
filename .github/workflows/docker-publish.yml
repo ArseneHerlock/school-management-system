@@ -150,3 +150,10 @@ jobs:
             -p:ContainerRegistry=ghcr.io \
             -p:ContainerRepository=${{ github.repository_owner }}/school-assessment \
             -p:ContainerImageTag=latest
+      - name: Build and Push Learning
+        run: |
+          dotnet publish backend/SchoolManagementSystem/Services/LearningService/API/LearningService.API.csproj \
+            -c Release -r linux-x64 /t:PublishContainer \
+            -p:ContainerRegistry=ghcr.io \
+            -p:ContainerRepository=${{ github.repository_owner }}/school-learning \
+            -p:ContainerImageTag=latest

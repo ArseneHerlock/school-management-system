@@ -1,3 +1,4 @@
+using StudentService.API.Grpc;
 using ServiceStatus;
 using SchoolManagementSystem.Messaging;
 using System.Text;
@@ -8,6 +9,13 @@ using StudentService.Infrastructure;
 using StudentService.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(8080, listenOptions =>
+        listenOptions.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1);
+    options.ListenAnyIP(8082, listenOptions =>
+        listenOptions.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http2);
+});
 var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key is not configured.");
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -68,6 +76,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.MapGrpcService<StatusGrpcService>();
+app.MapGrpcService<StudentAccessGrpcService>();
 
 app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = typeof(Program).Assembly.GetName().Name }));
 

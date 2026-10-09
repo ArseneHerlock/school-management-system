@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option csharp_namespace = "SchoolManagementSystem.Contracts.Protos";
+package studentaccess;
+
+service StudentAccessProtoService {
+  rpc CheckParentChildAccess (CheckParentChildAccessRequest) returns (CheckParentChildAccessResponse);
+}
+
+message CheckParentChildAccessRequest {
+  string child_id = 1;
+  string parent_id = 2;
+}
+
+message CheckParentChildAccessResponse {
+  bool allowed = 1;
+}

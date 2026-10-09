@@ -259,6 +259,28 @@ services:
         condition: service_healthy
     networks:
       - school-network
+
+  learning-service:
+    image: ghcr.io/arseneherlock/school-learning:latest
+    pull_policy: always
+    container_name: school-learning
+    restart: unless-stopped
+    ports:
+      - "5292:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+      RabbitMQ__VirtualHost: /
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - school-network
 networks:
   school-network:
     driver: bridge
