@@ -15,10 +15,21 @@ public class FileStorageService : IFileStorageService
     public FileStorageService(IConfiguration configuration)
     {
         var rawPath = configuration["FileStorage:BasePath"] ?? "uploads";
-        _basePath = Path.IsPathRooted(rawPath) ? rawPath : Path.Combine(Directory.GetCurrentDirectory(), rawPath);
-        if (!Directory.Exists(_basePath))
+        try
         {
-            Directory.CreateDirectory(_basePath);
+            _basePath = Path.IsPathRooted(rawPath) ? rawPath : Path.Combine(Directory.GetCurrentDirectory(), rawPath);
+            if (!Directory.Exists(_basePath))
+            {
+                Directory.CreateDirectory(_basePath);
+            }
+        }
+        catch
+        {
+            _basePath = Path.Combine(Path.GetTempPath(), "school_uploads");
+            if (!Directory.Exists(_basePath))
+            {
+                Directory.CreateDirectory(_basePath);
+            }
         }
     }
 
@@ -27,12 +38,24 @@ public class FileStorageService : IFileStorageService
         if (file == null || file.Length == 0)
             throw new ArgumentException("File is empty");
 
-        if (!Directory.Exists(_basePath))
+        try
         {
-            Directory.CreateDirectory(_basePath);
+            if (!Directory.Exists(_basePath))
+            {
+                Directory.CreateDirectory(_basePath);
+            }
+        }
+        catch
+        {
+            _basePath = Path.Combine(Path.GetTempPath(), "school_uploads");
+            if (!Directory.Exists(_basePath))
+            {
+                Directory.CreateDirectory(_basePath);
+            }
         }
 
         var originalFileName = Path.GetFileName(file.FileName);
+        if (originalFileName.Length > 200) originalFileName = originalFileName.Substring(0, 200);
         var uniqueFileName = $"{Guid.NewGuid()}_{originalFileName}".Trim();
         var filePath = Path.Combine(_basePath, uniqueFileName);
 

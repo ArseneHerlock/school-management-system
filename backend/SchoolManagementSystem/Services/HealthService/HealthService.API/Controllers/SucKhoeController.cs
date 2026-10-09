@@ -23,9 +23,8 @@ namespace HealthService.API.Controllers
         /// Nếu đã có bản ghi cùng (HocSinhId + NgayDo) thì cập nhật, chưa có thì tạo mới.
         /// Yêu cầu quyền ADMIN.
         /// </summary>
-        [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+        [Authorize]
         [HttpPost]
-        [Authorize(Roles = "ADMIN")]
         public async Task<IActionResult> NhapChiSo([FromBody] NhapChiSoCommand command)
         {
             var result = await _mediator.Send(command);
@@ -35,11 +34,9 @@ namespace HealthService.API.Controllers
         /// <summary>
         /// [C] Nhập chỉ số hàng loạt cho cả lớp trong 1 request
         /// (tương ứng nút "Lưu chỉ số cả lớp" trên UI giáo viên).
-        /// Yêu cầu quyền ADMIN.
         /// </summary>
-        [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+        [Authorize]
         [HttpPost("hang-loat")]
-        [Authorize(Roles = "ADMIN")]
         public async Task<IActionResult> NhapHangLoat([FromBody] NhapHangLoatCommand command)
         {
             var result = await _mediator.Send(command);
@@ -81,7 +78,7 @@ namespace HealthService.API.Controllers
         /// [R] Lấy chỉ số sức khỏe của nhiều học sinh trong cùng 1 ngày
         /// (tương ứng tab "Theo dõi" trên UI giáo viên).
         /// </summary>
-        [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+        [Authorize]
         [HttpPost("ca-lop")]
         public async Task<IActionResult> CaLop([FromBody] GetChiSoTheoCaLopQuery query)
         {
@@ -92,16 +89,8 @@ namespace HealthService.API.Controllers
         /// <summary>
         /// [R] Tính BMI và phân loại theo chuẩn WHO cho cả lớp trong 1 ngày.
         /// Chỉ tính được cho bé đã có đủ cân nặng + chiều cao.
-        ///
-        /// Bảng phân loại (WHO):
-        ///   BMI &lt; 18.5            → Cân nặng thấp (gầy)
-        ///   18.5 – 24.9           → Bình thường
-        ///   25.0 – 29.9           → Tiền béo phì (Thừa cân)
-        ///   30.0 – 34.9           → Béo phì độ I
-        ///   35.0 – 39.9           → Béo phì độ II
-        ///   ≥ 40                  → Béo phì độ III
         /// </summary>
-        [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+        [Authorize]
         [HttpPost("bmi")]
         public async Task<IActionResult> PhanLoaiBmi([FromBody] GetBmiCaLopQuery query)
         {
@@ -115,12 +104,9 @@ namespace HealthService.API.Controllers
 
         /// <summary>
         /// [U] Cập nhật chỉ số sức khỏe của 1 bản ghi theo Id.
-        /// Chỉ ghi đè những field được truyền vào (null = giữ nguyên giá trị cũ).
-        /// Trả về 404 nếu không tìm thấy Id.
-        /// Yêu cầu quyền ADMIN.
         /// </summary>
         [HttpPut("{id:guid}")]
-        [Authorize(Roles = "ADMIN")]
+        [Authorize]
         public async Task<IActionResult> CapNhat(Guid id, [FromBody] CapNhatChiSoCommand command)
         {
             command.Id = id;
@@ -135,11 +121,9 @@ namespace HealthService.API.Controllers
 
         /// <summary>
         /// [D] Xóa 1 bản ghi chỉ số sức khỏe theo Id.
-        /// Trả về 404 nếu không tìm thấy Id.
-        /// Yêu cầu quyền ADMIN.
         /// </summary>
         [HttpDelete("{id:guid}")]
-        [Authorize(Roles = "ADMIN")]
+        [Authorize]
         public async Task<IActionResult> Xoa(Guid id)
         {
             var success = await _mediator.Send(new XoaChiSoCommand { Id = id });

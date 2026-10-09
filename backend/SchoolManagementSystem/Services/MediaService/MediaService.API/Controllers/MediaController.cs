@@ -24,9 +24,10 @@ public class MediaController : ControllerBase
 
     [HttpPost("upload")]
     [Authorize]
-    public async Task<IActionResult> Upload([FromForm] IFormFile file)
+    public async Task<IActionResult> Upload([FromForm] IFormFile? file)
     {
-        if (file == null || file.Length == 0) return BadRequest("No file provided.");
+        file ??= Request.Form.Files.FirstOrDefault();
+        if (file == null || file.Length == 0) return BadRequest(new { message = "Không tìm thấy file tải lên." });
 
         var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
         if (!Guid.TryParse(userIdString, out var uploadedBy))
@@ -41,7 +42,8 @@ public class MediaController : ControllerBase
         }
         catch (Exception ex)
         {
-            return StatusCode(StatusCodes.Status500InternalServerError, new { message = ex.Message });
+            var msg = ex.InnerException?.Message ?? ex.Message;
+            return StatusCode(StatusCodes.Status500InternalServerError, new { message = $"Lỗi upload media: {msg}" });
         }
     }
 

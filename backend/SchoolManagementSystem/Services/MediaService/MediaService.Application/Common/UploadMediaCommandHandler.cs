@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 using MediaService.Application.DTOs;
 using MediaService.Application.Interfaces;
 using System;
@@ -23,13 +23,22 @@ public class UploadMediaCommandHandler : IRequestHandler<UploadMediaCommand, Med
     {
         var filePath = await _fileStorage.SaveFileAsync(request.File, cancellationToken);
         
+        var fileName = Path.GetFileName(request.File.FileName);
+        if (fileName.Length > 240) fileName = fileName.Substring(0, 240);
+
+        var contentType = request.File.ContentType ?? "application/octet-stream";
+        if (contentType.Length > 90) contentType = contentType.Substring(0, 90);
+
+        var ext = Path.GetExtension(fileName);
+        if (ext.Length > 20) ext = ext.Substring(0, 20);
+
         var media = new Domain.Entities.Media
         {
-            FileName = request.File.FileName,
+            FileName = fileName,
             FilePath = filePath,
-            ContentType = request.File.ContentType,
+            ContentType = contentType,
             FileSize = request.File.Length,
-            Extension = Path.GetExtension(request.File.FileName),
+            Extension = ext,
             UploadedAt = DateTime.UtcNow,
             UploadedBy = request.UploadedBy
         };
