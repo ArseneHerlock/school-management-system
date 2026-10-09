@@ -24,6 +24,17 @@ namespace StaffService.API.Controllers
         }
 
         // =========================================================
+        // GET: api/Assignment
+        // =========================================================
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<AssignmentDto>>> GetAll()
+        {
+            var assignments = await _assignmentRepository.GetAllAsync();
+            var result = assignments.Select(MapToDto);
+            return Ok(result);
+        }
+
+        // =========================================================
         // GET: api/Assignment/{id}
         // =========================================================
         [HttpGet("{id:guid}")]

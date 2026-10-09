@@ -88,6 +88,32 @@ public class DiemDanhController : ControllerBase
     }
 
     /// <summary>
+    /// Lấy toàn bộ bản ghi điểm danh trong ngày (Bulk API để tối ưu frontend).
+    /// </summary>
+    [HttpGet("today/all")]
+    public async Task<IActionResult> GetAllToday([FromQuery] DateTime? date, CancellationToken cancellationToken)
+    {
+        var today = date.HasValue
+            ? DateTime.SpecifyKind(date.Value.Date, DateTimeKind.Utc)
+            : DateTime.UtcNow.Date;
+
+        var records = await _dbContext.DiemDanhs
+            .AsNoTracking()
+            .Where(x => x.Ngay.Date == today)
+            .ToListAsync(cancellationToken);
+
+        return Ok(records.Select(x => new
+        {
+            x.Id,
+            x.HocSinhId,
+            x.TrangThai,
+            x.GioDen,
+            x.GioVe,
+            ngay = x.Ngay.ToString("yyyy-MM-dd")
+        }));
+    }
+
+    /// <summary>
     /// Lấy bản ghi điểm danh của học sinh trong ngày hiện tại.
     /// </summary>
     [HttpGet("today/{hocSinhId:guid}")]

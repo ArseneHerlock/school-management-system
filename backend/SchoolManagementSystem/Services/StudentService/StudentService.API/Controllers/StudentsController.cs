@@ -13,11 +13,42 @@ public class StudentsController : ControllerBase
 {
     private readonly IStudentService _studentService;
     private readonly IStudentParentService _studentParentService;
+    private readonly IStudentDbContext _context;
 
-    public StudentsController(IStudentService studentService, IStudentParentService studentParentService)
+    public StudentsController(IStudentService studentService, IStudentParentService studentParentService, IStudentDbContext context)
     {
         _studentService = studentService;
         _studentParentService = studentParentService;
+        _context = context;
+    }
+
+    /// <summary>
+    /// Lấy toàn bộ danh sách liên kết học sinh và phụ huynh (Bulk API cho frontend)
+    /// </summary>
+    [HttpGet("all-links")]
+    public async Task<IActionResult> GetAllLinks(CancellationToken cancellationToken)
+    {
+        var links = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync(
+            Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.AsNoTracking(_context.HocSinh_PhuHuynhs),
+            cancellationToken);
+
+        var students = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync(
+            Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.AsNoTracking(_context.HocSinhs),
+            cancellationToken);
+
+        var studentDict = students.ToDictionary(s => s.Id);
+
+        return Ok(links.Select(l => new {
+            studentId = l.HocSinhId.ToString(),
+            parentId = l.PhuHuynhId,
+            quanHe = l.QuanHe,
+            laLienHeChinh = l.LaLienHeChinh,
+            tenHocSinh = studentDict.TryGetValue(l.HocSinhId, out var st) ? st.TenHocSinh : "",
+            ngaySinh = studentDict.TryGetValue(l.HocSinhId, out st) ? st.NgaySinh.ToString("yyyy-MM-dd") : "",
+            gioiTinh = studentDict.TryGetValue(l.HocSinhId, out st) ? st.GioiTinh : "",
+            lopId = studentDict.TryGetValue(l.HocSinhId, out st) ? st.LopId?.ToString() : null,
+            trangThaiHoc = studentDict.TryGetValue(l.HocSinhId, out st) ? st.TrangThaiHoc : ""
+        }));
     }
 
     /// <summary>

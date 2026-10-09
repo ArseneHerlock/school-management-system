@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using StaffService.Application.Interfaces;
 using StaffService.Domain.Entities;
 using StaffService.Infrastructure.Persistence;
@@ -12,6 +12,14 @@ namespace StaffService.Infrastructure.Repositories
         public AssignmentRepository(StaffDbContext context)
         {
             _context = context;
+        }
+
+        public async Task<IReadOnlyList<Assignment>> GetAllAsync(
+            CancellationToken cancellationToken = default)
+        {
+            return await _context.Assignments
+                .AsNoTracking()
+                .ToListAsync(cancellationToken);
         }
 
         public async Task<Assignment?> GetByIdAsync(

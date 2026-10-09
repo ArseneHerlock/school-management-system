@@ -1,4 +1,4 @@
-﻿using StaffService.Domain.Entities;
+using StaffService.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,6 +7,9 @@ namespace StaffService.Application.Interfaces
 {
     public interface IAssignmentRepository
     {
+        Task<IReadOnlyList<Assignment>> GetAllAsync(
+            CancellationToken cancellationToken = default);
+
         Task<Assignment?> GetByIdAsync(
             Guid assignmentId,
             CancellationToken cancellationToken = default);
