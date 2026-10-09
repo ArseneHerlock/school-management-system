@@ -90,7 +90,7 @@ public class ParentServiceImpl : IParentService
             NgheNghiep = string.IsNullOrWhiteSpace(dto.NgheNghiep) ? null : dto.NgheNghiep.Trim(),
             NoiLamViec = string.IsNullOrWhiteSpace(dto.NoiLamViec) ? null : dto.NoiLamViec.Trim(),
             CCCD = string.IsNullOrWhiteSpace(dto.CCCD) ? null : dto.CCCD.Trim(),
-            NgaySinh = dto.NgaySinh,
+            NgaySinh = dto.NgaySinh.HasValue ? DateTime.SpecifyKind(dto.NgaySinh.Value, DateTimeKind.Utc) : null,
             GioiTinh = string.IsNullOrWhiteSpace(dto.GioiTinh) ? null : dto.GioiTinh.Trim(),
             TaiKhoanId = string.IsNullOrWhiteSpace(dto.TaiKhoanId) ? null : dto.TaiKhoanId.Trim(),
             CreatedAt = DateTime.UtcNow
@@ -128,7 +128,7 @@ public class ParentServiceImpl : IParentService
         parent.NgheNghiep = string.IsNullOrWhiteSpace(dto.NgheNghiep) ? null : dto.NgheNghiep.Trim();
         parent.NoiLamViec = string.IsNullOrWhiteSpace(dto.NoiLamViec) ? null : dto.NoiLamViec.Trim();
         parent.CCCD = string.IsNullOrWhiteSpace(dto.CCCD) ? null : dto.CCCD.Trim();
-        parent.NgaySinh = dto.NgaySinh;
+        parent.NgaySinh = dto.NgaySinh.HasValue ? DateTime.SpecifyKind(dto.NgaySinh.Value, DateTimeKind.Utc) : null;
         parent.GioiTinh = string.IsNullOrWhiteSpace(dto.GioiTinh) ? null : dto.GioiTinh.Trim();
         parent.TaiKhoanId = string.IsNullOrWhiteSpace(dto.TaiKhoanId) ? null : dto.TaiKhoanId.Trim();
         parent.UpdatedAt = DateTime.UtcNow;
