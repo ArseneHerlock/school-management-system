@@ -103,7 +103,7 @@ public class StudentServiceImpl : IStudentService
         {
             Id = id,
             TenHocSinh = dto.TenHocSinh.Trim(),
-            NgaySinh = dto.NgaySinh,
+            NgaySinh = DateTime.SpecifyKind(dto.NgaySinh, DateTimeKind.Utc),
             GioiTinh = dto.GioiTinh.Trim(),
             DiaChi = dto.DiaChi.Trim(),
             LopId = lopId,
@@ -136,7 +136,7 @@ public class StudentServiceImpl : IStudentService
         }
 
         student.TenHocSinh = dto.TenHocSinh.Trim();
-        student.NgaySinh = dto.NgaySinh;
+        student.NgaySinh = DateTime.SpecifyKind(dto.NgaySinh, DateTimeKind.Utc);
         student.GioiTinh = dto.GioiTinh.Trim();
         student.DiaChi = dto.DiaChi.Trim();
         if (string.IsNullOrWhiteSpace(dto.LopId))
