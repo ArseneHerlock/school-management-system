@@ -12,6 +12,7 @@ namespace AttendanceService.Application.Commands
     {
         public Guid HocSinhId { get; set; }
         public string TrangThai { get; set; } = "Có mặt";
+        public DateTime? Ngay { get; set; }
     }
 
     public class CheckInResult
@@ -30,15 +31,29 @@ namespace AttendanceService.Application.Commands
 
         public async Task<CheckInResult> Handle(CheckInCommand request, CancellationToken cancellationToken)
         {
-            var diemDanh = new DiemDanh
+            var ngay = DateTime.SpecifyKind(request.Ngay?.Date ?? DateTime.UtcNow.Date, DateTimeKind.Utc);
+            var diemDanh = await _context.DiemDanhs
+                .FirstOrDefaultAsync(x => x.HocSinhId == request.HocSinhId && x.Ngay == ngay, cancellationToken);
+
+            if (diemDanh is null)
             {
-                Id = Guid.NewGuid(),
-                HocSinhId = request.HocSinhId,
-                Ngay = DateTime.UtcNow.Date,
-                TrangThai = request.TrangThai,
-                GioDen = DateTime.UtcNow.TimeOfDay
-            };
-            _context.DiemDanhs.Add(diemDanh);
+                diemDanh = new DiemDanh
+                {
+                    Id = Guid.NewGuid(),
+                    HocSinhId = request.HocSinhId,
+                    Ngay = ngay,
+                    TrangThai = request.TrangThai,
+                    GioDen = DateTime.UtcNow.TimeOfDay
+                };
+                _context.DiemDanhs.Add(diemDanh);
+            }
+            else
+            {
+                // Một học sinh chỉ có một kết quả điểm danh trong một ngày.
+                // Xác nhận lại sẽ cập nhật kết quả, không tạo thêm lịch sử thao tác.
+                diemDanh.TrangThai = request.TrangThai;
+                diemDanh.GioDen ??= DateTime.UtcNow.TimeOfDay;
+            }
             await _context.SaveChangesAsync(cancellationToken);
 
             return new CheckInResult

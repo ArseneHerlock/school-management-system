@@ -21,7 +21,7 @@ services:
 
   attendance-service:
     image: ghcr.io/arseneherlock/school-attendance:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-attendance
     restart: unless-stopped
     ports:

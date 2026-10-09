@@ -162,7 +162,22 @@ public class DiemDanhController : ControllerBase
         var records = await query
             .OrderByDescending(x => x.Ngay)
             .ThenByDescending(x => x.GioDen)
-            .Select(x => new
+            .ToListAsync(cancellationToken);
+
+        // Tương thích với các bản ghi trùng đã phát sinh trước khi cơ chế cập nhật
+        // một bản ghi mỗi học sinh mỗi ngày được áp dụng.
+        var latestPerDay = records
+            .GroupBy(x => x.Ngay.Date)
+            .Select(group => group.First())
+            .ToList();
+
+        return Ok(new
+        {
+            hocSinhId,
+            from = from?.Date.ToString("yyyy-MM-dd"),
+            to = to?.Date.ToString("yyyy-MM-dd"),
+            total = latestPerDay.Count,
+            data = latestPerDay.Select(x => new
             {
                 x.Id,
                 x.HocSinhId,
@@ -171,15 +186,6 @@ public class DiemDanhController : ControllerBase
                 x.GioDen,
                 x.GioVe
             })
-            .ToListAsync(cancellationToken);
-
-        return Ok(new
-        {
-            hocSinhId,
-            from = from?.Date.ToString("yyyy-MM-dd"),
-            to = to?.Date.ToString("yyyy-MM-dd"),
-            total = records.Count,
-            data = records
         });
     }
 

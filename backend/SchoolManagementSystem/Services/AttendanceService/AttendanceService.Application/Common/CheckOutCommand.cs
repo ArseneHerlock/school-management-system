@@ -11,6 +11,7 @@ namespace AttendanceService.Application.Commands
     public class CheckOutCommand : IRequest<bool>
     {
         public Guid HocSinhId { get; set; }
+        public DateTime? Ngay { get; set; }
     }
 
     public class CheckOutCommandHandler : IRequestHandler<CheckOutCommand, bool>
@@ -20,7 +21,7 @@ namespace AttendanceService.Application.Commands
 
         public async Task<bool> Handle(CheckOutCommand request, CancellationToken cancellationToken)
         {
-            var today = DateTime.UtcNow.Date;
+            var today = request.Ngay?.Date ?? DateTime.UtcNow.Date;
             var diemDanh = await _context.DiemDanhs
                 .Where(d => d.HocSinhId == request.HocSinhId && d.Ngay == today)
                 .OrderByDescending(d => d.GioDen)

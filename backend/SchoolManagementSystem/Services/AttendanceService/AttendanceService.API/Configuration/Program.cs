@@ -60,6 +60,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddGrpc();
 builder.Services.AddSingleton<IRabbitMqEventPublisher, RabbitMqEventPublisher>();
+builder.Services.AddHostedService<LeaveApprovalConsumer>();
 
 var app = builder.Build();
 

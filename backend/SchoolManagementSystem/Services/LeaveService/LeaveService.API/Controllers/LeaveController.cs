@@ -14,13 +14,15 @@ public sealed class LeaveController : ControllerBase
     private readonly LeaveDbContext _db; private readonly RabbitMqPublisher _events;
     public LeaveController(LeaveDbContext db, RabbitMqPublisher events) { _db = db; _events = events; }
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<LeaveResponse>>> Get([FromQuery] string? status, [FromQuery] string? subjectType, [FromQuery] string? requesterUserId, CancellationToken ct)
+    public async Task<ActionResult<IReadOnlyList<LeaveResponse>>> Get([FromQuery] string? status, [FromQuery] string? subjectType, [FromQuery] string? requesterUserId, [FromQuery] string? childId, CancellationToken ct)
     {
         var q = _db.LeaveRequests.AsNoTracking().AsQueryable();
         if (User.IsInRole("ADMIN")) { if (Guid.TryParse(requesterUserId, out var rid)) q = q.Where(x => x.RequesterUserId == rid); }
+        else if (User.IsInRole("GIAO_VIEN")) q = q.Where(x => x.SubjectType == LeaveSubjectType.Child);
         else if (Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var uid)) q = q.Where(x => x.RequesterUserId == uid);
         if (Enum.TryParse<LeaveStatus>(status, true, out var st)) q = q.Where(x => x.Status == st);
         if (Enum.TryParse<LeaveSubjectType>(subjectType, true, out var tp)) q = q.Where(x => x.SubjectType == tp);
+        if (!string.IsNullOrWhiteSpace(childId)) q = q.Where(x => x.ChildId == childId);
         return Ok(await q.OrderByDescending(x => x.CreatedAtUtc).Select(x => new LeaveResponse(x.Id,x.SubjectType,x.RequesterUserId,x.ChildId,x.FromDate,x.ToDate,x.Reason,x.Note,x.Status,x.ReviewerUserId,x.ReviewNote,x.CreatedAtUtc,x.ReviewedAtUtc)).ToListAsync(ct));
     }
     [HttpPost]
@@ -42,10 +44,11 @@ public sealed class LeaveController : ControllerBase
         var x = await _db.LeaveRequests.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, ct); if (x is null) return NotFound();
         if (!User.IsInRole("ADMIN") && x.RequesterUserId.ToString() != User.FindFirstValue(ClaimTypes.NameIdentifier)) return Forbid(); return Ok(Map(x));
     }
-    [HttpPut("{id:guid}/review"), Authorize(Roles = "ADMIN")]
+    [HttpPut("{id:guid}/review"), Authorize(Roles = "ADMIN,GIAO_VIEN")]
     public async Task<ActionResult<LeaveResponse>> Review(Guid id, ReviewLeaveRequest request, CancellationToken ct)
     {
         var x = await _db.LeaveRequests.FirstOrDefaultAsync(x => x.Id == id, ct); if (x is null) return NotFound();
+        if (User.IsInRole("GIAO_VIEN") && x.SubjectType != LeaveSubjectType.Child) return Forbid();
         x.Status = request.Approve ? LeaveStatus.Approved : LeaveStatus.Rejected; x.ReviewNote = request.Note?.Trim(); x.ReviewedAtUtc = DateTime.UtcNow; Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var reviewer); x.ReviewerUserId = reviewer;
         await _db.SaveChangesAsync(ct); await _events.PublishAsync(request.Approve ? "approved" : "rejected", Map(x), ct); return Ok(Map(x));
     }
