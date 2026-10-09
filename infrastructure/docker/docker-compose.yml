@@ -270,12 +270,18 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Grpc__ParentAddress: http://parent-service:8081
+      Grpc__StudentAddress: http://student-service:8082
       RabbitMQ__Host: rabbitmq
       RabbitMQ__HostName: rabbitmq
       RabbitMQ__Port: 5672
       RabbitMQ__Username: guest
       RabbitMQ__Password: guest
       RabbitMQ__VirtualHost: /
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
     depends_on:
       rabbitmq:
         condition: service_healthy

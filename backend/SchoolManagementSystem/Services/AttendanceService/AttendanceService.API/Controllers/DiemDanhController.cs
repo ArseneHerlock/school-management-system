@@ -91,9 +91,11 @@ public class DiemDanhController : ControllerBase
     /// Lấy bản ghi điểm danh của học sinh trong ngày hiện tại.
     /// </summary>
     [HttpGet("today/{hocSinhId:guid}")]
-    public async Task<IActionResult> Today(Guid hocSinhId, CancellationToken cancellationToken)
+    public async Task<IActionResult> Today(Guid hocSinhId, [FromQuery] DateTime? date, CancellationToken cancellationToken)
     {
-        var today = DateTime.UtcNow.Date;
+        var today = date.HasValue
+            ? DateTime.SpecifyKind(date.Value.Date, DateTimeKind.Utc)
+            : DateTime.UtcNow.Date;
         var record = await _dbContext.DiemDanhs
             .AsNoTracking()
             .FirstOrDefaultAsync(
@@ -147,13 +149,13 @@ public class DiemDanhController : ControllerBase
 
         if (from.HasValue)
         {
-            var fromDate = from.Value.Date;
+            var fromDate = DateTime.SpecifyKind(from.Value.Date, DateTimeKind.Utc);
             query = query.Where(x => x.Ngay >= fromDate);
         }
 
         if (to.HasValue)
         {
-            var toExclusive = to.Value.Date.AddDays(1);
+            var toExclusive = DateTime.SpecifyKind(to.Value.Date.AddDays(1), DateTimeKind.Utc);
             query = query.Where(x => x.Ngay < toExclusive);
         }
 
