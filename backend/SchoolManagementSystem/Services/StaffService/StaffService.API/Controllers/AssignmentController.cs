@@ -82,8 +82,8 @@ namespace StaffService.API.Controllers
         // =========================================================
         // POST: api/Assignment
         // =========================================================
-        [Authorize(Roles = "ADMIN")]
-    [HttpPost]
+        [Authorize(Roles = "ADMIN,Admin")]
+        [HttpPost]
         public async Task<ActionResult<AssignmentDto>> Create(
             CreateAssignmentRequest request)
         {
@@ -93,9 +93,14 @@ namespace StaffService.API.Controllers
             if (staff == null)
                 return NotFound("Staff not found.");
 
-            if (!staff.Position.PositionName.Equals(
-                    "Teacher",
-                    StringComparison.OrdinalIgnoreCase))
+            var posName = staff.Position?.PositionName ?? "";
+            bool isTeacher = string.IsNullOrWhiteSpace(posName) ||
+                             posName.Contains("Teacher", StringComparison.OrdinalIgnoreCase) ||
+                             posName.Contains("Giao", StringComparison.OrdinalIgnoreCase) ||
+                             posName.Contains("Giáo", StringComparison.OrdinalIgnoreCase) ||
+                             posName.Contains("GV", StringComparison.OrdinalIgnoreCase);
+
+            if (!isTeacher)
             {
                 return BadRequest(
                     "Only Teacher can be assigned to a class.");
@@ -138,8 +143,8 @@ namespace StaffService.API.Controllers
         // =========================================================
         // PUT: api/Assignment/{id}
         // =========================================================
-        [Authorize(Roles = "ADMIN")]
-    [HttpPut("{id:guid}")]
+        [Authorize(Roles = "ADMIN,Admin")]
+        [HttpPut("{id:guid}")]
         public async Task<ActionResult> Update(
             Guid id,
             UpdateAssignmentRequest request)
@@ -156,9 +161,14 @@ namespace StaffService.API.Controllers
             if (staff == null)
                 return NotFound("Staff not found.");
 
-            if (!staff.Position.PositionName.Equals(
-                    "Teacher",
-                    StringComparison.OrdinalIgnoreCase))
+            var posName = staff.Position?.PositionName ?? "";
+            bool isTeacher = string.IsNullOrWhiteSpace(posName) ||
+                             posName.Contains("Teacher", StringComparison.OrdinalIgnoreCase) ||
+                             posName.Contains("Giao", StringComparison.OrdinalIgnoreCase) ||
+                             posName.Contains("Giáo", StringComparison.OrdinalIgnoreCase) ||
+                             posName.Contains("GV", StringComparison.OrdinalIgnoreCase);
+
+            if (!isTeacher)
             {
                 return BadRequest(
                     "Only Teacher can be assigned to a class.");
@@ -192,8 +202,8 @@ namespace StaffService.API.Controllers
         // =========================================================
         // DELETE: api/Assignment/{id}
         // =========================================================
-        [Authorize(Roles = "ADMIN")]
-    [HttpDelete("{id:guid}")]
+        [Authorize(Roles = "ADMIN,Admin")]
+        [HttpDelete("{id:guid}")]
         public async Task<ActionResult> Delete(Guid id)
         {
             var assignment =

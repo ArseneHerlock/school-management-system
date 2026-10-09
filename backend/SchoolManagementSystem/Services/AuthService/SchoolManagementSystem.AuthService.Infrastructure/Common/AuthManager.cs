@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using SchoolManagementSystem.AuthService.Application.DTOs;
@@ -26,7 +27,7 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
 
         public async Task<IReadOnlyList<UserSummaryDto>> GetUsersAsync()
         {
-            var users = _userManager.Users.OrderBy(x => x.UserName).ToList();
+            var users = await _userManager.Users.OrderBy(x => x.UserName).ToListAsync();
             var result = new List<UserSummaryDto>(users.Count);
             foreach (var user in users)
                 result.Add(new UserSummaryDto(user.Id, user.UserName ?? string.Empty, user.Email, user.Status.ToString(), user.MustChangePassword, (await _userManager.GetRolesAsync(user)).ToList()));
@@ -35,8 +36,9 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
 
         public async Task<LoginResponse?> LoginAsync(LoginRequest request)
         {
-            var user = await _userManager.FindByNameAsync(
-                request.UserName);
+            var user = await _userManager.FindByNameAsync(request.UserName)
+                ?? await _userManager.FindByEmailAsync(request.UserName)
+                ?? await _userManager.FindByIdAsync(request.UserName);
 
             if (user is null)
                 return null;
@@ -293,7 +295,9 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
 
         public async Task<bool> ResetPasswordAsync(string userId, ResetPasswordRequest request)
         {
-            var user = await _userManager.FindByIdAsync(userId);
+            var user = await _userManager.FindByIdAsync(userId)
+                ?? await _userManager.FindByNameAsync(userId)
+                ?? await _userManager.FindByEmailAsync(userId);
 
             if (user is null)
                 return false;

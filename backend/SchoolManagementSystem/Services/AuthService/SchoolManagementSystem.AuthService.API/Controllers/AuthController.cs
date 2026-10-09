@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SchoolManagementSystem.AuthService.Application.DTOs;
@@ -17,7 +17,7 @@ namespace SchoolManagementSystem.AuthService.API.Controllers
         }
         [HttpPost("login")]
         [AllowAnonymous]
-        public async Task<IActionResult> Login(LoginRequest request)
+        public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {
             var result = await _authService.LoginAsync(request);
             if (result==null)
@@ -32,13 +32,13 @@ namespace SchoolManagementSystem.AuthService.API.Controllers
         }
 
         [HttpGet("users")]
-        [Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = "ADMIN,Admin")]
         public async Task<IActionResult> GetUsers() => Ok(await _authService.GetUsersAsync());
 
         [HttpPost("users")]
-        [Authorize(Roles ="ADMIN")]
+        [Authorize(Roles = "ADMIN,Admin")]
 
-        public async Task<IActionResult> CreateUser(CreateUserRequest request)
+        public async Task<IActionResult> CreateUser([FromBody] CreateUserRequest request)
         {
             try
             {
@@ -56,7 +56,7 @@ namespace SchoolManagementSystem.AuthService.API.Controllers
         }
 
         [HttpPut("users/{userId}/role")]
-        [Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = "ADMIN,Admin")]
         public async Task<IActionResult> ChangeRole(string userId,[FromBody] string role)
         {
             var result = await _authService.ChangeRoleAsync(
@@ -78,7 +78,7 @@ namespace SchoolManagementSystem.AuthService.API.Controllers
         }
 
         [HttpPut("users/{userId}/status")]
-        [Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = "ADMIN,Admin")]
         public async Task<IActionResult> ChangeStatus(string userId,[FromBody] string status)
         {
             var result = await _authService.ChangeStatusAsync(
@@ -101,13 +101,14 @@ namespace SchoolManagementSystem.AuthService.API.Controllers
 
         [HttpPut("users/{userId}/password")]
         [Authorize]
-        public async Task<IActionResult> ChangePassword(string userId,ChangePasswordRequest request)
+        public async Task<IActionResult> ChangePassword(string userId, [FromBody] ChangePasswordRequest request)
         {
             var currentUserId = User.FindFirst(
                 System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
 
             if (currentUserId != userId &&
-                !User.IsInRole("ADMIN"))
+                !User.IsInRole("ADMIN") &&
+                !User.IsInRole("Admin"))
             {
                 return Forbid();
             }
@@ -131,8 +132,8 @@ namespace SchoolManagementSystem.AuthService.API.Controllers
         }
 
         [HttpPut("users/{userId}/reset-password")]
-        [Authorize(Roles = "ADMIN")]
-        public async Task<IActionResult> ResetPassword(string userId,ResetPasswordRequest request)
+        [Authorize(Roles = "ADMIN,Admin")]
+        public async Task<IActionResult> ResetPassword(string userId, [FromBody] ResetPasswordRequest request)
         {
             var result = await _authService.ResetPasswordAsync(
                 userId,
@@ -156,7 +157,7 @@ namespace SchoolManagementSystem.AuthService.API.Controllers
         [AllowAnonymous]
 
         public async Task<IActionResult> ChangeInitialPassword(
-    ChangeInitialPasswordRequest request)
+    [FromBody] ChangeInitialPasswordRequest request)
         {
             var authorizationHeader =
                 Request.Headers.Authorization.ToString();
