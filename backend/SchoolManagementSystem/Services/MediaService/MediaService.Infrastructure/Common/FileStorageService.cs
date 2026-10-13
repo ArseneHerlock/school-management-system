@@ -18,6 +18,19 @@ public class FileStorageService : IFileStorageService
         try
         {
             _basePath = Path.IsPathRooted(rawPath) ? rawPath : Path.Combine(Directory.GetCurrentDirectory(), rawPath);
+            EnsureDirectory();
+        }
+        catch
+        {
+            _basePath = Path.Combine(Path.GetTempPath(), "school_uploads");
+            EnsureDirectory();
+        }
+    }
+
+    private void EnsureDirectory()
+    {
+        try
+        {
             if (!Directory.Exists(_basePath))
             {
                 Directory.CreateDirectory(_basePath);
@@ -38,23 +51,14 @@ public class FileStorageService : IFileStorageService
         if (file == null || file.Length == 0)
             throw new ArgumentException("File is empty");
 
-        try
-        {
-            if (!Directory.Exists(_basePath))
-            {
-                Directory.CreateDirectory(_basePath);
-            }
-        }
-        catch
-        {
-            _basePath = Path.Combine(Path.GetTempPath(), "school_uploads");
-            if (!Directory.Exists(_basePath))
-            {
-                Directory.CreateDirectory(_basePath);
-            }
-        }
+        EnsureDirectory();
 
         var originalFileName = Path.GetFileName(file.FileName);
+        foreach (var c in Path.GetInvalidFileNameChars())
+        {
+            originalFileName = originalFileName.Replace(c, '_');
+        }
+
         if (originalFileName.Length > 200) originalFileName = originalFileName.Substring(0, 200);
         var uniqueFileName = $"{Guid.NewGuid()}_{originalFileName}".Trim();
         var filePath = Path.Combine(_basePath, uniqueFileName);
@@ -69,10 +73,38 @@ public class FileStorageService : IFileStorageService
 
     public void DeleteFile(string filePath)
     {
-        var fullPath = Path.Combine(_basePath, filePath);
-        if (File.Exists(fullPath))
+        if (string.IsNullOrWhiteSpace(filePath)) return;
+
+        var safeFileName = Path.GetFileName(filePath);
+        var fullPath = Path.Combine(_basePath, safeFileName);
+        var resolvedBase = Path.GetFullPath(_basePath);
+        var resolvedFull = Path.GetFullPath(fullPath);
+
+        if (!resolvedFull.StartsWith(resolvedBase, StringComparison.OrdinalIgnoreCase))
         {
-            File.Delete(fullPath);
+            return;
         }
+
+        if (File.Exists(resolvedFull))
+        {
+            File.Delete(resolvedFull);
+        }
+    }
+
+    public string? GetFileFullPath(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath)) return null;
+
+        var safeFileName = Path.GetFileName(filePath);
+        var fullPath = Path.Combine(_basePath, safeFileName);
+        var resolvedBase = Path.GetFullPath(_basePath);
+        var resolvedFull = Path.GetFullPath(fullPath);
+
+        if (!resolvedFull.StartsWith(resolvedBase, StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        return File.Exists(resolvedFull) ? resolvedFull : null;
     }
 }

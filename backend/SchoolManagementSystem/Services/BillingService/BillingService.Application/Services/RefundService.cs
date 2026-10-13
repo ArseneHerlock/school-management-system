@@ -11,7 +11,14 @@ public sealed class RefundService(
     IUnitOfWork unitOfWork)
 {
     public async Task<IReadOnlyList<RefundResponse>> GetAllAsync(Guid? paymentId, CancellationToken ct)
-        => (await refunds.GetAllAsync(paymentId, ct)).Select(x => new RefundResponse(x.Id,x.PaymentId,x.Amount,x.Status.ToString())).ToList();
+        => (await refunds.GetAllAsync(paymentId, ct)).Select(x => new RefundResponse(x.Id, x.PaymentId, x.Amount, x.Status.ToString())).ToList();
+
+    public async Task<RefundResponse> GetByIdAsync(Guid id, CancellationToken ct)
+    {
+        var refund = await refunds.GetAsync(id, ct)
+            ?? throw new KeyNotFoundException($"Refund with ID '{id}' was not found.");
+        return new RefundResponse(refund.Id, refund.PaymentId, refund.Amount, refund.Status.ToString());
+    }
 
     public async Task<RefundResponse> CreateAsync(
         CreateRefundRequest request,

@@ -138,6 +138,19 @@ public class ParentServiceImpl : IParentService
         return MapToDto(parent);
     }
 
+    public async Task<bool> DeleteAsync(string id, CancellationToken cancellationToken = default)
+    {
+        var parent = await _context.PhuHuynhs.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+        if (parent == null)
+        {
+            throw new NotFoundException(nameof(PhuHuynh), id);
+        }
+
+        _context.PhuHuynhs.Remove(parent);
+        await _context.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
     private static ParentDto MapToDto(PhuHuynh p) => new()
     {
         Id = p.Id,

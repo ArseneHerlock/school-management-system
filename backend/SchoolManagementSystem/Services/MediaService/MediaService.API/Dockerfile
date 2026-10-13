@@ -1,26 +1,16 @@
-﻿FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
-WORKDIR /app
-EXPOSE 8080
-
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY ["MediaService.API/MediaService.API.csproj", "MediaService.API/"]
-COPY ["MediaService.Application/MediaService.Application.csproj", "MediaService.Application/"]
-COPY ["MediaService.Domain/MediaService.Domain.csproj", "MediaService.Domain/"]
-COPY ["MediaService.Infrastructure/MediaService.Infrastructure.csproj", "MediaService.Infrastructure/"]
-RUN dotnet restore "MediaService.API/MediaService.API.csproj"
 COPY . .
-WORKDIR "/src/MediaService.API"
-RUN dotnet build "MediaService.API.csproj" -c Release -o /app/build
+RUN dotnet restore "Services/MediaService/MediaService.API/MediaService.API.csproj"
+RUN dotnet publish "Services/MediaService/MediaService.API/MediaService.API.csproj" -c Release -o /app/publish --no-restore /p:UseAppHost=false
 
-FROM build AS publish
-RUN dotnet publish "MediaService.API.csproj" -c Release -o /app/publish
-
-FROM base AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
-
-# Tạo sẵn thư mục uploads để tránh lỗi DirectoryNotFound khi run container
+ENV ASPNETCORE_HTTP_PORTS=
+ENV Kestrel__Endpoints__Http__Url=http://+:8080
+ENV Kestrel__Endpoints__Grpc__Url=http://+:8081
+EXPOSE 8080 8081
+COPY --from=build /app/publish .
 RUN mkdir -p uploads
-
+VOLUME ["/app/uploads"]
 ENTRYPOINT ["dotnet", "MediaService.API.dll"]

@@ -13,11 +13,15 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddLearningInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<LearningDbContext>(options => options.UseNpgsql(configuration.GetConnectionString("LearningDatabase")));
+        services.AddDbContext<LearningDbContext>(options =>
+            options.UseNpgsql(configuration.GetConnectionString("LearningDatabase")));
         services.AddScoped<ILearningDbContext>(sp => sp.GetRequiredService<LearningDbContext>());
-        services.AddSingleton<IRabbitMqEventPublisher, RabbitMqEventPublisher>();
-        services.AddGrpcClient<ParentProtoService.ParentProtoServiceClient>(o => o.Address = new Uri(configuration["Grpc:ParentAddress"] ?? "http://localhost:8081"));
-        services.AddGrpcClient<StudentAccessProtoService.StudentAccessProtoServiceClient>(o => o.Address = new Uri(configuration["Grpc:StudentAddress"] ?? "http://localhost:5052"));
+        services.AddSingleton<RabbitMqEventPublisher>();
+        services.AddSingleton<IRabbitMqEventPublisher>(sp => sp.GetRequiredService<RabbitMqEventPublisher>());
+        services.AddGrpcClient<ParentProtoService.ParentProtoServiceClient>(o =>
+            o.Address = new Uri(configuration["Grpc:ParentAddress"] ?? "http://localhost:5052"));
+        services.AddGrpcClient<StudentAccessProtoService.StudentAccessProtoServiceClient>(o =>
+            o.Address = new Uri(configuration["Grpc:StudentAddress"] ?? "http://localhost:6050"));
         services.AddScoped<IChildOwnershipVerifier, GrpcChildOwnershipVerifier>();
         return services;
     }

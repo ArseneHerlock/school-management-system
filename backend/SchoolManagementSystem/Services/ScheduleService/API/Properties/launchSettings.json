@@ -1,12 +1,13 @@
 {
   "profiles": {
-    "ScheduleService.API": {
+    "http": {
       "commandName": "Project",
-      "launchBrowser": true,
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
-      "applicationUrl": "https://localhost:58683;http://localhost:58684"
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://localhost:5015"
     }
-  }
+  },
+  "$schema": "https://json.schemastore.org/launchsettings.json"
 }

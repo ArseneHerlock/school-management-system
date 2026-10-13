@@ -5,15 +5,72 @@ using LearningService.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Controllers & OpenAPI
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+// gRPC
 builder.Services.AddGrpc();
+
+// JWT Authentication
 builder.Services.AddProjectJwtAuthentication(builder.Configuration);
+
+// Infrastructure (DbContext, RabbitMQ, GrpcClients)
 builder.Services.AddLearningInfrastructure(builder.Configuration);
+
+// CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy.WithOrigins(
+                "http://localhost:3000",
+                "http://localhost:3001",
+                "http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+});
+
 var app = builder.Build();
-if (app.Environment.IsDevelopment()) app.MapOpenApi();
-app.UseAuthentication(); app.UseAuthorization(); app.MapControllers();
-app.MapGrpcService<StatusGrpcService>(); app.MapGrpcService<LearningQueryGrpcService>();
+
+// Database migration guarded with try-catch
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<ILogger<Program>>();
+    var db = services.GetRequiredService<LearningDbContext>();
+
+    var applyMigrations = app.Configuration.GetValue("Database:ApplyMigrationsOnStartup", true);
+    if (applyMigrations)
+    {
+        try
+        {
+            await db.Database.MigrateAsync();
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Failed to apply database migrations for LearningService.");
+        }
+    }
+}
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseCors("Frontend");
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+app.MapGrpcService<StatusGrpcService>();
+app.MapGrpcService<LearningQueryGrpcService>();
+
 app.MapGet("/", () => Results.Ok(new { service = "LearningService", status = "running" }));
-app.MapGet("/health", async (LearningDbContext db, CancellationToken ct) => { var canConnect = await db.Database.CanConnectAsync(ct); return canConnect ? Results.Ok(new { status = "healthy", service = "LearningService" }) : Results.Problem("Database unavailable", statusCode: 503); });
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "LearningService" }));
+
 app.Run();

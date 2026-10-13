@@ -20,8 +20,11 @@ services:
       - school-network
 
   attendance-service:
+    build:
+      context: ./SchoolManagementSystem/Services/AttendanceService
+      dockerfile: AttendanceService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-attendance:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-attendance
     restart: unless-stopped
     ports:
@@ -271,7 +274,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
       Grpc__ParentAddress: http://parent-service:8081
-      Grpc__StudentAddress: http://student-service:8082
+      Grpc__StudentAddress: http://student-service:8081
       RabbitMQ__Host: rabbitmq
       RabbitMQ__HostName: rabbitmq
       RabbitMQ__Port: 5672
@@ -287,6 +290,89 @@ services:
         condition: service_healthy
     networks:
       - school-network
+
+  activity-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/ActivityService/ActivityService.API/Dockerfile
+    image: ghcr.io/arseneherlock/school-activity:latest
+    container_name: school-activity
+    restart: unless-stopped
+    ports:
+      - "5293:8080"
+      - "6293:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+      RabbitMQ__VirtualHost: /
+      Kestrel__Endpoints__Http__Url: http://+:8080
+      Kestrel__Endpoints__Grpc__Url: http://+:8081
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - school-network
+
+  development-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/DevelopmentService/DevelopmentService.API/Dockerfile
+    image: ghcr.io/arseneherlock/school-development:latest
+    container_name: school-development
+    restart: unless-stopped
+    ports:
+      - "5294:8080"
+      - "6294:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+      RabbitMQ__VirtualHost: /
+      Kestrel__Endpoints__Http__Url: http://+:8080
+      Kestrel__Endpoints__Grpc__Url: http://+:8081
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - school-network
+
+  api-gateway:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/Dockerfile
+    image: ghcr.io/arseneherlock/school-gateway:latest
+    container_name: school-gateway
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ReverseProxy__Clusters__auth__Destinations__destination1__Address: http://auth-service:8080/
+      ReverseProxy__Clusters__attendance__Destinations__destination1__Address: http://attendance-service:8080/
+      ReverseProxy__Clusters__billing__Destinations__destination1__Address: http://billing-service:8080/
+      ReverseProxy__Clusters__class__Destinations__destination1__Address: http://class-service:8080/
+      ReverseProxy__Clusters__communication__Destinations__destination1__Address: http://communication-service:8080/
+      ReverseProxy__Clusters__grade__Destinations__destination1__Address: http://grade-service:8080/
+      ReverseProxy__Clusters__health__Destinations__destination1__Address: http://health-service:8080/
+      ReverseProxy__Clusters__media__Destinations__destination1__Address: http://media-service:8080/
+      ReverseProxy__Clusters__news__Destinations__destination1__Address: http://news-service:8080/
+      ReverseProxy__Clusters__parent__Destinations__destination1__Address: http://parent-service:8080/
+      ReverseProxy__Clusters__schedule__Destinations__destination1__Address: http://schedule-service:8080/
+      ReverseProxy__Clusters__staff__Destinations__destination1__Address: http://staff-service:8080/
+      ReverseProxy__Clusters__student__Destinations__destination1__Address: http://student-service:8080/
+      ReverseProxy__Clusters__leave__Destinations__destination1__Address: http://leave-service:8080/
+      ReverseProxy__Clusters__assessment__Destinations__destination1__Address: http://assessment-service:8080/
+      ReverseProxy__Clusters__learning__Destinations__destination1__Address: http://learning-service:8080/
+      ReverseProxy__Clusters__activity__Destinations__destination1__Address: http://activity-service:8080/
+      ReverseProxy__Clusters__development__Destinations__destination1__Address: http://development-service:8080/
+    networks:
+      - school-network
+
 networks:
   school-network:
     driver: bridge

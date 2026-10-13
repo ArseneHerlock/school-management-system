@@ -1,18 +1,26 @@
-﻿using ClassService.Application.Commands;
+using ClassService.Application.Commands;
 using ClassService.Application.DTOs;
 using ClassService.Application.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SchoolManagementSystem.Messaging;
 
 namespace ClassService.API.Controllers
 {
     [ApiController]
+    [Authorize]
     [Route("api/[controller]")]
     public class LopController : ControllerBase
     {
         private readonly IMediator _mediator;
-        public LopController(IMediator mediator) => _mediator = mediator;
+        private readonly IRabbitMqEventPublisher _eventPublisher;
+
+        public LopController(IMediator mediator, IRabbitMqEventPublisher eventPublisher)
+        {
+            _mediator = mediator;
+            _eventPublisher = eventPublisher;
+        }
 
         // GET /api/lop
         [HttpGet]
@@ -38,11 +46,24 @@ namespace ClassService.API.Controllers
             return Ok(result);
         }
 
+        // GET /api/lop/hoc-sinh/{hocSinhId}
+        [HttpGet("hoc-sinh/{hocSinhId:guid}")]
+        public async Task<IActionResult> GetLopByHocSinh(Guid hocSinhId)
+        {
+            var result = await _mediator.Send(new GetLopsByHocSinhQuery { HocSinhId = hocSinhId });
+            return Ok(result);
+        }
+
         // POST /api/lop  (ADMIN only)
         [HttpPost]
         [Authorize(Roles = "ADMIN")]
         public async Task<IActionResult> Create([FromBody] CreateLopDto dto)
         {
+            if (string.IsNullOrWhiteSpace(dto.TenLop))
+            {
+                return BadRequest(new { Message = "Tên lớp không được để trống." });
+            }
+
             var cmd = new CreateLopCommand
             {
                 TenLop = dto.TenLop,
@@ -52,6 +73,17 @@ namespace ClassService.API.Controllers
                 KhoiId = dto.KhoiId
             };
             var result = await _mediator.Send(cmd);
+
+            await _eventPublisher.PublishAsync("class.created", new
+            {
+                id = result.Id,
+                tenLop = result.TenLop,
+                siSo = result.SiSo,
+                namHoc = result.NamHoc,
+                giaoVienChuNhiemId = result.GiaoVienChuNhiemId,
+                khoiId = result.KhoiId
+            });
+
             return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
 
@@ -60,6 +92,11 @@ namespace ClassService.API.Controllers
         [Authorize(Roles = "ADMIN")]
         public async Task<IActionResult> Update(Guid id, [FromBody] UpdateLopDto dto)
         {
+            if (string.IsNullOrWhiteSpace(dto.TenLop))
+            {
+                return BadRequest(new { Message = "Tên lớp không được để trống." });
+            }
+
             var cmd = new UpdateLopCommand
             {
                 Id = id,
@@ -70,7 +107,19 @@ namespace ClassService.API.Controllers
                 KhoiId = dto.KhoiId
             };
             var success = await _mediator.Send(cmd);
-            return success ? NoContent() : NotFound();
+            if (!success) return NotFound();
+
+            await _eventPublisher.PublishAsync("class.updated", new
+            {
+                id = id,
+                tenLop = dto.TenLop,
+                siSo = dto.SiSo,
+                namHoc = dto.NamHoc,
+                giaoVienChuNhiemId = dto.GiaoVienChuNhiemId,
+                khoiId = dto.KhoiId
+            });
+
+            return NoContent();
         }
 
         // DELETE /api/lop/{id}  (ADMIN only)
@@ -79,7 +128,11 @@ namespace ClassService.API.Controllers
         public async Task<IActionResult> Delete(Guid id)
         {
             var success = await _mediator.Send(new DeleteLopCommand { Id = id });
-            return success ? NoContent() : NotFound();
+            if (!success) return NotFound();
+
+            await _eventPublisher.PublishAsync("class.deleted", new { id = id });
+
+            return NoContent();
         }
 
         // POST /api/lop/{id}/hoc-sinh  (ADMIN only)
@@ -88,7 +141,32 @@ namespace ClassService.API.Controllers
         public async Task<IActionResult> AddHocSinh(Guid id, [FromBody] AddHocSinhLopDto dto)
         {
             var success = await _mediator.Send(new AddHocSinhToLopCommand { LopId = id, HocSinhId = dto.HocSinhId });
-            return success ? Ok(new { Message = "Đã thêm học sinh vào lớp thành công." }) : NotFound("Không tìm thấy lớp.");
+            if (!success) return NotFound("Không tìm thấy lớp.");
+
+            await _eventPublisher.PublishAsync("class.student-added", new
+            {
+                lopId = id,
+                hocSinhId = dto.HocSinhId
+            });
+
+            return Ok(new { Message = "Đã thêm học sinh vào lớp thành công." });
+        }
+
+        // DELETE /api/lop/{id}/hoc-sinh/{hocSinhId}  (ADMIN only)
+        [HttpDelete("{id:guid}/hoc-sinh/{hocSinhId:guid}")]
+        [Authorize(Roles = "ADMIN")]
+        public async Task<IActionResult> RemoveHocSinh(Guid id, Guid hocSinhId)
+        {
+            var success = await _mediator.Send(new RemoveHocSinhFromLopCommand { LopId = id, HocSinhId = hocSinhId });
+            if (!success) return NotFound("Không tìm thấy học sinh trong lớp.");
+
+            await _eventPublisher.PublishAsync("class.student-removed", new
+            {
+                lopId = id,
+                hocSinhId = hocSinhId
+            });
+
+            return NoContent();
         }
     }
 }

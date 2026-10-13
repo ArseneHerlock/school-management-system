@@ -12,4 +12,6 @@ public interface IParentService
     Task<ParentDto> CreateAsync(CreateParentDto dto, CancellationToken cancellationToken = default);
 
     Task<ParentDto> UpdateAsync(string id, UpdateParentDto dto, CancellationToken cancellationToken = default);
+
+    Task<bool> DeleteAsync(string id, CancellationToken cancellationToken = default);
 }

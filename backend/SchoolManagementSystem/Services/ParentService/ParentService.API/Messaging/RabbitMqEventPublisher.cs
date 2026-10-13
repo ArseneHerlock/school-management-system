@@ -12,48 +12,97 @@ public interface IRabbitMqEventPublisher : IDisposable
 public sealed class RabbitMqEventPublisher : IRabbitMqEventPublisher
 {
     private const string ExchangeName = "school.events";
+    private readonly IConfiguration _configuration;
     private readonly ILogger<RabbitMqEventPublisher> _logger;
-    private readonly IConnection? _connection;
-    private readonly IModel? _channel;
+    private readonly object _lock = new();
+    private IConnection? _connection;
+    private IModel? _channel;
 
     public RabbitMqEventPublisher(IConfiguration configuration, ILogger<RabbitMqEventPublisher> logger)
     {
+        _configuration = configuration;
         _logger = logger;
-        try
+    }
+
+    private IModel? GetChannel()
+    {
+        if (_channel is not null && _channel.IsOpen)
+            return _channel;
+
+        lock (_lock)
         {
-            var factory = new ConnectionFactory
+            if (_channel is not null && _channel.IsOpen)
+                return _channel;
+
+            try
             {
-                HostName = configuration["RabbitMQ:Host"] ?? "localhost",
-                Port = int.TryParse(configuration["RabbitMQ:Port"], out var port) ? port : 5672,
-                UserName = configuration["RabbitMQ:Username"] ?? "guest",
-                Password = configuration["RabbitMQ:Password"] ?? "guest",
-                VirtualHost = configuration["RabbitMQ:VirtualHost"] ?? "/",
-                RequestedConnectionTimeout = TimeSpan.FromSeconds(5)
-            };
-            _connection = factory.CreateConnection();
-            _channel = _connection.CreateModel();
-            _channel.ExchangeDeclare(ExchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
-            _logger.LogInformation("RabbitMQ connected for {Service}", typeof(RabbitMqEventPublisher).Assembly.GetName().Name);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogWarning(ex, "RabbitMQ unavailable. The API remains available and events will be skipped until the next restart.");
+                var host = _configuration["RabbitMQ:Host"] ?? _configuration["RabbitMQ:HostName"] ?? "localhost";
+                var port = int.TryParse(_configuration["RabbitMQ:Port"], out var p) ? p : 5672;
+                var username = _configuration["RabbitMQ:Username"] ?? _configuration["RabbitMQ:UserName"] ?? "guest";
+                var password = _configuration["RabbitMQ:Password"] ?? "guest";
+                var virtualHost = _configuration["RabbitMQ:VirtualHost"] ?? "/";
+
+                var factory = new ConnectionFactory
+                {
+                    HostName = host,
+                    Port = port,
+                    UserName = username,
+                    Password = password,
+                    VirtualHost = virtualHost,
+                    AutomaticRecoveryEnabled = true,
+                    RequestedConnectionTimeout = TimeSpan.FromSeconds(5)
+                };
+
+                _connection = factory.CreateConnection();
+                _channel = _connection.CreateModel();
+                _channel.ExchangeDeclare(ExchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
+                _logger.LogInformation("RabbitMQ connected for ParentService on {Host}:{Port}", host, port);
+                return _channel;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "RabbitMQ unavailable for ParentService. Will retry on next publish.");
+                return null;
+            }
         }
     }
 
     public void Publish(string eventName, object payload)
     {
-        if (_channel is null || !_channel.IsOpen)
+        try
         {
-            _logger.LogWarning("RabbitMQ channel unavailable; event {EventName} was not published", eventName);
-            return;
-        }
+            var channel = GetChannel();
+            if (channel is null || !channel.IsOpen)
+            {
+                _logger.LogWarning("RabbitMQ channel unavailable; event {EventName} was not published", eventName);
+                return;
+            }
 
-        var body = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(payload));
-        var properties = _channel.CreateBasicProperties();
-        properties.ContentType = "application/json";
-        properties.DeliveryMode = 2;
-        _channel.BasicPublish(ExchangeName, eventName, properties, body);
+            var eventId = Guid.NewGuid();
+            var envelope = new
+            {
+                eventId,
+                eventName,
+                source = "ParentService",
+                occurredAtUtc = DateTime.UtcNow,
+                payload
+            };
+
+            var body = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(envelope));
+            lock (_lock)
+            {
+                var properties = channel.CreateBasicProperties();
+                properties.ContentType = "application/json";
+                properties.DeliveryMode = 2; // Persistent
+                properties.MessageId = eventId.ToString();
+                properties.Type = eventName;
+                channel.BasicPublish(ExchangeName, eventName, properties, body);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Failed to publish event {EventName} to RabbitMQ", eventName);
+        }
     }
 
     public void Dispose()

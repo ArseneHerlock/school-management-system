@@ -9,7 +9,23 @@ public sealed class BillingManager(
     IUnitOfWork unitOfWork)
 {
     public async Task<IReadOnlyList<BillingResponse>> GetAllAsync(Guid? childId, Guid? payerId, string? schoolYear, CancellationToken cancellationToken)
-        => (await repository.GetAllAsync(childId, payerId, schoolYear, cancellationToken)).Select(x => new BillingResponse(x.Id,x.ChildId,x.PayerId,x.BillingPeriod,x.SchoolYear,x.Status.ToString())).ToList();
+        => (await repository.GetAllAsync(childId, payerId, schoolYear, cancellationToken))
+            .Select(x => new BillingResponse(x.Id, x.ChildId, x.PayerId, x.BillingPeriod, x.SchoolYear, x.Status.ToString()))
+            .ToList();
+
+    public async Task<BillingResponse> GetByIdAsync(Guid id, CancellationToken cancellationToken)
+    {
+        var entity = await repository.GetAsync(id, cancellationToken)
+            ?? throw new KeyNotFoundException($"Billing with ID '{id}' was not found.");
+
+        return new BillingResponse(
+            entity.Id,
+            entity.ChildId,
+            entity.PayerId,
+            entity.BillingPeriod,
+            entity.SchoolYear,
+            entity.Status.ToString());
+    }
 
     public async Task<BillingResponse> CreateAsync(
         CreateBillingRequest request,
@@ -32,6 +48,23 @@ public sealed class BillingManager(
             request.SchoolYear);
 
         await repository.AddAsync(entity, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return new BillingResponse(
+            entity.Id,
+            entity.ChildId,
+            entity.PayerId,
+            entity.BillingPeriod,
+            entity.SchoolYear,
+            entity.Status.ToString());
+    }
+
+    public async Task<BillingResponse> CancelAsync(Guid id, CancellationToken cancellationToken)
+    {
+        var entity = await repository.GetAsync(id, cancellationToken)
+            ?? throw new KeyNotFoundException($"Billing with ID '{id}' was not found.");
+
+        entity.Cancel();
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return new BillingResponse(

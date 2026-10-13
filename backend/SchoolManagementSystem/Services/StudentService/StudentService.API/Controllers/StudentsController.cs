@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SchoolManagementSystem.Messaging;
 using StudentService.Application.DTOs;
 using StudentService.Application.Exceptions;
 using StudentService.Application.Interfaces;
@@ -14,12 +15,18 @@ public class StudentsController : ControllerBase
     private readonly IStudentService _studentService;
     private readonly IStudentParentService _studentParentService;
     private readonly IStudentDbContext _context;
+    private readonly IRabbitMqEventPublisher _events;
 
-    public StudentsController(IStudentService studentService, IStudentParentService studentParentService, IStudentDbContext context)
+    public StudentsController(
+        IStudentService studentService,
+        IStudentParentService studentParentService,
+        IStudentDbContext context,
+        IRabbitMqEventPublisher events)
     {
         _studentService = studentService;
         _studentParentService = studentParentService;
         _context = context;
+        _events = events;
     }
 
     /// <summary>
@@ -114,6 +121,7 @@ public class StudentsController : ControllerBase
         try
         {
             var result = await _studentService.CreateAsync(dto, cancellationToken);
+            _events.Publish("student.created", new { result.Id, result.TenHocSinh, result.LopId, result.TrangThaiHoc, OccurredAt = DateTime.UtcNow });
             return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (ValidationException ex)
@@ -132,7 +140,31 @@ public class StudentsController : ControllerBase
         try
         {
             var result = await _studentService.UpdateAsync(id, dto, cancellationToken);
+            _events.Publish("student.updated", new { result.Id, result.TenHocSinh, result.LopId, result.TrangThaiHoc, OccurredAt = DateTime.UtcNow });
             return Ok(result);
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// Xóa học sinh theo ID
+    /// </summary>
+    [Authorize(Roles = "ADMIN")]
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _studentService.DeleteAsync(id, cancellationToken);
+            _events.Publish("student.deleted", new { Id = id, OccurredAt = DateTime.UtcNow });
+            return NoContent();
         }
         catch (NotFoundException ex)
         {
@@ -175,6 +207,7 @@ public class StudentsController : ControllerBase
         try
         {
             var result = await _studentParentService.AssignParentAsync(studentId, dto, cancellationToken);
+            _events.Publish("student.parent-linked", new { studentId, parentId = dto.ParentId, dto.QuanHe, dto.LaLienHeChinh, OccurredAt = DateTime.UtcNow });
             return Ok(result);
         }
         catch (NotFoundException ex)
@@ -197,6 +230,7 @@ public class StudentsController : ControllerBase
         try
         {
             await _studentParentService.RemoveParentAsync(studentId, parentId, cancellationToken);
+            _events.Publish("student.parent-unlinked", new { studentId, parentId, OccurredAt = DateTime.UtcNow });
             return NoContent();
         }
         catch (NotFoundException ex)

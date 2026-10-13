@@ -52,7 +52,16 @@ public sealed class CreateNewsCommandHandler : IRequestHandler<CreateNewsCommand
             "CREATED"));
 
         if (result.TrangThai == Domain.Enums.TrangThaiTinTuc.DaXuatBan)
+        {
+            _eventPublisher.Publish(new NewsEvent(
+                result.Id,
+                result.TieuDe,
+                ToEventScope(result.PhamVi),
+                result.NgayXuatBan ?? result.NgayTao,
+                "PUBLISHED"));
+
             await _realtimeNotifier.NotifyCreatedAsync(result, cancellationToken);
+        }
 
         return result;
     }

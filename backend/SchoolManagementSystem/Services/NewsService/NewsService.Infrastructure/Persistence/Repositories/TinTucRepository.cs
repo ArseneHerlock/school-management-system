@@ -22,11 +22,22 @@ public sealed class TinTucRepository : ITinTucRepository
             .FirstOrDefaultAsync(t => t.Id == id, ct);
     }
 
-    public async Task<(IReadOnlyList<TinTuc> Items, int Total)> LayDanhSachAsync(
+    public Task<(IReadOnlyList<TinTuc> Items, int Total)> LayDanhSachAsync(
         int trang,
         int soLuongMoiTrang,
         TrangThaiTinTuc? trangThai = null,
         PhamViApDung? phamVi = null,
+        CancellationToken ct = default)
+    {
+        return LayDanhSachAsync(trang, soLuongMoiTrang, trangThai, phamVi, null, ct);
+    }
+
+    public async Task<(IReadOnlyList<TinTuc> Items, int Total)> LayDanhSachAsync(
+        int trang,
+        int soLuongMoiTrang,
+        TrangThaiTinTuc? trangThai,
+        PhamViApDung? phamVi,
+        string? tuKhoa,
         CancellationToken ct = default)
     {
         if (trang < 1)
@@ -46,6 +57,12 @@ public sealed class TinTucRepository : ITinTucRepository
             query = query.Where(t =>
                 t.PhamVi == phamVi.Value ||
                 t.PhamVi == PhamViApDung.TatCa);
+        }
+
+        if (!string.IsNullOrWhiteSpace(tuKhoa))
+        {
+            var trimmed = tuKhoa.Trim();
+            query = query.Where(t => EF.Functions.ILike(t.TieuDe, $"%{trimmed}%") || (t.TomTat != null && EF.Functions.ILike(t.TomTat, $"%{trimmed}%")));
         }
 
         query = query

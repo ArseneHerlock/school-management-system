@@ -430,7 +430,47 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
             await _userManager.UpdateSecurityStampAsync(user);
 
             return true;
+        }
 
+        public async Task<UserDto?> GetUserByIdAsync(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId)
+                ?? await _userManager.FindByNameAsync(userId)
+                ?? await _userManager.FindByEmailAsync(userId);
+
+            if (user is null)
+                return null;
+
+            var roles = await _userManager.GetRolesAsync(user);
+
+            return new UserDto
+            {
+                Id = user.Id,
+                UserName = user.UserName ?? string.Empty,
+                Email = user.Email,
+                Status = user.Status.ToString(),
+                MustChangePassword = user.MustChangePassword,
+                Roles = roles.ToList()
+            };
+        }
+
+        public async Task<bool> DeactivateUserAsync(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user is null) return false;
+
+            user.Status = AccountStatus.InActive;
+            var result = await _userManager.UpdateAsync(user);
+            return result.Succeeded;
+        }
+
+        public async Task<bool> DeleteUserAsync(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user is null) return false;
+
+            var result = await _userManager.DeleteAsync(user);
+            return result.Succeeded;
         }
     }
 }

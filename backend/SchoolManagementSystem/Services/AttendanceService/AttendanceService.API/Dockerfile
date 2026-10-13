@@ -1,23 +1,14 @@
-﻿FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
-WORKDIR /app
-EXPOSE 8080
-
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY ["AttendanceService.API/AttendanceService.API.csproj", "AttendanceService.API/"]
-COPY ["AttendanceService.Application/AttendanceService.Application.csproj", "AttendanceService.Application/"]
-COPY ["AttendanceService.Domain/AttendanceService.Domain.csproj", "AttendanceService.Domain/"]
-COPY ["AttendanceService.Infrastructure/AttendanceService.Infrastructure.csproj", "AttendanceService.Infrastructure/"]
-RUN dotnet restore "AttendanceService.API/AttendanceService.API.csproj"
-
 COPY . .
-WORKDIR "/src/AttendanceService.API"
-RUN dotnet build -c Release -o /app/build
+RUN dotnet restore "Services/AttendanceService/AttendanceService.API/AttendanceService.API.csproj"
+RUN dotnet publish "Services/AttendanceService/AttendanceService.API/AttendanceService.API.csproj" -c Release -o /app/publish --no-restore /p:UseAppHost=false
 
-FROM build AS publish
-RUN dotnet publish -c Release -o /app/publish
-
-FROM base AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
+ENV ASPNETCORE_HTTP_PORTS=
+ENV Kestrel__Endpoints__Http__Url=http://+:8080
+ENV Kestrel__Endpoints__Grpc__Url=http://+:8081
+EXPOSE 8080 8081
+COPY --from=build /app/publish .
 ENTRYPOINT ["dotnet", "AttendanceService.API.dll"]

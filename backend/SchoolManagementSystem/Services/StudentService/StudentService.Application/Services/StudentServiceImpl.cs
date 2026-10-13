@@ -162,6 +162,26 @@ public class StudentServiceImpl : IStudentService
         return MapToDto(student);
     }
 
+    public async Task<bool> DeleteAsync(string id, CancellationToken cancellationToken = default)
+    {
+        if (!Guid.TryParse(id, out var studentId))
+        {
+            throw new ValidationException("Mã học sinh không hợp lệ.");
+        }
+
+        var student = await _context.HocSinhs.FirstOrDefaultAsync(s => s.Id == studentId, cancellationToken);
+        if (student == null)
+        {
+            throw new NotFoundException(nameof(HocSinh), id);
+        }
+
+        var links = await _context.HocSinh_PhuHuynhs.Where(x => x.HocSinhId == studentId).ToListAsync(cancellationToken);
+        _context.HocSinh_PhuHuynhs.RemoveRange(links);
+        _context.HocSinhs.Remove(student);
+        await _context.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
     private static StudentDto MapToDto(HocSinh s) => new()
     {
         Id = s.Id.ToString(),

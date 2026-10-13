@@ -1,7 +1,8 @@
-﻿using HealthService.Application.DTOs;
+using HealthService.Application.DTOs;
 using HealthService.Application.Interfaces;
 using HealthService.Domain.Entities;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace HealthService.Application.Commands
 {
@@ -27,11 +28,12 @@ namespace HealthService.Application.Commands
 
         public async Task<ChiSoSucKhoeDto> Handle(NhapChiSoCommand request, CancellationToken cancellationToken)
         {
-            var ngayDo = request.NgayDo.Date;
+            // Ensure UTC date for Npgsql timestamp with time zone compatibility
+            var ngayDo = DateTime.SpecifyKind(request.NgayDo.Date, DateTimeKind.Utc);
 
             // Upsert: tìm bản ghi cùng học sinh và ngày đo
-            var existing = _context.ChiSoSucKhoes
-                .FirstOrDefault(c => c.HocSinhId == request.HocSinhId && c.NgayDo == ngayDo);
+            var existing = await _context.ChiSoSucKhoes
+                .FirstOrDefaultAsync(c => c.HocSinhId == request.HocSinhId && c.NgayDo == ngayDo, cancellationToken);
 
             if (existing != null)
             {
@@ -64,9 +66,14 @@ namespace HealthService.Application.Commands
 
         private static ChiSoSucKhoeDto ToDto(ChiSoSucKhoe e) => new()
         {
-            Id = e.Id, HocSinhId = e.HocSinhId, NgayDo = e.NgayDo,
-            CanNang = e.CanNang, ChieuCao = e.ChieuCao,
-            VongDau = e.VongDau, VongNguc = e.VongNguc, GhiChu = e.GhiChu
+            Id = e.Id,
+            HocSinhId = e.HocSinhId,
+            NgayDo = e.NgayDo,
+            CanNang = e.CanNang,
+            ChieuCao = e.ChieuCao,
+            VongDau = e.VongDau,
+            VongNguc = e.VongNguc,
+            GhiChu = e.GhiChu
         };
     }
 }

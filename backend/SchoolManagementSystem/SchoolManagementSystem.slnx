@@ -77,4 +77,12 @@
   <Project Path="Services/StudentService/StudentService.Infrastructure/StudentService.Infrastructure.csproj" />
   <Project Path="Shared/BuildingBlocks/SchoolManagementSystem.BuildingBlocks/SchoolManagementSystem.BuildingBlocks.csproj" />
   <Project Path="Shared/Contracts/SchoolManagementSystem.Contracts/SchoolManagementSystem.Contracts.csproj" />
+  <Project Path="Services/ActivityService/ActivityService.API/ActivityService.API.csproj" />
+  <Project Path="Services/ActivityService/ActivityService.Application/ActivityService.Application.csproj" />
+  <Project Path="Services/ActivityService/ActivityService.Domain/ActivityService.Domain.csproj" />
+  <Project Path="Services/ActivityService/ActivityService.Infrastructure/ActivityService.Infrastructure.csproj" />
+  <Project Path="Services/DevelopmentService/DevelopmentService.API/DevelopmentService.API.csproj" />
+  <Project Path="Services/DevelopmentService/DevelopmentService.Application/DevelopmentService.Application.csproj" />
+  <Project Path="Services/DevelopmentService/DevelopmentService.Domain/DevelopmentService.Domain.csproj" />
+  <Project Path="Services/DevelopmentService/DevelopmentService.Infrastructure/DevelopmentService.Infrastructure.csproj" />
 </Solution>

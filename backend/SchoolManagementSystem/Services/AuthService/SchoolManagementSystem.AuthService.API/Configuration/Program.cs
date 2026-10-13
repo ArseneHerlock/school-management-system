@@ -36,6 +36,18 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
 
 builder.Services.AddInfrastructure();
 
+// CORS Frontend
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000", "http://localhost:3001", "http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(option =>
     {
@@ -46,6 +58,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
             RoleClaimType = System.Security.Claims.ClaimTypes.Role,
+            NameClaimType = System.Security.Claims.ClaimTypes.Name,
 
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
@@ -77,24 +90,43 @@ builder.Services.AddAuthorization(options =>
 });
 
 builder.Services.AddControllers();
-
 builder.Services.AddOpenApi();
-
 builder.Services.AddGrpc();
 builder.Services.AddSingleton<IRabbitMqEventPublisher, RabbitMqEventPublisher>();
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
+// Guarded database migrations
+var applyMigrations = builder.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup", true);
+if (applyMigrations)
 {
-    var dbContext = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
-    await dbContext.Database.MigrateAsync();
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
+        await dbContext.Database.MigrateAsync();
+        app.Logger.LogInformation("Database migration completed for AuthService.");
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogError(ex, "An error occurred while migrating the database for AuthService. Startup will continue.");
+    }
+}
 
+// Guarded seeders
+try
+{
+    using var scope = app.Services.CreateScope();
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
     await IdentitySeeder.SeedRolesAsync(roleManager);
     await AdminSeeder.SeederAsync(userManager, roleManager, builder.Configuration);
+    app.Logger.LogInformation("Identity seeding completed for AuthService.");
+}
+catch (Exception ex)
+{
+    app.Logger.LogError(ex, "An error occurred while seeding Identity data for AuthService. Startup will continue.");
 }
 
 if (app.Environment.IsDevelopment())
@@ -102,13 +134,13 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 app.MapGrpcService<StatusGrpcService>();
 
-app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = typeof(Program).Assembly.GetName().Name }));
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "AuthService" })).AllowAnonymous();
 
 app.Run();

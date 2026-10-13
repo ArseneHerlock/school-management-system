@@ -1,35 +1,59 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SchoolManagementSystem.Messaging;
 using StaffService.Application.DTOs.Assignment;
 using StaffService.Application.Interfaces;
 using StaffService.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace StaffService.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-[Authorize]
+    [Authorize]
     public class AssignmentController : ControllerBase
     {
         private readonly IAssignmentRepository _assignmentRepository;
         private readonly IStaffRepository _staffRepository;
+        private readonly IRabbitMqEventPublisher _publisher;
 
         public AssignmentController(
             IAssignmentRepository assignmentRepository,
-            IStaffRepository staffRepository)
+            IStaffRepository staffRepository,
+            IRabbitMqEventPublisher publisher)
         {
             _assignmentRepository = assignmentRepository;
             _staffRepository = staffRepository;
+            _publisher = publisher;
         }
 
         // =========================================================
         // GET: api/Assignment
         // =========================================================
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<AssignmentDto>>> GetAll()
+        public async Task<ActionResult<IEnumerable<AssignmentDto>>> GetAll(
+            [FromQuery] Guid? staffId = null,
+            [FromQuery] Guid? classId = null,
+            CancellationToken ct = default)
         {
-            var assignments = await _assignmentRepository.GetAllAsync();
+            if (staffId.HasValue)
+            {
+                var staffAssignments = await _assignmentRepository.GetByStaffIdAsync(staffId.Value, ct);
+                return Ok(staffAssignments.Select(MapToDto));
+            }
+
+            if (classId.HasValue)
+            {
+                var classAssignments = await _assignmentRepository.GetByClassIdAsync(classId.Value, ct);
+                return Ok(classAssignments.Select(MapToDto));
+            }
+
+            var assignments = await _assignmentRepository.GetAllAsync(ct);
             var result = assignments.Select(MapToDto);
             return Ok(result);
         }
@@ -38,10 +62,10 @@ namespace StaffService.API.Controllers
         // GET: api/Assignment/{id}
         // =========================================================
         [HttpGet("{id:guid}")]
-        public async Task<ActionResult<AssignmentDto>> GetById(Guid id)
+        public async Task<ActionResult<AssignmentDto>> GetById(Guid id, CancellationToken ct = default)
         {
             var assignment =
-                await _assignmentRepository.GetByIdAsync(id);
+                await _assignmentRepository.GetByIdAsync(id, ct);
 
             if (assignment == null)
                 return NotFound();
@@ -54,10 +78,11 @@ namespace StaffService.API.Controllers
         // =========================================================
         [HttpGet("staff/{staffId:guid}")]
         public async Task<ActionResult<IEnumerable<AssignmentDto>>> GetByStaffId(
-            Guid staffId)
+            Guid staffId,
+            CancellationToken ct = default)
         {
             var assignments =
-                await _assignmentRepository.GetByStaffIdAsync(staffId);
+                await _assignmentRepository.GetByStaffIdAsync(staffId, ct);
 
             var result = assignments.Select(MapToDto);
 
@@ -69,10 +94,11 @@ namespace StaffService.API.Controllers
         // =========================================================
         [HttpGet("class/{classId:guid}")]
         public async Task<ActionResult<IEnumerable<AssignmentDto>>> GetByClassId(
-            Guid classId)
+            Guid classId,
+            CancellationToken ct = default)
         {
             var assignments =
-                await _assignmentRepository.GetByClassIdAsync(classId);
+                await _assignmentRepository.GetByClassIdAsync(classId, ct);
 
             var result = assignments.Select(MapToDto);
 
@@ -85,10 +111,11 @@ namespace StaffService.API.Controllers
         [Authorize(Roles = "ADMIN,Admin")]
         [HttpPost]
         public async Task<ActionResult<AssignmentDto>> Create(
-            CreateAssignmentRequest request)
+            CreateAssignmentRequest request,
+            CancellationToken ct = default)
         {
             var staff =
-                await _staffRepository.GetByIdAsync(request.StaffId);
+                await _staffRepository.GetByIdAsync(request.StaffId, ct);
 
             if (staff == null)
                 return NotFound("Staff not found.");
@@ -112,7 +139,8 @@ namespace StaffService.API.Controllers
                     request.ClassId,
                     request.StartDate,
                     request.EndDate,
-                    null);
+                    null,
+                    ct);
 
             if (hasConflict)
             {
@@ -130,7 +158,17 @@ namespace StaffService.API.Controllers
                 EndDate = request.EndDate
             };
 
-            await _assignmentRepository.AddAsync(assignment);
+            await _assignmentRepository.AddAsync(assignment, ct);
+
+            await _publisher.PublishAsync("assignment.created", new
+            {
+                assignmentId = assignment.AssignmentId,
+                staffId = assignment.StaffId,
+                classId = assignment.ClassId,
+                role = assignment.Role.ToString(),
+                startDate = assignment.StartDate.ToString("yyyy-MM-dd"),
+                endDate = assignment.EndDate?.ToString("yyyy-MM-dd")
+            }, ct);
 
             var result = MapToDto(assignment);
 
@@ -147,16 +185,17 @@ namespace StaffService.API.Controllers
         [HttpPut("{id:guid}")]
         public async Task<ActionResult> Update(
             Guid id,
-            UpdateAssignmentRequest request)
+            UpdateAssignmentRequest request,
+            CancellationToken ct = default)
         {
             var assignment =
-                await _assignmentRepository.GetByIdAsync(id);
+                await _assignmentRepository.GetByIdAsync(id, ct);
 
             if (assignment == null)
                 return NotFound();
 
             var staff =
-                await _staffRepository.GetByIdAsync(request.StaffId);
+                await _staffRepository.GetByIdAsync(request.StaffId, ct);
 
             if (staff == null)
                 return NotFound("Staff not found.");
@@ -180,7 +219,8 @@ namespace StaffService.API.Controllers
                     request.ClassId,
                     request.StartDate,
                     request.EndDate,
-                    id);
+                    id,
+                    ct);
 
             if (hasConflict)
             {
@@ -194,7 +234,17 @@ namespace StaffService.API.Controllers
             assignment.StartDate = request.StartDate;
             assignment.EndDate = request.EndDate;
 
-            await _assignmentRepository.UpdateAsync(assignment);
+            await _assignmentRepository.UpdateAsync(assignment, ct);
+
+            await _publisher.PublishAsync("assignment.updated", new
+            {
+                assignmentId = assignment.AssignmentId,
+                staffId = assignment.StaffId,
+                classId = assignment.ClassId,
+                role = assignment.Role.ToString(),
+                startDate = assignment.StartDate.ToString("yyyy-MM-dd"),
+                endDate = assignment.EndDate?.ToString("yyyy-MM-dd")
+            }, ct);
 
             return NoContent();
         }
@@ -204,15 +254,22 @@ namespace StaffService.API.Controllers
         // =========================================================
         [Authorize(Roles = "ADMIN,Admin")]
         [HttpDelete("{id:guid}")]
-        public async Task<ActionResult> Delete(Guid id)
+        public async Task<ActionResult> Delete(Guid id, CancellationToken ct = default)
         {
             var assignment =
-                await _assignmentRepository.GetByIdAsync(id);
+                await _assignmentRepository.GetByIdAsync(id, ct);
 
             if (assignment == null)
                 return NotFound();
 
-            await _assignmentRepository.DeleteAsync(assignment);
+            await _assignmentRepository.DeleteAsync(assignment, ct);
+
+            await _publisher.PublishAsync("assignment.deleted", new
+            {
+                assignmentId = id,
+                staffId = assignment.StaffId,
+                classId = assignment.ClassId
+            }, ct);
 
             return NoContent();
         }

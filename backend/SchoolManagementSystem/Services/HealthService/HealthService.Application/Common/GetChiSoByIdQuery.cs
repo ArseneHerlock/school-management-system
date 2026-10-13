@@ -19,6 +19,7 @@ namespace HealthService.Application.Queries
         public async Task<ChiSoSucKhoeDto?> Handle(GetChiSoByIdQuery request, CancellationToken cancellationToken)
         {
             return await _ctx.ChiSoSucKhoes
+                .AsNoTracking()
                 .Where(c => c.Id == request.Id)
                 .Select(c => new ChiSoSucKhoeDto
                 {

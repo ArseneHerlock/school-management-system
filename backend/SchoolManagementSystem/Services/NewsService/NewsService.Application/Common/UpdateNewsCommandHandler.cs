@@ -39,7 +39,8 @@ public sealed class UpdateNewsCommandHandler : IRequestHandler<UpdateNewsCommand
         tinTuc.CapNhat(request.TieuDe, request.TomTat, request.PhamVi);
         tinTuc.ChiTiet?.CapNhatNoiDung(request.NoiDung);
 
-        if (request.XuatBan && tinTuc.TrangThai != Domain.Enums.TrangThaiTinTuc.DaXuatBan)
+        var wasJustPublished = request.XuatBan && tinTuc.TrangThai != Domain.Enums.TrangThaiTinTuc.DaXuatBan;
+        if (wasJustPublished)
             tinTuc.XuatBan();
 
         await _unitOfWork.LuuAsync(cancellationToken);
@@ -51,7 +52,7 @@ public sealed class UpdateNewsCommandHandler : IRequestHandler<UpdateNewsCommand
             result.TieuDe,
             ToEventScope(result.PhamVi),
             result.NgayXuatBan ?? result.NgayCapNhat ?? result.NgayTao,
-            "UPDATED"));
+            wasJustPublished ? "PUBLISHED" : "UPDATED"));
 
         if (result.TrangThai == Domain.Enums.TrangThaiTinTuc.DaXuatBan)
             await _realtimeNotifier.NotifyUpdatedAsync(result, cancellationToken);

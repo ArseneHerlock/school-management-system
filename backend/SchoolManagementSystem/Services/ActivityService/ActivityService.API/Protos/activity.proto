@@ -1,0 +1,11 @@
+syntax = "proto3";
+option csharp_namespace = "ActivityService.API.Protos";
+package activity;
+service ActivityCatalog {
+  rpc GetActivity (GetActivityRequest) returns (ActivityReply);
+  rpc ListActivities (ListActivitiesRequest) returns (ActivityListReply);
+}
+message GetActivityRequest { string id = 1; }
+message ListActivitiesRequest { int32 page = 1; int32 page_size = 2; }
+message ActivityReply { string id = 1; string code = 2; string name = 3; string description = 4; bool is_active = 5; }
+message ActivityListReply { repeated ActivityReply items = 1; int32 total_count = 2; }

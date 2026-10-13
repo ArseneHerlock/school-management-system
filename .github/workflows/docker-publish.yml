@@ -158,3 +158,19 @@ jobs:
             -p:ContainerRegistry=ghcr.io \
             -p:ContainerRepository=${{ github.repository_owner }}/school-learning \
             -p:ContainerImageTag=latest
+
+      - name: Build and Push Activity
+        run: |
+          dotnet publish backend/SchoolManagementSystem/Services/ActivityService/ActivityService.API/ActivityService.API.csproj \
+            -c Release -r linux-x64 /t:PublishContainer \
+            -p:ContainerRegistry=ghcr.io \
+            -p:ContainerRepository=${{ github.repository_owner }}/school-activity \
+            -p:ContainerImageTag=latest
+
+      - name: Build and Push Development
+        run: |
+          dotnet publish backend/SchoolManagementSystem/Services/DevelopmentService/DevelopmentService.API/DevelopmentService.API.csproj \
+            -c Release -r linux-x64 /t:PublishContainer \
+            -p:ContainerRegistry=ghcr.io \
+            -p:ContainerRepository=${{ github.repository_owner }}/school-development \
+            -p:ContainerImageTag=latest

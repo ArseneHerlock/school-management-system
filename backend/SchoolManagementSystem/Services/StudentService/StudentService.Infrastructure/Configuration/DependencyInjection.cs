@@ -30,7 +30,9 @@ public static class DependencyInjection
         services.AddScoped<IStudentDbContext>(provider => provider.GetRequiredService<StudentDbContext>());
 
         // Register gRPC Client for ParentService
-        var parentServiceUrl = configuration["GrpcSettings:ParentServiceUrl"] ?? "http://localhost:5051";
+        var parentServiceUrl = configuration["GrpcSettings:ParentServiceUrl"]
+            ?? configuration["Grpc:ParentAddress"]
+            ?? "http://localhost:5052";
         services.AddGrpcClient<ParentProtoService.ParentProtoServiceClient>(options =>
         {
             options.Address = new Uri(parentServiceUrl);

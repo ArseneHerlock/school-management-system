@@ -29,13 +29,15 @@ namespace HealthService.Application.Queries
 
         public async Task<BmiCaLopDto> Handle(GetBmiCaLopQuery request, CancellationToken cancellationToken)
         {
-            var ngay = request.NgayDo.Date;
+            var ngay = DateTime.SpecifyKind(request.NgayDo.Date, DateTimeKind.Utc);
 
-            // Lấy bản ghi có đủ cân nặng + chiều cao (mới tính được BMI)
+            // Lấy bản ghi có đủ cân nặng + chiều cao (> 0 để tránh chia cho 0)
             var records = await _ctx.ChiSoSucKhoes
+                .AsNoTracking()
                 .Where(c => request.HocSinhIds.Contains(c.HocSinhId)
                          && c.NgayDo == ngay
                          && c.CanNang.HasValue
+                         && c.CanNang > 0
                          && c.ChieuCao.HasValue
                          && c.ChieuCao > 0)
                 .ToListAsync(cancellationToken);
@@ -45,22 +47,26 @@ namespace HealthService.Application.Queries
                 var canNang  = r.CanNang!.Value;
                 var chieuCao = r.ChieuCao!.Value;
 
+                // Bảo vệ tuyệt đối chia cho 0: chiều cao phải > 0
+                if (chieuCao <= 0) return null;
+
                 // BMI = cân nặng (kg) / (chiều cao (m))²
                 var chieuCaoMet = chieuCao / 100m;
-                var bmi = Math.Round(canNang / (chieuCaoMet * chieuCaoMet), 1);
+                if (chieuCaoMet <= 0) return null;
 
+                var bmi = Math.Round(canNang / (chieuCaoMet * chieuCaoMet), 1);
                 var (phanLoai, nhanHien) = XepLoaiBmi(bmi);
 
                 return new BmiKetQuaDto
                 {
-                    HocSinhId      = r.HocSinhId,
-                    CanNang        = canNang,
-                    ChieuCao       = chieuCao,
-                    Bmi            = bmi,
-                    PhanLoai       = phanLoai,
+                    HocSinhId        = r.HocSinhId,
+                    CanNang          = canNang,
+                    ChieuCao         = chieuCao,
+                    Bmi              = bmi,
+                    PhanLoai         = phanLoai,
                     PhanLoaiNhanHien = nhanHien
                 };
-            }).ToList();
+            }).Where(d => d != null).Select(d => d!).ToList();
 
             return new BmiCaLopDto
             {

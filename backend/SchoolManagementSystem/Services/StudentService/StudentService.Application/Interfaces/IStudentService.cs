@@ -11,4 +11,6 @@ public interface IStudentService
     Task<StudentDto> CreateAsync(CreateStudentDto dto, CancellationToken cancellationToken = default);
 
     Task<StudentDto> UpdateAsync(string id, UpdateStudentDto dto, CancellationToken cancellationToken = default);
+
+    Task<bool> DeleteAsync(string id, CancellationToken cancellationToken = default);
 }

@@ -1,4 +1,4 @@
-﻿using CommunicationService.Application.Contracts;
+using CommunicationService.Application.Contracts;
 using CommunicationService.Application.Interfaces;
 using CommunicationService.Application.Messages.DTOs;
 using CommunicationService.Domain.Enum;
@@ -20,15 +20,28 @@ namespace CommunicationService.Infrastructure.Messaging
             ReadOnlyMemory<byte> body,
             CancellationToken cancellationToken = default)
         {
-            // Deserialize:
-            // Chuyển dữ liệu JSON nhận từ RabbitMQ thành object MessageSentEvent.
-            var messageEvent =
-                JsonSerializer.Deserialize<MessageSentEvent>(body.Span);
+            var jsonOptions = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+            MessageSentEvent? messageEvent = null;
+            try
+            {
+                using var doc = JsonDocument.Parse(body);
+                if (doc.RootElement.TryGetProperty("payload", out var payloadElem))
+                {
+                    messageEvent = JsonSerializer.Deserialize<MessageSentEvent>(payloadElem.GetRawText(), jsonOptions);
+                }
+                else
+                {
+                    messageEvent = JsonSerializer.Deserialize<MessageSentEvent>(doc.RootElement.GetRawText(), jsonOptions);
+                }
+            }
+            catch
+            {
+                messageEvent = JsonSerializer.Deserialize<MessageSentEvent>(body.Span, jsonOptions);
+            }
 
             if (messageEvent is null)
             {
-                throw new InvalidOperationException(
-                    "Invalid MessageSent Event.");
+                throw new InvalidOperationException("Invalid MessageSent Event.");
             }
 
             // Tạo DTO để gửi cho client.

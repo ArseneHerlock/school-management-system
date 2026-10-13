@@ -24,6 +24,7 @@ public class GetNewsListQueryHandler : IRequestHandler<GetNewsListQuery, PagedRe
             request.SoLuongMoiTrang,
             request.TrangThai,
             request.PhamVi,
+            request.TuKhoa,
             cancellationToken);
 
         var dtos = _mapper.Map<IReadOnlyList<TinTucSummaryDto>>(items);

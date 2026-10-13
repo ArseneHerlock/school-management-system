@@ -1,5 +1,6 @@
 using ServiceStatus;
 using SchoolManagementSystem.Messaging;
+using System.Security.Claims;
 using System.Text;
 using HealthService.Application.Commands;
 using HealthService.Application.Interfaces;
@@ -18,7 +19,19 @@ builder.Services.AddScoped<IHealthDbContext>(p => p.GetRequiredService<HealthDbC
 // MediatR
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(NhapChiSoCommand).Assembly));
 
-// JWT Authentication (dùng key chung của team)
+// CORS "Frontend" policy
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000", "http://localhost:3001", "http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
+
+// JWT Authentication
 var jwtKey = builder.Configuration["Jwt:Key"]!;
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -32,7 +45,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
-            RoleClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+            RoleClaimType = ClaimTypes.Role,
+            NameClaimType = ClaimTypes.Name
         };
     });
 
@@ -40,12 +54,6 @@ builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
-// CORS cho frontend
-builder.Services.AddCors(options =>
-    options.AddDefaultPolicy(policy =>
-        policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
-              .AllowAnyHeader().AllowAnyMethod()));
 
 builder.Services.AddGrpc();
 builder.Services.AddSingleton<IRabbitMqEventPublisher, RabbitMqEventPublisher>();
@@ -58,11 +66,33 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors();
+app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.MapGrpcService<StatusGrpcService>();
-app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = typeof(Program).Assembly.GetName().Name }));
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "HealthService" }));
+
+// Guarded database migration at startup
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<ILogger<Program>>();
+    var config = services.GetRequiredService<IConfiguration>();
+    var applyMigrations = config.GetValue<bool?>("Database:ApplyMigrationsOnStartup") ?? true;
+    if (applyMigrations)
+    {
+        try
+        {
+            var db = services.GetRequiredService<HealthDbContext>();
+            await db.Database.MigrateAsync();
+            logger.LogInformation("Database migration applied successfully for HealthService.");
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Failed to apply database migration for HealthService.");
+        }
+    }
+}
 
 app.Run();

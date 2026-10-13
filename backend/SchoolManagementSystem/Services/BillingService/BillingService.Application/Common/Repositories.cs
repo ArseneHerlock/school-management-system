@@ -5,7 +5,7 @@ namespace BillingService.Application.Abstractions.Persistence;
 public interface IFeeRepository
 {
     Task<Fee?> GetAsync(Guid id, CancellationToken ct);
-    Task<IReadOnlyList<Fee>> GetActiveAsync(string schoolYear, CancellationToken ct);
+    Task<IReadOnlyList<Fee>> GetActiveAsync(string? schoolYear, CancellationToken ct);
     Task AddAsync(Fee entity, CancellationToken ct);
 }
 
@@ -36,6 +36,7 @@ public interface IPaymentRepository
 
 public interface IRefundRepository
 {
+    Task<Refund?> GetAsync(Guid id, CancellationToken ct);
     Task<decimal> GetCompletedAmountAsync(Guid paymentId, CancellationToken ct);
     Task<IReadOnlyList<Refund>> GetAllAsync(Guid? paymentId, CancellationToken ct);
     Task AddAsync(Refund entity, CancellationToken ct);

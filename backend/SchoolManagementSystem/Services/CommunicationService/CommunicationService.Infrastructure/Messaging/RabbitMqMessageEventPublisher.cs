@@ -1,4 +1,4 @@
-﻿using CommunicationService.Application.Contracts;
+using CommunicationService.Application.Contracts;
 using CommunicationService.Application.Interfaces;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
@@ -27,37 +27,90 @@ namespace CommunicationService.Infrastructure.Messaging
             MessageSentEvent messageEvent,
             CancellationToken cancellationToken = default)
         {
-            var connection =
-                await _rabbitMqConnection.GetConnectionAsync(
-                    cancellationToken);
+            try
+            {
+                var connection =
+                    await _rabbitMqConnection.GetConnectionAsync(
+                        cancellationToken);
 
-            await using var channel =
-                await connection.CreateChannelAsync(
+                await using var channel =
+                    await connection.CreateChannelAsync(
+                        cancellationToken: cancellationToken);
+
+                await channel.ExchangeDeclareAsync(
+                    exchange: _options.ExchangeName,
+                    type: ExchangeType.Direct,
+                    durable: true,
+                    autoDelete: false,
                     cancellationToken: cancellationToken);
 
-            await channel.ExchangeDeclareAsync(
-                exchange: _options.ExchangeName,
-                type: ExchangeType.Direct,
-                durable: true,
-                autoDelete: false,
-                cancellationToken: cancellationToken);
+                var body = Encoding.UTF8.GetBytes(
+                    JsonSerializer.Serialize(messageEvent));
 
-            var body = Encoding.UTF8.GetBytes(
-                JsonSerializer.Serialize(messageEvent));
+                var properties = new BasicProperties
+                {
+                    Persistent = true,
+                    ContentType = "application/json"
+                };
 
-            var properties = new BasicProperties
+                await channel.BasicPublishAsync(
+                    exchange: _options.ExchangeName,
+                    routingKey: _options.MessageSentRoutingKey,
+                    mandatory: false,
+                    basicProperties: properties,
+                    body: body,
+                    cancellationToken: cancellationToken);
+
+                // Publish to school.events topic with standard envelope
+                try
+                {
+                    await channel.ExchangeDeclareAsync(
+                        exchange: "school.events",
+                        type: ExchangeType.Topic,
+                        durable: true,
+                        autoDelete: false,
+                        cancellationToken: cancellationToken);
+
+                    var eventId = Guid.NewGuid();
+                    var envelope = new
+                    {
+                        eventId = eventId.ToString(),
+                        eventName = "communication.message-sent",
+                        source = "CommunicationService",
+                        occurredAtUtc = DateTime.UtcNow.ToString("o"),
+                        payload = messageEvent
+                    };
+
+                    var topicBody = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(envelope, new JsonSerializerOptions
+                    {
+                        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+                    }));
+
+                    var topicProps = new BasicProperties
+                    {
+                        Persistent = true,
+                        ContentType = "application/json",
+                        MessageId = eventId.ToString(),
+                        Type = "communication.message-sent"
+                    };
+
+                    await channel.BasicPublishAsync(
+                        exchange: "school.events",
+                        routingKey: "communication.message-sent",
+                        mandatory: false,
+                        basicProperties: topicProps,
+                        body: topicBody,
+                        cancellationToken: cancellationToken);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"RabbitMqMessageEventPublisher school.events publish error: {ex.Message}");
+                }
+            }
+            catch (Exception ex)
             {
-                Persistent = true,
-                ContentType = "application/json"
-            };
-
-            await channel.BasicPublishAsync(
-                exchange: _options.ExchangeName,
-                routingKey: _options.MessageSentRoutingKey,
-                mandatory: false,
-                basicProperties: properties,
-                body: body,
-                cancellationToken: cancellationToken);
+                Console.WriteLine($"RabbitMqMessageEventPublisher publish error: {ex.Message}");
+            }
         }
     }
 }

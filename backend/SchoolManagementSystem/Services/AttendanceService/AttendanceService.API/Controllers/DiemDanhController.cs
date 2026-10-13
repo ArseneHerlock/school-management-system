@@ -1,6 +1,7 @@
 using AttendanceService.API.Hubs;
 using AttendanceService.Application.Commands;
 using AttendanceService.Application.Queries;
+using AttendanceService.Domain.Entities;
 using AttendanceService.Infrastructure.Data;
 using AttendanceService.Infrastructure.Messaging;
 using MediatR;
@@ -10,6 +11,19 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 
 namespace AttendanceService.API.Controllers;
+
+public sealed record CreateDiemDanhRequest(
+    Guid HocSinhId,
+    DateTime Ngay,
+    string TrangThai,
+    TimeSpan? GioDen = null,
+    TimeSpan? GioVe = null);
+
+public sealed record UpdateDiemDanhRequest(
+    string? TrangThai = null,
+    TimeSpan? GioDen = null,
+    TimeSpan? GioVe = null,
+    DateTime? Ngay = null);
 
 [ApiController]
 [Authorize]
@@ -31,6 +45,269 @@ public class DiemDanhController : ControllerBase
         _hubContext = hubContext;
         _rabbitMQPublisher = rabbitMQPublisher;
         _dbContext = dbContext;
+    }
+
+    /// <summary>
+    /// Danh sách điểm danh với bộ lọc linh hoạt và phân trang.
+    /// </summary>
+    [HttpGet]
+    public async Task<IActionResult> GetAll(
+        [FromQuery] Guid? hocSinhId,
+        [FromQuery] DateTime? date,
+        [FromQuery] DateTime? from,
+        [FromQuery] DateTime? to,
+        [FromQuery] string? trangThai,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 50,
+        CancellationToken cancellationToken = default)
+    {
+        if (page < 1) page = 1;
+        if (pageSize < 1 || pageSize > 200) pageSize = 50;
+
+        var query = _dbContext.DiemDanhs.AsNoTracking().AsQueryable();
+
+        if (hocSinhId.HasValue)
+        {
+            query = query.Where(x => x.HocSinhId == hocSinhId.Value);
+        }
+
+        if (date.HasValue)
+        {
+            var targetDate = DateTime.SpecifyKind(date.Value.Date, DateTimeKind.Utc);
+            query = query.Where(x => x.Ngay.Date == targetDate);
+        }
+        else
+        {
+            if (from.HasValue)
+            {
+                var fromUtc = DateTime.SpecifyKind(from.Value.Date, DateTimeKind.Utc);
+                query = query.Where(x => x.Ngay >= fromUtc);
+            }
+            if (to.HasValue)
+            {
+                var toExclusive = DateTime.SpecifyKind(to.Value.Date.AddDays(1), DateTimeKind.Utc);
+                query = query.Where(x => x.Ngay < toExclusive);
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(trangThai))
+        {
+            query = query.Where(x => x.TrangThai == trangThai);
+        }
+
+        var totalItems = await query.CountAsync(cancellationToken);
+        var items = await query
+            .OrderByDescending(x => x.Ngay)
+            .ThenByDescending(x => x.GioDen)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(x => new
+            {
+                x.Id,
+                x.HocSinhId,
+                x.TrangThai,
+                x.GioDen,
+                x.GioVe,
+                ngay = x.Ngay.ToString("yyyy-MM-dd")
+            })
+            .ToListAsync(cancellationToken);
+
+        return Ok(new
+        {
+            page,
+            pageSize,
+            totalItems,
+            totalPages = (int)Math.Ceiling((double)totalItems / pageSize),
+            data = items
+        });
+    }
+
+    /// <summary>
+    /// Lấy chi tiết bản ghi điểm danh theo ID.
+    /// </summary>
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
+    {
+        var record = await _dbContext.DiemDanhs.AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+
+        if (record is null)
+        {
+            return NotFound(new { message = $"Không tìm thấy bản ghi điểm danh với ID {id}." });
+        }
+
+        return Ok(new
+        {
+            record.Id,
+            record.HocSinhId,
+            record.TrangThai,
+            record.GioDen,
+            record.GioVe,
+            ngay = record.Ngay.ToString("yyyy-MM-dd")
+        });
+    }
+
+    /// <summary>
+    /// Tạo mới bản ghi điểm danh thủ công (ADMIN, GIAO_VIEN).
+    /// </summary>
+    [HttpPost]
+    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    public async Task<IActionResult> Create(
+        [FromBody] CreateDiemDanhRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (request.HocSinhId == Guid.Empty)
+        {
+            return BadRequest(new { message = "HocSinhId không được để trống." });
+        }
+
+        if (string.IsNullOrWhiteSpace(request.TrangThai))
+        {
+            return BadRequest(new { message = "Trạng thái điểm danh không được để trống." });
+        }
+
+        var utcDate = DateTime.SpecifyKind(request.Ngay.Date, DateTimeKind.Utc);
+
+        var entity = new DiemDanh
+        {
+            Id = Guid.NewGuid(),
+            HocSinhId = request.HocSinhId,
+            Ngay = utcDate,
+            TrangThai = request.TrangThai.Trim(),
+            GioDen = request.GioDen,
+            GioVe = request.GioVe
+        };
+
+        _dbContext.DiemDanhs.Add(entity);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+
+        _rabbitMQPublisher.PublishAttendanceEvent(new AttendanceEvent
+        {
+            HocSinhId = entity.HocSinhId,
+            TrangThai = entity.TrangThai,
+            Ngay = entity.Ngay,
+            GioDen = entity.GioDen,
+            GioVe = entity.GioVe
+        });
+
+        await _hubContext.Clients.All.SendAsync("DiemDanhCapNhat", new
+        {
+            loai = "TAO_MOI",
+            hocSinhId = entity.HocSinhId,
+            trangThai = entity.TrangThai,
+            gioDen = entity.GioDen?.ToString(@"hh\:mm\:ss"),
+            gioVe = entity.GioVe?.ToString(@"hh\:mm\:ss"),
+            ngay = entity.Ngay.ToString("yyyy-MM-dd")
+        }, cancellationToken);
+
+        return CreatedAtAction(nameof(GetById), new { id = entity.Id }, new
+        {
+            entity.Id,
+            entity.HocSinhId,
+            entity.TrangThai,
+            entity.GioDen,
+            entity.GioVe,
+            ngay = entity.Ngay.ToString("yyyy-MM-dd")
+        });
+    }
+
+    /// <summary>
+    /// Cập nhật bản ghi điểm danh (ADMIN, GIAO_VIEN).
+    /// </summary>
+    [HttpPut("{id:guid}")]
+    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    public async Task<IActionResult> Update(
+        Guid id,
+        [FromBody] UpdateDiemDanhRequest request,
+        CancellationToken cancellationToken)
+    {
+        var record = await _dbContext.DiemDanhs
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+
+        if (record is null)
+        {
+            return NotFound(new { message = $"Không tìm thấy bản ghi điểm danh với ID {id}." });
+        }
+
+        if (!string.IsNullOrWhiteSpace(request.TrangThai))
+        {
+            record.TrangThai = request.TrangThai.Trim();
+        }
+
+        if (request.GioDen.HasValue)
+        {
+            record.GioDen = request.GioDen.Value;
+        }
+
+        if (request.GioVe.HasValue)
+        {
+            record.GioVe = request.GioVe.Value;
+        }
+
+        if (request.Ngay.HasValue)
+        {
+            record.Ngay = DateTime.SpecifyKind(request.Ngay.Value.Date, DateTimeKind.Utc);
+        }
+
+        await _dbContext.SaveChangesAsync(cancellationToken);
+
+        await _rabbitMQPublisher.PublishAsync("attendance.updated", new
+        {
+            id = record.Id,
+            hocSinhId = record.HocSinhId,
+            trangThai = record.TrangThai,
+            ngay = record.Ngay,
+            gioDen = record.GioDen,
+            gioVe = record.GioVe
+        }, cancellationToken);
+
+        await _hubContext.Clients.All.SendAsync("DiemDanhCapNhat", new
+        {
+            loai = "CAP_NHAT",
+            hocSinhId = record.HocSinhId,
+            trangThai = record.TrangThai,
+            gioDen = record.GioDen?.ToString(@"hh\:mm\:ss"),
+            gioVe = record.GioVe?.ToString(@"hh\:mm\:ss"),
+            ngay = record.Ngay.ToString("yyyy-MM-dd")
+        }, cancellationToken);
+
+        return Ok(new
+        {
+            record.Id,
+            record.HocSinhId,
+            record.TrangThai,
+            record.GioDen,
+            record.GioVe,
+            ngay = record.Ngay.ToString("yyyy-MM-dd")
+        });
+    }
+
+    /// <summary>
+    /// Xóa bản ghi điểm danh (ADMIN, GIAO_VIEN).
+    /// </summary>
+    [HttpDelete("{id:guid}")]
+    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+    {
+        var record = await _dbContext.DiemDanhs
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+
+        if (record is null)
+        {
+            return NotFound(new { message = $"Không tìm thấy bản ghi điểm danh với ID {id}." });
+        }
+
+        _dbContext.DiemDanhs.Remove(record);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+
+        await _rabbitMQPublisher.PublishAsync("attendance.deleted", new
+        {
+            id = record.Id,
+            hocSinhId = record.HocSinhId,
+            ngay = record.Ngay
+        }, cancellationToken);
+
+        return NoContent();
     }
 
     [Authorize(Roles = "ADMIN,GIAO_VIEN")]

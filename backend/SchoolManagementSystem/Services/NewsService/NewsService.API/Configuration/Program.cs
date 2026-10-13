@@ -1,6 +1,7 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using NewsService.API.Hubs;
@@ -81,7 +82,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
-            RoleClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+            RoleClaimType = System.Security.Claims.ClaimTypes.Role,
+            NameClaimType = System.Security.Claims.ClaimTypes.Name,
             ClockSkew = TimeSpan.FromMinutes(1)
         };
 
@@ -129,13 +131,16 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddCors(options =>
 {
+    var origins = new[] { "http://localhost:3000", "http://localhost:3001", "http://localhost:5173" };
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy.WithOrigins(origins)
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
     options.AddDefaultPolicy(policy =>
     {
-        var origins = builder.Configuration
-            .GetSection("AllowedOrigins")
-            .Get<string[]>()
-            ?? ["http://localhost:3000", "http://localhost:5173"];
-
         policy.WithOrigins(origins)
             .AllowAnyHeader()
             .AllowAnyMethod()
@@ -146,6 +151,20 @@ builder.Services.AddCors(options =>
 builder.Services.AddGrpc();
 
 var app = builder.Build();
+
+if (app.Configuration.GetValue("Database:ApplyMigrationsOnStartup", true))
+{
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<NewsDbContext>();
+        await db.Database.MigrateAsync();
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogWarning(ex, "Failed to apply migrations on startup for NewsService.");
+    }
+}
 
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
@@ -164,7 +183,7 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
 });
 
-app.UseCors();
+app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -175,9 +194,9 @@ app.MapHub<NewsHub>("/hubs/news");
 app.MapGet("/health", () => Results.Ok(new
 {
     status = "healthy",
-    service = typeof(Program).Assembly.GetName().Name,
+    service = "NewsService",
     timestampUtc = DateTimeOffset.UtcNow
-}));
+})).AllowAnonymous();
 
 app.MapGet("/health/ready", async (NewsDbContext db, CancellationToken ct) =>
 {

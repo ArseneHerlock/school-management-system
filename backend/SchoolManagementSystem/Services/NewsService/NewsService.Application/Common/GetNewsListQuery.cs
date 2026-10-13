@@ -8,5 +8,6 @@ public record GetNewsListQuery(
     int Trang = 1,
     int SoLuongMoiTrang = 10,
     TrangThaiTinTuc? TrangThai = null,
-    PhamViApDung? PhamVi = null
+    PhamViApDung? PhamVi = null,
+    string? TuKhoa = null
 ) : IRequest<PagedResult<TinTucSummaryDto>>;

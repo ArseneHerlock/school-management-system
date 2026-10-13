@@ -3,6 +3,7 @@ using GradeService.Application.DTOs;
 using GradeService.Application.Exceptions;
 using GradeService.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using SchoolManagementSystem.Messaging;
 
 namespace GradeService.API.Controllers;
 
@@ -12,10 +13,12 @@ namespace GradeService.API.Controllers;
 public class GradesController : ControllerBase
 {
     private readonly IGradeService _gradeService;
+    private readonly IRabbitMqEventPublisher _eventPublisher;
 
-    public GradesController(IGradeService gradeService)
+    public GradesController(IGradeService gradeService, IRabbitMqEventPublisher eventPublisher)
     {
         _gradeService = gradeService;
+        _eventPublisher = eventPublisher;
     }
 
     /// <summary>
@@ -34,6 +37,11 @@ public class GradesController : ControllerBase
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(string id, CancellationToken cancellationToken)
     {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return BadRequest(new { message = "ID hoặc Mã khối không hợp lệ." });
+        }
+
         try
         {
             var result = await _gradeService.GetByIdAsync(id, cancellationToken);
@@ -52,9 +60,24 @@ public class GradesController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateGradeDto dto, CancellationToken cancellationToken)
     {
+        if (dto == null)
+        {
+            return BadRequest(new { message = "Dữ liệu không được để trống." });
+        }
+
         try
         {
             var result = await _gradeService.CreateAsync(dto, cancellationToken);
+
+            await _eventPublisher.PublishAsync("grade.created", new
+            {
+                gradeId = result.Id,
+                code = result.MaKhoi,
+                name = result.TenKhoi,
+                startAge = result.DoTuoiBatDau,
+                endAge = result.DoTuoiKetThuc
+            }, cancellationToken);
+
             return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (ValidationException ex)
@@ -70,9 +93,29 @@ public class GradesController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateGradeDto dto, CancellationToken cancellationToken)
     {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return BadRequest(new { message = "ID hoặc Mã khối không hợp lệ." });
+        }
+
+        if (dto == null)
+        {
+            return BadRequest(new { message = "Dữ liệu cập nhật không được để trống." });
+        }
+
         try
         {
             var result = await _gradeService.UpdateAsync(id, dto, cancellationToken);
+
+            await _eventPublisher.PublishAsync("grade.updated", new
+            {
+                gradeId = result.Id,
+                code = result.MaKhoi,
+                name = result.TenKhoi,
+                startAge = result.DoTuoiBatDau,
+                endAge = result.DoTuoiKetThuc
+            }, cancellationToken);
+
             return Ok(result);
         }
         catch (NotFoundException ex)
@@ -92,9 +135,20 @@ public class GradesController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken)
     {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return BadRequest(new { message = "ID hoặc Mã khối không hợp lệ." });
+        }
+
         try
         {
             await _gradeService.DeleteAsync(id, cancellationToken);
+
+            await _eventPublisher.PublishAsync("grade.deleted", new
+            {
+                gradeId = id
+            }, cancellationToken);
+
             return NoContent();
         }
         catch (NotFoundException ex)

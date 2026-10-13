@@ -20,9 +20,8 @@ public class ParentGrpcClient : IParentGrpcClient
     {
         try
         {
-            var response = await _client.GetParentByIdAsync(
-                new GetParentByIdRequest { Id = id },
-                cancellationToken: cancellationToken);
+            var options = new CallOptions(cancellationToken: cancellationToken, deadline: DateTime.UtcNow.AddSeconds(5));
+            var response = await _client.GetParentByIdAsync(new GetParentByIdRequest { Id = id }, options);
 
             return new ParentGrpcDto
             {
@@ -37,10 +36,15 @@ public class ParentGrpcClient : IParentGrpcClient
             _logger.LogWarning("Phụ huynh với Id {Id} không tồn tại trên ParentService.", id);
             return null;
         }
+        catch (RpcException ex) when (ex.StatusCode is StatusCode.Unavailable or StatusCode.DeadlineExceeded)
+        {
+            _logger.LogWarning(ex, "ParentService gRPC không khả dụng khi lấy phụ huynh {Id}", id);
+            return null;
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Lỗi khi gọi gRPC GetParentById cho Id: {Id}", id);
-            throw;
+            return null;
         }
     }
 
@@ -57,7 +61,8 @@ public class ParentGrpcClient : IParentGrpcClient
             var request = new GetParentsByIdsRequest();
             request.Ids.AddRange(idList);
 
-            var response = await _client.GetParentsByIdsAsync(request, cancellationToken: cancellationToken);
+            var options = new CallOptions(cancellationToken: cancellationToken, deadline: DateTime.UtcNow.AddSeconds(5));
+            var response = await _client.GetParentsByIdsAsync(request, options);
 
             var result = new Dictionary<string, ParentGrpcDto>();
             foreach (var p in response.Parents)
@@ -73,10 +78,15 @@ public class ParentGrpcClient : IParentGrpcClient
 
             return result;
         }
+        catch (RpcException ex) when (ex.StatusCode is StatusCode.Unavailable or StatusCode.DeadlineExceeded)
+        {
+            _logger.LogWarning(ex, "ParentService gRPC không khả dụng khi lấy danh sách phụ huynh.");
+            return new Dictionary<string, ParentGrpcDto>();
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Lỗi khi gọi gRPC GetParentsByIds");
-            throw;
+            return new Dictionary<string, ParentGrpcDto>();
         }
     }
 
@@ -84,20 +94,23 @@ public class ParentGrpcClient : IParentGrpcClient
     {
         try
         {
-            var response = await _client.CheckParentExistsAsync(
-                new CheckParentExistsRequest { Id = id },
-                cancellationToken: cancellationToken);
-
+            var options = new CallOptions(cancellationToken: cancellationToken, deadline: DateTime.UtcNow.AddSeconds(5));
+            var response = await _client.CheckParentExistsAsync(new CheckParentExistsRequest { Id = id }, options);
             return response.Exists;
         }
         catch (RpcException ex) when (ex.StatusCode == StatusCode.NotFound)
         {
             return false;
         }
+        catch (RpcException ex) when (ex.StatusCode is StatusCode.Unavailable or StatusCode.DeadlineExceeded)
+        {
+            _logger.LogWarning(ex, "ParentService gRPC không khả dụng khi kiểm tra phụ huynh {Id}", id);
+            return false;
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Lỗi khi gọi gRPC CheckParentExists cho Id: {Id}", id);
-            throw;
+            return false;
         }
     }
 }

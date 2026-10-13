@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -8,4 +8,5 @@ public interface IFileStorageService
 {
     Task<string> SaveFileAsync(IFormFile file, CancellationToken cancellationToken = default);
     void DeleteFile(string filePath);
+    string? GetFileFullPath(string filePath);
 }

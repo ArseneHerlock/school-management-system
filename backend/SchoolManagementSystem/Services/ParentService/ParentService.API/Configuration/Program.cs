@@ -1,32 +1,18 @@
-using Microsoft.EntityFrameworkCore;
-using ServiceStatus;
-using SchoolManagementSystem.Messaging;
 using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using ParentService.API.GrpcServices;
 using ParentService.Application;
 using ParentService.Infrastructure;
 using ParentService.Infrastructure.Data;
+using SchoolManagementSystem.Messaging;
+using ServiceStatus;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.ConfigureKestrel(options =>
-{
-    // REST API
-    options.ListenAnyIP(8080, listenOptions =>
-    {
-        listenOptions.Protocols =
-            Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http1;
-    });
 
-    // gRPC
-    options.ListenAnyIP(8081, listenOptions =>
-    {
-        listenOptions.Protocols =
-            Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http2;
-    });
-});
-var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key is not configured.");
+var jwtKey = builder.Configuration["Jwt:Key"] ?? "SchoolManagementSystem-Jwt-Key-2026-Strong!";
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -36,14 +22,25 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["Jwt:Issuer"],
-            ValidAudience = builder.Configuration["Jwt:Audience"],
+            ValidIssuer = builder.Configuration["Jwt:Issuer"] ?? "SchoolManagementSystem.AuthService",
+            ValidAudience = builder.Configuration["Jwt:Audience"] ?? "SchoolManagementSystem",
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
             RoleClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
         };
     });
+
 builder.Services.AddAuthorization();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000", "http://localhost:3001", "http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
 
 // Add services to the container.
 builder.Services.AddControllers();
@@ -58,53 +55,39 @@ builder.Services.AddSingleton<IRabbitMqEventPublisher, RabbitMqEventPublisher>()
 
 var app = builder.Build();
 
-// Compatibility repair for existing PostgreSQL databases created before CCCD was added to PhuHuynh.
-// This is intentionally idempotent and does not modify EF models or migrations.
+// Idempotent table initialization for shared database
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<ParentService.Infrastructure.Data.ParentDbContext>();
-    await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"PhuHuynh\" ADD COLUMN IF NOT EXISTS \"CCCD\" text;");
-}
-
-
-
-
-
-
-
-
-
-// Auto-migrate or ensure database tables are created in PostgreSQL
-using (var scope = app.Services.CreateScope())
-{
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
     try
     {
-        var context = scope.ServiceProvider.GetRequiredService<ParentDbContext>();
-        context.Database.EnsureCreated();
+        var db = scope.ServiceProvider.GetRequiredService<ParentDbContext>();
+        var script = db.Database.GenerateCreateScript();
+        script = Regex.Replace(script, @"CREATE TABLE (?!IF NOT EXISTS)", "CREATE TABLE IF NOT EXISTS ", RegexOptions.IgnoreCase);
+        script = Regex.Replace(script, @"CREATE (UNIQUE )?INDEX (?!IF NOT EXISTS)", "CREATE $1INDEX IF NOT EXISTS ", RegexOptions.IgnoreCase);
+        await db.Database.ExecuteSqlRawAsync(script);
+        await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"PhuHuynh\" ADD COLUMN IF NOT EXISTS \"CCCD\" text;");
+        logger.LogInformation("ParentService tables initialized successfully.");
     }
     catch (Exception ex)
     {
-        var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "Lỗi trong quá trình khởi tạo cơ sở dữ liệu ParentService.");
+        logger.LogWarning(ex, "Could not run automatic table script for ParentService. Continuing startup.");
     }
 }
 
-// Configure the HTTP request pipeline.
+app.UseCors("Frontend");
+app.UseAuthentication();
+app.UseAuthorization();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
-
-app.UseAuthentication();
-app.UseAuthorization();
-
 app.MapControllers();
 app.MapGrpcService<StatusGrpcService>();
 app.MapGrpcService<ParentGrpcService>();
 app.MapGet("/", () => "ParentService API & gRPC Service is running.");
-
-app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = typeof(Program).Assembly.GetName().Name }));
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "ParentService", timestampUtc = DateTimeOffset.UtcNow }));
 
 app.Run();

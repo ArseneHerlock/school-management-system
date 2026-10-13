@@ -38,11 +38,33 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
-            RoleClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+            RoleClaimType = System.Security.Claims.ClaimTypes.Role,
+            NameClaimType = System.Security.Claims.ClaimTypes.Name
         };
     });
 
 builder.Services.AddAuthorization();
+
+// CORS Frontend
+builder.Services.AddCors(options =>
+{
+    var origins = new[] { "http://localhost:3000", "http://localhost:3001", "http://localhost:5173" };
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy.WithOrigins(origins)
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins(origins)
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+});
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -58,11 +80,11 @@ builder.Services.AddSwaggerGen(c =>
     {
         new OpenApiSecurityScheme
         {
-        Reference = new OpenApiReference
-        {
-            Type = ReferenceType.SecurityScheme,
-            Id = "Bearer"
-        }
+            Reference = new OpenApiReference
+            {
+                Type = ReferenceType.SecurityScheme,
+                Id = "Bearer"
+            }
         },
         new string[] { }
     }
@@ -74,18 +96,26 @@ builder.Services.AddSingleton<IRabbitMqEventPublisher, RabbitMqEventPublisher>()
 
 var app = builder.Build();
 
-// Ensure DB created and migrations applied
-using (var scope = app.Services.CreateScope())
+// Ensure DB created and migrations applied safely
+if (app.Configuration.GetValue("Database:ApplyMigrationsOnStartup", true))
 {
-    var db = scope.ServiceProvider.GetRequiredService<MediaDbContext>();
-    db.Database.Migrate();
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<MediaDbContext>();
+        db.Database.Migrate();
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogWarning(ex, "Failed to apply migrations on startup for MediaService.");
+    }
 }
 
 app.UseSwagger();
 app.UseSwaggerUI();
 
 // Static Files for /uploads
-var basePath = builder.Configuration["FileStorage:BasePath"] ?? "uploads";
+var basePath = app.Configuration["FileStorage:BasePath"] ?? "uploads";
 if (!Directory.Exists(basePath)) Directory.CreateDirectory(basePath);
 
 app.UseStaticFiles(new StaticFileOptions
@@ -94,11 +124,11 @@ app.UseStaticFiles(new StaticFileOptions
     RequestPath = "/uploads"
 });
 
+app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.MapGrpcService<StatusGrpcService>();
-app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = typeof(Program).Assembly.GetName().Name }));
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "MediaService" })).AllowAnonymous();
 
 app.Run();
-

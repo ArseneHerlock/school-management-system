@@ -22,6 +22,10 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
         {
             await Write(context, StatusCodes.Status409Conflict, ex.Message);
         }
+        catch (UnauthorizedAccessException ex)
+        {
+            await Write(context, StatusCodes.Status401Unauthorized, string.IsNullOrWhiteSpace(ex.Message) ? "Unauthorized" : ex.Message);
+        }
         catch (Exception ex)
         {
             logger.LogError(ex, "Unhandled exception in BillingService.");
@@ -34,13 +38,26 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
         if (context.Response.HasStarted) return;
         context.Response.StatusCode = status;
         context.Response.ContentType = "application/problem+json";
-        await context.Response.WriteAsync(JsonSerializer.Serialize(new
+
+        var payload = new
         {
+            message,
             type = "about:blank",
-            title = status == 500 ? "Internal Server Error" : "Request failed",
+            title = status switch
+            {
+                400 => "Bad Request",
+                401 => "Unauthorized",
+                403 => "Forbidden",
+                404 => "Not Found",
+                409 => "Conflict",
+                500 => "Internal Server Error",
+                _ => "Request Failed"
+            },
             status,
             detail = message,
             traceId = context.TraceIdentifier
-        }));
+        };
+
+        await context.Response.WriteAsync(JsonSerializer.Serialize(payload));
     }
 }

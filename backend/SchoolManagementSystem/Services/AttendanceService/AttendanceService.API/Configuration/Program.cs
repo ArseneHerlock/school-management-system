@@ -1,17 +1,18 @@
-using ServiceStatus;
-using SchoolManagementSystem.Messaging;
+using System.Security.Claims;
 using System.Text;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using AttendanceService.Infrastructure.Data;
-using AttendanceService.Application.Interfaces;
-using AttendanceService.Application.Commands;
-using AttendanceService.Infrastructure.Messaging;
 using AttendanceService.API.Hubs;
+using AttendanceService.Application.Commands;
+using AttendanceService.Application.Interfaces;
+using AttendanceService.Infrastructure.Data;
+using AttendanceService.Infrastructure.Messaging;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using ServiceStatus;
 
 var builder = WebApplication.CreateBuilder(args);
 var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key is not configured.");
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -24,11 +25,26 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
-            RoleClaimType = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+            RoleClaimType = ClaimTypes.Role,
+            NameClaimType = ClaimTypes.Name
+        };
+
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var accessToken = context.Request.Query["access_token"];
+                var path = context.HttpContext.Request.Path;
+                if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs/attendance"))
+                {
+                    context.Token = accessToken;
+                }
+                return Task.CompletedTask;
+            }
         };
     });
-builder.Services.AddAuthorization();
 
+builder.Services.AddAuthorization();
 
 // DbContext
 builder.Services.AddDbContext<AttendanceDbContext>(options =>
@@ -38,20 +54,21 @@ builder.Services.AddScoped<IAttendanceDbContext>(provider => provider.GetRequire
 // MediatR
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(CheckInCommand).Assembly));
 
-// RabbitMQ Publisher (Singleton vì giữ connection lâu dài)
+// RabbitMQ Publisher (Topic publisher on school.events)
 builder.Services.AddSingleton<IRabbitMQPublisher, RabbitMQPublisher>();
+builder.Services.AddSingleton<RabbitMQPublisher>(sp => (RabbitMQPublisher)sp.GetRequiredService<IRabbitMQPublisher>());
 
 // SignalR
 builder.Services.AddSignalR();
 
-// CORS (cho phép frontend kết nối SignalR)
+// CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowFrontend", policy =>
-        policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
+    options.AddPolicy("Frontend", policy =>
+        policy.WithOrigins("http://localhost:3000", "http://localhost:3001", "http://localhost:5173")
               .AllowAnyHeader()
               .AllowAnyMethod()
-              .AllowCredentials()); // Cần thiết cho SignalR
+              .AllowCredentials());
 });
 
 builder.Services.AddControllers();
@@ -59,10 +76,29 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddGrpc();
-builder.Services.AddSingleton<IRabbitMqEventPublisher, RabbitMqEventPublisher>();
 builder.Services.AddHostedService<LeaveApprovalConsumer>();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<ILogger<Program>>();
+    try
+    {
+        var applyMigrations = builder.Configuration.GetValue<bool?>("Database:ApplyMigrationsOnStartup") ?? true;
+        if (applyMigrations)
+        {
+            var db = services.GetRequiredService<AttendanceDbContext>();
+            await db.Database.MigrateAsync();
+            logger.LogInformation("Database migration completed for AttendanceService.");
+        }
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "Guarded database migration failed for AttendanceService. Continuing startup.");
+    }
+}
 
 if (app.Environment.IsDevelopment())
 {
@@ -70,7 +106,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors("AllowFrontend");
+app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
@@ -79,6 +115,6 @@ app.MapGrpcService<StatusGrpcService>();
 // Map SignalR Hub endpoint
 app.MapHub<AttendanceHub>("/hubs/attendance");
 
-app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = typeof(Program).Assembly.GetName().Name }));
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "AttendanceService" }));
 
 app.Run();

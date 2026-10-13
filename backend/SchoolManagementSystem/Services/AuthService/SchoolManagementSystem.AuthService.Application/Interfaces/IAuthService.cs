@@ -1,4 +1,4 @@
-﻿using SchoolManagementSystem.AuthService.Application.DTOs;
+using SchoolManagementSystem.AuthService.Application.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -15,6 +15,8 @@ namespace SchoolManagementSystem.AuthService.Application.Interfaces
         Task<bool> ChangePasswordAsync(string userId, ChangePasswordRequest passwordRequest);
         Task<bool> ResetPasswordAsync(string userId, ResetPasswordRequest request);
         Task<bool> ChangeInitialPasswordAsync(string userid,string passwordChangeToken,ChangeInitialPasswordRequest request);
-
+        Task<UserDto?> GetUserByIdAsync(string userId);
+        Task<bool> DeactivateUserAsync(string userId);
+        Task<bool> DeleteUserAsync(string userId);
     }
 }

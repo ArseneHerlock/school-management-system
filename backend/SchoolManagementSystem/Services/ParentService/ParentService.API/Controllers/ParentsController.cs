@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using ParentService.Application.DTOs;
 using ParentService.Application.Exceptions;
 using ParentService.Application.Interfaces;
+using SchoolManagementSystem.Messaging;
 
 namespace ParentService.API.Controllers;
 
@@ -12,10 +13,12 @@ namespace ParentService.API.Controllers;
 public class ParentsController : ControllerBase
 {
     private readonly IParentService _parentService;
+    private readonly IRabbitMqEventPublisher _events;
 
-    public ParentsController(IParentService parentService)
+    public ParentsController(IParentService parentService, IRabbitMqEventPublisher events)
     {
         _parentService = parentService;
+        _events = events;
     }
 
     /// <summary>
@@ -66,6 +69,7 @@ public class ParentsController : ControllerBase
         try
         {
             var result = await _parentService.CreateAsync(dto, cancellationToken);
+            _events.Publish("parent.created", new { result.Id, result.HoTen, result.SoDienThoai, result.TaiKhoanId, OccurredAt = DateTime.UtcNow });
             return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (ValidationException ex)
@@ -84,6 +88,7 @@ public class ParentsController : ControllerBase
         try
         {
             var result = await _parentService.UpdateAsync(id, dto, cancellationToken);
+            _events.Publish("parent.updated", new { result.Id, result.HoTen, result.SoDienThoai, result.TaiKhoanId, OccurredAt = DateTime.UtcNow });
             return Ok(result);
         }
         catch (NotFoundException ex)
@@ -93,6 +98,25 @@ public class ParentsController : ControllerBase
         catch (ValidationException ex)
         {
             return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// Xóa phụ huynh theo ID
+    /// </summary>
+    [Authorize(Roles = "ADMIN")]
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _parentService.DeleteAsync(id, cancellationToken);
+            _events.Publish("parent.deleted", new { Id = id, OccurredAt = DateTime.UtcNow });
+            return NoContent();
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
     }
 }

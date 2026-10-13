@@ -7,58 +7,164 @@ namespace SchoolManagementSystem.Messaging;
 public interface IRabbitMqEventPublisher : IDisposable
 {
     void Publish(string eventName, object payload);
+    Task<bool> PublishAsync(string routingKey, object payload, CancellationToken ct = default);
 }
 
 public sealed class RabbitMqEventPublisher : IRabbitMqEventPublisher
 {
-    private const string ExchangeName = "school.events";
+    private readonly IConfiguration _configuration;
     private readonly ILogger<RabbitMqEventPublisher> _logger;
-    private readonly IConnection? _connection;
-    private readonly IModel? _channel;
+    private readonly object _syncLock = new();
+    private readonly string _serviceName = "GradeService";
+    private readonly string _exchangeName;
+    private readonly JsonSerializerOptions _jsonOptions = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        WriteIndented = false
+    };
+
+    private IConnection? _connection;
+    private IModel? _channel;
+    private bool _disposed;
 
     public RabbitMqEventPublisher(IConfiguration configuration, ILogger<RabbitMqEventPublisher> logger)
     {
+        _configuration = configuration;
         _logger = logger;
-        try
+        _exchangeName = configuration["RabbitMQ:Exchange"] ?? "school.events";
+    }
+
+    private bool EnsureConnected()
+    {
+        if (_disposed) return false;
+
+        if (_channel != null && _channel.IsOpen && _connection != null && _connection.IsOpen)
         {
-            var factory = new ConnectionFactory
+            return true;
+        }
+
+        lock (_syncLock)
+        {
+            if (_channel != null && _channel.IsOpen && _connection != null && _connection.IsOpen)
             {
-                HostName = configuration["RabbitMQ:Host"] ?? "localhost",
-                Port = int.TryParse(configuration["RabbitMQ:Port"], out var port) ? port : 5672,
-                UserName = configuration["RabbitMQ:Username"] ?? "guest",
-                Password = configuration["RabbitMQ:Password"] ?? "guest",
-                VirtualHost = configuration["RabbitMQ:VirtualHost"] ?? "/",
-                RequestedConnectionTimeout = TimeSpan.FromSeconds(5)
-            };
-            _connection = factory.CreateConnection();
-            _channel = _connection.CreateModel();
-            _channel.ExchangeDeclare(ExchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
-            _logger.LogInformation("RabbitMQ connected for {Service}", typeof(RabbitMqEventPublisher).Assembly.GetName().Name);
+                return true;
+            }
+
+            try
+            {
+                try { _channel?.Dispose(); } catch { }
+                try { _connection?.Dispose(); } catch { }
+                _channel = null;
+                _connection = null;
+
+                var host = _configuration["RabbitMQ:Host"]
+                    ?? _configuration["RabbitMQ:HostName"]
+                    ?? "localhost";
+                var portStr = _configuration["RabbitMQ:Port"];
+                var port = int.TryParse(portStr, out var p) ? p : 5672;
+                var user = _configuration["RabbitMQ:Username"]
+                    ?? _configuration["RabbitMQ:UserName"]
+                    ?? "guest";
+                var pass = _configuration["RabbitMQ:Password"] ?? "guest";
+                var vhost = _configuration["RabbitMQ:VirtualHost"] ?? "/";
+
+                var factory = new ConnectionFactory
+                {
+                    HostName = host,
+                    Port = port,
+                    UserName = user,
+                    Password = pass,
+                    VirtualHost = vhost,
+                    RequestedConnectionTimeout = TimeSpan.FromSeconds(5),
+                    AutomaticRecoveryEnabled = true
+                };
+
+                _connection = factory.CreateConnection();
+                _channel = _connection.CreateModel();
+                _channel.ExchangeDeclare(_exchangeName, ExchangeType.Topic, durable: true, autoDelete: false);
+                _logger.LogInformation("RabbitMQ connected for {Service} on {Host}:{Port} with exchange {Exchange}", _serviceName, host, port, _exchangeName);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "RabbitMQ connection failed for {Service}. Event publishing will be skipped.", _serviceName);
+                return false;
+            }
         }
-        catch (Exception ex)
-        {
-            _logger.LogWarning(ex, "RabbitMQ unavailable. The API remains available and events will be skipped until the next restart.");
-        }
+    }
+
+    public Task<bool> PublishAsync(string routingKey, object payload, CancellationToken ct = default)
+    {
+        return Task.FromResult(PublishInternal(routingKey, payload));
     }
 
     public void Publish(string eventName, object payload)
     {
-        if (_channel is null || !_channel.IsOpen)
-        {
-            _logger.LogWarning("RabbitMQ channel unavailable; event {EventName} was not published", eventName);
-            return;
-        }
+        PublishInternal(eventName, payload);
+    }
 
-        var body = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(payload));
-        var properties = _channel.CreateBasicProperties();
-        properties.ContentType = "application/json";
-        properties.DeliveryMode = 2;
-        _channel.BasicPublish(ExchangeName, eventName, properties, body);
+    private bool PublishInternal(string routingKey, object payload)
+    {
+        try
+        {
+            if (!EnsureConnected())
+            {
+                _logger.LogWarning("RabbitMQ unavailable; event {RoutingKey} was not published", routingKey);
+                return false;
+            }
+
+            var eventId = Guid.NewGuid().ToString();
+            var envelope = new
+            {
+                eventId = eventId,
+                eventName = routingKey,
+                source = _serviceName,
+                occurredAtUtc = DateTime.UtcNow.ToString("o"),
+                payload
+            };
+
+            var body = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(envelope, _jsonOptions));
+
+            lock (_syncLock)
+            {
+                if (_channel == null || !_channel.IsOpen)
+                {
+                    _logger.LogWarning("RabbitMQ channel not open; event {RoutingKey} not published", routingKey);
+                    return false;
+                }
+
+                var properties = _channel.CreateBasicProperties();
+                properties.ContentType = "application/json";
+                properties.DeliveryMode = 2; // Persistent
+                properties.MessageId = eventId;
+                properties.Type = routingKey;
+
+                _channel.BasicPublish(
+                    exchange: _exchangeName,
+                    routingKey: routingKey,
+                    basicProperties: properties,
+                    body: body);
+            }
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Failed to publish RabbitMQ event {RoutingKey} for {Service}", routingKey, _serviceName);
+            return false;
+        }
     }
 
     public void Dispose()
     {
-        try { _channel?.Close(); } catch { }
-        try { _connection?.Close(); } catch { }
+        if (_disposed) return;
+        _disposed = true;
+        lock (_syncLock)
+        {
+            try { _channel?.Dispose(); } catch { }
+            try { _connection?.Dispose(); } catch { }
+            _channel = null;
+            _connection = null;
+        }
     }
 }

@@ -1,0 +1,11 @@
+syntax = "proto3";
+option csharp_namespace = "DevelopmentService.API.Protos";
+package development;
+service DevelopmentCatalog {
+  rpc GetCriterion (GetCriterionRequest) returns (CriterionReply);
+  rpc ListCriteria (ListCriteriaRequest) returns (CriterionListReply);
+}
+message GetCriterionRequest { string id = 1; }
+message ListCriteriaRequest { int32 page = 1; int32 page_size = 2; }
+message CriterionReply { string id = 1; string domain_id = 2; string code = 3; string name = 4; bool is_active = 5; }
+message CriterionListReply { repeated CriterionReply items = 1; int32 total_count = 2; }

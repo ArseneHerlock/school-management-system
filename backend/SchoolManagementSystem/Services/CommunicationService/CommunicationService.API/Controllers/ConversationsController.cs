@@ -14,15 +14,18 @@ public class ConversationsController : ControllerBase
     private readonly CreateConversationHandler _createConversationHandler;
     private readonly GetConversationHandler _getConversationHandler;
     private readonly IMessageConversationRepository _repository;
+    private readonly SchoolManagementSystem.Messaging.IRabbitMqEventPublisher _eventPublisher;
 
     public ConversationsController(
         CreateConversationHandler createConversationHandler,
         GetConversationHandler getConversationHandler,
-        IMessageConversationRepository repository)
+        IMessageConversationRepository repository,
+        SchoolManagementSystem.Messaging.IRabbitMqEventPublisher eventPublisher)
     {
         _createConversationHandler = createConversationHandler;
         _getConversationHandler = getConversationHandler;
         _repository = repository;
+        _eventPublisher = eventPublisher;
     }
 
     [HttpPost]
@@ -34,6 +37,15 @@ public class ConversationsController : ControllerBase
 
         command.UserAId = userId;
         var conversation = await _createConversationHandler.Handle(command, cancellationToken);
+
+        await _eventPublisher.PublishAsync("communication.conversation-created", new
+        {
+            conversationId = conversation.MessageConversationId,
+            userAId = conversation.UserAId,
+            userBId = conversation.UserBId,
+            createdAt = conversation.ConversationCreatedAt
+        }, cancellationToken);
+
         return Ok(conversation);
     }
 

@@ -1,4 +1,4 @@
-﻿using CommunicationService.Application.Interfaces;
+using CommunicationService.Application.Interfaces;
 using CommunicationService.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -13,7 +13,7 @@ namespace CommunicationService.Application.Conversations.GetConversation
         {
             _responsity = repository;
         }
-        public async Task<MessageConversation> Handle(GetConversationQuery query,CancellationToken cancellationToken = default)
+        public async Task<MessageConversation?> Handle(GetConversationQuery query,CancellationToken cancellationToken = default)
         {
             return await _responsity.GetByIdAsync(query.MessageConversationId, cancellationToken);
         }

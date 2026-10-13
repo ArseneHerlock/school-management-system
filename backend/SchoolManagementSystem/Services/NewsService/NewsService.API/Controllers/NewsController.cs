@@ -30,6 +30,8 @@ public sealed class NewsController : ControllerBase
         [FromQuery] int soLuongMoiTrang = 10,
         [FromQuery] TrangThaiTinTuc? trangThai = null,
         [FromQuery] PhamViApDung? phamVi = null,
+        [FromQuery] string? search = null,
+        [FromQuery] string? tuKhoa = null,
         CancellationToken ct = default)
     {
         if (trang is < 1 or > 1_000_000)
@@ -47,8 +49,10 @@ public sealed class NewsController : ControllerBase
             phamVi = ResolveAudienceForCurrentUser();
         }
 
+        var keyword = !string.IsNullOrWhiteSpace(search) ? search : tuKhoa;
+
         var result = await _mediator.Send(
-            new GetNewsListQuery(trang, soLuongMoiTrang, trangThai, phamVi), ct);
+            new GetNewsListQuery(trang, soLuongMoiTrang, trangThai, phamVi, keyword), ct);
 
         return Ok(result);
     }
@@ -110,6 +114,28 @@ public sealed class NewsController : ControllerBase
     {
         var command = new UpdateNewsCommand(
             id, request.TieuDe, request.TomTat, request.NoiDung, request.PhamVi, request.XuatBan);
+
+        var result = await _mediator.Send(command, ct);
+        return result is null ? NotFound() : Ok(result);
+    }
+
+    [HttpPut("{id:guid}/publish")]
+    [Authorize(Roles = "ADMIN,NHAN_SU")]
+    [ProducesResponseType(typeof(TinTucDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<TinTucDto>> XuatBan(Guid id, CancellationToken ct = default)
+    {
+        var existing = await _mediator.Send(new GetNewsByIdQuery(id), ct);
+        if (existing is null || existing.TrangThai == TrangThaiTinTuc.DaXoa)
+            return NotFound();
+
+        var command = new UpdateNewsCommand(
+            id,
+            existing.TieuDe,
+            existing.TomTat,
+            existing.NoiDung ?? string.Empty,
+            existing.PhamVi,
+            XuatBan: true);
 
         var result = await _mediator.Send(command, ct);
         return result is null ? NotFound() : Ok(result);

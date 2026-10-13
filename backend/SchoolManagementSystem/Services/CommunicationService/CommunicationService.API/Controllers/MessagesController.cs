@@ -41,10 +41,15 @@ namespace CommunicationService.API.Controllers
 
             }
             if (!Guid.TryParse(userIdClaim.Value, out var senderId)) return Unauthorized();
+
+            var conversation = await _conversationRepository.GetByIdAsync(command.MessageConversationId, cancellationToken);
+            if (conversation is null) return NotFound(new { message = "Cuộc trò chuyện không tồn tại." });
+            if (conversation.UserAId != senderId && conversation.UserBId != senderId)
+                return Forbid();
+
             var message = await _sendMessageHandler.Handle(
                 command,
                 senderId,
-
                 cancellationToken);
 
             return Ok(message);

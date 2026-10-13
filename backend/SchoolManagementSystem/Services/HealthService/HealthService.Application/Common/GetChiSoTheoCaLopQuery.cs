@@ -1,4 +1,4 @@
-﻿using HealthService.Application.DTOs;
+using HealthService.Application.DTOs;
 using HealthService.Application.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -19,14 +19,20 @@ namespace HealthService.Application.Queries
 
         public async Task<List<ChiSoSucKhoeDto>> Handle(GetChiSoTheoCaLopQuery request, CancellationToken cancellationToken)
         {
-            var ngay = request.NgayDo.Date;
+            var ngay = DateTime.SpecifyKind(request.NgayDo.Date, DateTimeKind.Utc);
             return await _ctx.ChiSoSucKhoes
+                .AsNoTracking()
                 .Where(c => request.HocSinhIds.Contains(c.HocSinhId) && c.NgayDo == ngay)
                 .Select(c => new ChiSoSucKhoeDto
                 {
-                    Id = c.Id, HocSinhId = c.HocSinhId, NgayDo = c.NgayDo,
-                    CanNang = c.CanNang, ChieuCao = c.ChieuCao,
-                    VongDau = c.VongDau, VongNguc = c.VongNguc, GhiChu = c.GhiChu
+                    Id = c.Id,
+                    HocSinhId = c.HocSinhId,
+                    NgayDo = c.NgayDo,
+                    CanNang = c.CanNang,
+                    ChieuCao = c.ChieuCao,
+                    VongDau = c.VongDau,
+                    VongNguc = c.VongNguc,
+                    GhiChu = c.GhiChu
                 }).ToListAsync(cancellationToken);
         }
     }

@@ -54,10 +54,8 @@ namespace CommunicationService.Infrastructure.DependencyInjection
                     ValidAudience = configuration["Jwt:Audience"],
 
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT signing key is not configured."))),
-                    RoleClaimType = System.Security.Claims.ClaimTypes.Role
-
-
-
+                    RoleClaimType = System.Security.Claims.ClaimTypes.Role,
+                    NameClaimType = System.Security.Claims.ClaimTypes.Name
                 };
                 options.Events = new JwtBearerEvents
                 {
