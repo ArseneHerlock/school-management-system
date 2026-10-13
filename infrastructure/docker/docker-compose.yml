@@ -20,9 +20,6 @@ services:
       - school-network
 
   attendance-service:
-    build:
-      context: ./SchoolManagementSystem/Services/AttendanceService
-      dockerfile: AttendanceService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-attendance:latest
     pull_policy: build
     container_name: school-attendance
@@ -292,9 +289,6 @@ services:
       - school-network
 
   activity-service:
-    build:
-      context: ./SchoolManagementSystem
-      dockerfile: Services/ActivityService/ActivityService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-activity:latest
     container_name: school-activity
     restart: unless-stopped
@@ -317,9 +311,6 @@ services:
       - school-network
 
   development-service:
-    build:
-      context: ./SchoolManagementSystem
-      dockerfile: Services/DevelopmentService/DevelopmentService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-development:latest
     container_name: school-development
     restart: unless-stopped
@@ -342,9 +333,6 @@ services:
       - school-network
 
   api-gateway:
-    build:
-      context: ./SchoolManagementSystem
-      dockerfile: Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/Dockerfile
     image: ghcr.io/arseneherlock/school-gateway:latest
     container_name: school-gateway
     restart: unless-stopped

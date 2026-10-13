@@ -60,22 +60,19 @@ builder.Services.AddHostedService<EventConsumer>();
 
 var app = builder.Build();
 
-// Idempotent table initialization for shared database
+// Apply EF Core migrations on startup
 using (var scope = app.Services.CreateScope())
 {
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
     try
     {
         var db = scope.ServiceProvider.GetRequiredService<ActivityDbContext>();
-        var script = db.Database.GenerateCreateScript();
-        script = Regex.Replace(script, @"CREATE TABLE (?!IF NOT EXISTS)", "CREATE TABLE IF NOT EXISTS ", RegexOptions.IgnoreCase);
-        script = Regex.Replace(script, @"CREATE (UNIQUE )?INDEX (?!IF NOT EXISTS)", "CREATE $1INDEX IF NOT EXISTS ", RegexOptions.IgnoreCase);
-        await db.Database.ExecuteSqlRawAsync(script);
-        logger.LogInformation("ActivityService tables verified/created successfully.");
+        await db.Database.MigrateAsync();
+        logger.LogInformation("ActivityService migrations applied successfully.");
     }
     catch (Exception ex)
     {
-        logger.LogWarning(ex, "Could not run automatic table script for ActivityService. Continuing startup.");
+        logger.LogWarning(ex, "Could not apply migrations for ActivityService on startup. Continuing startup.");
     }
 }
 
