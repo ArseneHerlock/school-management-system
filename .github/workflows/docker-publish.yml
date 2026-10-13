@@ -174,3 +174,11 @@ jobs:
             -p:ContainerRegistry=ghcr.io \
             -p:ContainerRepository=${{ github.repository_owner }}/school-development \
             -p:ContainerImageTag=latest
+
+      - name: Build and Push Gateway
+        run: |
+          dotnet publish backend/SchoolManagementSystem/Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj \
+            -c Release -r linux-x64 /t:PublishContainer \
+            -p:ContainerRegistry=ghcr.io \
+            -p:ContainerRepository=${{ github.repository_owner }}/school-gateway \
+            -p:ContainerImageTag=latest
