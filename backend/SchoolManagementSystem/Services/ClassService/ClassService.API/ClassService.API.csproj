@@ -29,6 +29,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ClassService.Application\ClassService.Application.csproj" />
     <ProjectReference Include="..\ClassService.Infrastructure\ClassService.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Shared\BuildingBlocks\SchoolManagementSystem.BuildingBlocks\SchoolManagementSystem.BuildingBlocks.csproj" />
   </ItemGroup>
 
 </Project>

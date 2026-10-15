@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SchoolManagementSystem.BuildingBlocks.Caching;
 using SchoolManagementSystem.Messaging;
 using StaffService.Application.DTOs.Position;
 using StaffService.Application.Interfaces;
@@ -19,19 +20,26 @@ namespace StaffService.API.Controllers
     {
         private readonly IPositionRepository _positionRepository;
         private readonly IRabbitMqEventPublisher _publisher;
+        private readonly IRedisCacheService _cache;
 
         public PositionController(
             IPositionRepository positionRepository,
-            IRabbitMqEventPublisher publisher)
+            IRabbitMqEventPublisher publisher,
+            IRedisCacheService cache)
         {
             _positionRepository = positionRepository;
             _publisher = publisher;
+            _cache = cache;
         }
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Position>>> GetAll(CancellationToken ct = default)
         {
-            var positions = await _positionRepository.GetAllAsync(ct);
+            var positions = await _cache.GetOrCreateAsync(
+                "sms:reference:position:list",
+                async token => await _positionRepository.GetAllAsync(token),
+                TimeSpan.FromMinutes(30),
+                ct);
 
             return Ok(positions);
         }
@@ -39,7 +47,11 @@ namespace StaffService.API.Controllers
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<Position>> GetById(Guid id, CancellationToken ct = default)
         {
-            var position = await _positionRepository.GetByIdAsync(id, ct);
+            var position = await _cache.GetOrCreateAsync(
+                $"sms:reference:position:detail:{id}",
+                async token => await _positionRepository.GetByIdAsync(id, token),
+                TimeSpan.FromMinutes(30),
+                ct);
 
             if (position == null)
                 return NotFound();
@@ -78,6 +90,8 @@ namespace StaffService.API.Controllers
                 positionName = position.PositionName,
                 isActive = position.IsActive
             }, ct);
+
+            await _cache.RemoveAsync("sms:reference:position:list", ct);
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -118,6 +132,9 @@ namespace StaffService.API.Controllers
                 isActive = position.IsActive
             }, ct);
 
+            await _cache.RemoveAsync("sms:reference:position:list", ct);
+            await _cache.RemoveAsync($"sms:reference:position:detail:{id}", ct);
+
             return NoContent();
         }
 
@@ -137,6 +154,9 @@ namespace StaffService.API.Controllers
                 positionId = id,
                 positionCode = position.PositionCode
             }, ct);
+
+            await _cache.RemoveAsync("sms:reference:position:list", ct);
+            await _cache.RemoveAsync($"sms:reference:position:detail:{id}", ct);
 
             return NoContent();
         }

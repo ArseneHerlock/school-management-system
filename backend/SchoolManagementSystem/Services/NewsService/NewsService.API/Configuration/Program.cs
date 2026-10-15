@@ -12,12 +12,14 @@ using NewsService.Application.Interfaces;
 using NewsService.Infrastructure;
 using NewsService.Infrastructure.Messaging;
 using NewsService.Infrastructure.Persistence;
+using SchoolManagementSystem.BuildingBlocks.Caching;
 using ServiceStatus;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddRedisCache(builder.Configuration);
 
 builder.Services.AddSignalR(options =>
 {

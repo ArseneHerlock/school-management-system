@@ -26,5 +26,6 @@
   <ItemGroup>
     <ProjectReference Include="..\NewsService.Application\NewsService.Application.csproj" />
     <ProjectReference Include="..\NewsService.Infrastructure\NewsService.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Shared\BuildingBlocks\SchoolManagementSystem.BuildingBlocks\SchoolManagementSystem.BuildingBlocks.csproj" />
   </ItemGroup>
 </Project>

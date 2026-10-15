@@ -1,5 +1,6 @@
-﻿using ClassService.Application.Interfaces;
+using ClassService.Application.Interfaces;
 using MediatR;
+using SchoolManagementSystem.BuildingBlocks.Caching;
 
 namespace ClassService.Application.Commands
 {
@@ -16,7 +17,13 @@ namespace ClassService.Application.Commands
     public class UpdateLopCommandHandler : IRequestHandler<UpdateLopCommand, bool>
     {
         private readonly IClassDbContext _context;
-        public UpdateLopCommandHandler(IClassDbContext context) => _context = context;
+        private readonly IRedisCacheService _cache;
+
+        public UpdateLopCommandHandler(IClassDbContext context, IRedisCacheService cache)
+        {
+            _context = context;
+            _cache = cache;
+        }
 
         public async Task<bool> Handle(UpdateLopCommand request, CancellationToken cancellationToken)
         {
@@ -28,6 +35,10 @@ namespace ClassService.Application.Commands
             lop.GiaoVienChuNhiemId = request.GiaoVienChuNhiemId;
             lop.KhoiId = request.KhoiId;
             await _context.SaveChangesAsync(cancellationToken);
+
+            await _cache.RemoveAsync("sms:class:list", cancellationToken);
+            await _cache.RemoveAsync($"sms:class:detail:{request.Id}", cancellationToken);
+
             return true;
         }
     }

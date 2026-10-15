@@ -1,7 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\ClassService.Domain\ClassService.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Shared\BuildingBlocks\SchoolManagementSystem.BuildingBlocks\SchoolManagementSystem.BuildingBlocks.csproj" />
   </ItemGroup>
 
   <ItemGroup>

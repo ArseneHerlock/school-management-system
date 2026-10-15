@@ -2,6 +2,7 @@ using MediatR;
 using NewsService.Application.Interfaces;
 using NewsService.Domain.Enums;
 using NewsService.Domain.Interfaces.Repositories;
+using SchoolManagementSystem.BuildingBlocks.Caching;
 
 namespace NewsService.Application.Features.News.Commands.DeleteNews;
 
@@ -11,17 +12,20 @@ public sealed class DeleteNewsCommandHandler : IRequestHandler<DeleteNewsCommand
     private readonly IUnitOfWork _unitOfWork;
     private readonly INewsRealtimeNotifier _realtimeNotifier;
     private readonly INewsEventPublisher _eventPublisher;
+    private readonly IRedisCacheService _cache;
 
     public DeleteNewsCommandHandler(
         ITinTucRepository repository,
         IUnitOfWork unitOfWork,
         INewsRealtimeNotifier realtimeNotifier,
-        INewsEventPublisher eventPublisher)
+        INewsEventPublisher eventPublisher,
+        IRedisCacheService cache)
     {
         _repository = repository;
         _unitOfWork = unitOfWork;
         _realtimeNotifier = realtimeNotifier;
         _eventPublisher = eventPublisher;
+        _cache = cache;
     }
 
     public async Task<bool> Handle(DeleteNewsCommand request, CancellationToken cancellationToken)
@@ -36,6 +40,9 @@ public sealed class DeleteNewsCommandHandler : IRequestHandler<DeleteNewsCommand
 
         tinTuc.Xoa();
         await _unitOfWork.LuuAsync(cancellationToken);
+
+        await _cache.RemoveByPrefixAsync("sms:news:list:", cancellationToken);
+        await _cache.RemoveAsync($"sms:news:detail:{request.Id}", cancellationToken);
 
         _eventPublisher.Publish(new NewsEvent(
             request.Id,

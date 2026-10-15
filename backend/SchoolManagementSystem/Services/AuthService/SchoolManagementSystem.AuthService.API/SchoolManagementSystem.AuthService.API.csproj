@@ -38,6 +38,7 @@
   <ItemGroup>
     <ProjectReference Include="..\SchoolManagementSystem.AuthService.Application\SchoolManagementSystem.AuthService.Application.csproj" />
     <ProjectReference Include="..\SchoolManagementSystem.AuthService.Infrastructure\SchoolManagementSystem.AuthService.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Shared\BuildingBlocks\SchoolManagementSystem.BuildingBlocks\SchoolManagementSystem.BuildingBlocks.csproj" />
   </ItemGroup>
 
 </Project>

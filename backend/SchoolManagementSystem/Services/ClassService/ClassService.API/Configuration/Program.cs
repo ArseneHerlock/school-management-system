@@ -1,5 +1,6 @@
 using ServiceStatus;
 using SchoolManagementSystem.Messaging;
+using SchoolManagementSystem.BuildingBlocks.Caching;
 using System.Security.Claims;
 using System.Text;
 using ClassService.Application.Commands;
@@ -10,6 +11,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Redis Cache
+builder.Services.AddRedisCache(builder.Configuration);
 
 // DbContext
 builder.Services.AddDbContext<ClassDbContext>(options =>

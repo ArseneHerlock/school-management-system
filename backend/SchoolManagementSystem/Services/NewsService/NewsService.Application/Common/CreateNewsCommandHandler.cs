@@ -5,6 +5,7 @@ using NewsService.Application.Interfaces;
 using NewsService.Domain.Entities;
 using NewsService.Domain.Enums;
 using NewsService.Domain.Interfaces.Repositories;
+using SchoolManagementSystem.BuildingBlocks.Caching;
 
 namespace NewsService.Application.Features.News.Commands.CreateNews;
 
@@ -15,19 +16,22 @@ public sealed class CreateNewsCommandHandler : IRequestHandler<CreateNewsCommand
     private readonly IMapper _mapper;
     private readonly INewsRealtimeNotifier _realtimeNotifier;
     private readonly INewsEventPublisher _eventPublisher;
+    private readonly IRedisCacheService _cache;
 
     public CreateNewsCommandHandler(
         ITinTucRepository repository,
         IUnitOfWork unitOfWork,
         IMapper mapper,
         INewsRealtimeNotifier realtimeNotifier,
-        INewsEventPublisher eventPublisher)
+        INewsEventPublisher eventPublisher,
+        IRedisCacheService cache)
     {
         _repository = repository;
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _realtimeNotifier = realtimeNotifier;
         _eventPublisher = eventPublisher;
+        _cache = cache;
     }
 
     public async Task<TinTucDto> Handle(CreateNewsCommand request, CancellationToken cancellationToken)
@@ -41,6 +45,8 @@ public sealed class CreateNewsCommandHandler : IRequestHandler<CreateNewsCommand
 
         await _repository.ThemAsync(tinTuc, cancellationToken);
         await _unitOfWork.LuuAsync(cancellationToken);
+
+        await _cache.RemoveByPrefixAsync("sms:news:list:", cancellationToken);
 
         var result = _mapper.Map<TinTucDto>(tinTuc);
 

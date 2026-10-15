@@ -3,6 +3,7 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using SchoolManagementSystem.BuildingBlocks.Caching;
 using SchoolManagementSystem.Messaging;
 using ServiceStatus;
 using StaffService.API.Middleware;
@@ -53,6 +54,9 @@ builder.Services.AddCors(options =>
 // Application & Infrastructure
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+
+// Redis Cache
+builder.Services.AddRedisCache(builder.Configuration);
 
 // RabbitMQ Event Publisher
 builder.Services.AddSingleton<IRabbitMqEventPublisher, RabbitMqEventPublisher>();

@@ -7,9 +7,13 @@ using Microsoft.IdentityModel.Tokens;
 using SchoolManagementSystem.AuthService.Infrastructure;
 using SchoolManagementSystem.AuthService.Infrastructure.Identity;
 using SchoolManagementSystem.AuthService.Infrastructure.Persistence;
+using SchoolManagementSystem.BuildingBlocks.Caching;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Register Redis Cache
+builder.Services.AddRedisCache(builder.Configuration);
 
 // Connect to Database
 var connectionString = builder.Configuration.GetConnectionString("AuthDb")

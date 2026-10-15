@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using SchoolManagementSystem.AuthService.Application.DTOs;
 using SchoolManagementSystem.AuthService.Application.Interfaces;
 using SchoolManagementSystem.AuthService.Domain.Enums;
+using SchoolManagementSystem.BuildingBlocks.Caching;
 using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
@@ -18,20 +19,30 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IConfiguration _configuration;
-        public AuthManager(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, IConfiguration configuration)
+        private readonly IRedisCacheService _cache;
+
+        public AuthManager(
+            UserManager<ApplicationUser> userManager,
+            RoleManager<IdentityRole> roleManager,
+            IConfiguration configuration,
+            IRedisCacheService cache)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _configuration = configuration;
+            _cache = cache;
         }
 
         public async Task<IReadOnlyList<UserSummaryDto>> GetUsersAsync()
         {
-            var users = await _userManager.Users.OrderBy(x => x.UserName).ToListAsync();
-            var result = new List<UserSummaryDto>(users.Count);
-            foreach (var user in users)
-                result.Add(new UserSummaryDto(user.Id, user.UserName ?? string.Empty, user.Email, user.Status.ToString(), user.MustChangePassword, (await _userManager.GetRolesAsync(user)).ToList()));
-            return result;
+            return await _cache.GetOrCreateAsync("sms:auth:users:list", async ct =>
+            {
+                var users = await _userManager.Users.OrderBy(x => x.UserName).ToListAsync();
+                var result = new List<UserSummaryDto>(users.Count);
+                foreach (var user in users)
+                    result.Add(new UserSummaryDto(user.Id, user.UserName ?? string.Empty, user.Email, user.Status.ToString(), user.MustChangePassword, (await _userManager.GetRolesAsync(user)).ToList()));
+                return (IReadOnlyList<UserSummaryDto>)result;
+            }, TimeSpan.FromMinutes(5));
         }
 
         public async Task<LoginResponse?> LoginAsync(LoginRequest request)
@@ -218,6 +229,8 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
                     $"Failed to assign role: {errors}");
             }
 
+            await _cache.RemoveAsync("sms:auth:users:list");
+
             return new CreateUserResponse
             {
                 UserId = user.Id,
@@ -253,6 +266,12 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
 
             var addRole = await _userManager.AddToRoleAsync(user, role);
 
+            if (addRole.Succeeded)
+            {
+                await _cache.RemoveAsync($"sms:auth:user:{userId}");
+                await _cache.RemoveAsync("sms:auth:users:list");
+            }
+
             return addRole.Succeeded;
         }
 
@@ -267,6 +286,13 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
             }
             user.Status = accountStatus;
             var result = await _userManager.UpdateAsync(user);
+
+            if (result.Succeeded)
+            {
+                await _cache.RemoveAsync($"sms:auth:user:{userId}");
+                await _cache.RemoveAsync("sms:auth:users:list");
+            }
+
             return result.Succeeded;
         }
 
@@ -289,6 +315,10 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
 
             var updateResult = await _userManager.UpdateAsync(user);
 
+            if (updateResult.Succeeded)
+            {
+                await _cache.RemoveAsync($"sms:auth:user:{userId}");
+            }
 
             return updateResult.Succeeded;
         }
@@ -316,6 +346,11 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
             user.MustChangePassword = true;
 
             var updateResult = await _userManager.UpdateAsync(user);
+
+            if (updateResult.Succeeded)
+            {
+                await _cache.RemoveAsync($"sms:auth:user:{user.Id}");
+            }
 
             return updateResult.Succeeded;
         }
@@ -429,29 +464,36 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
 
             await _userManager.UpdateSecurityStampAsync(user);
 
+            await _cache.RemoveAsync($"sms:auth:user:{userid}");
+            await _cache.RemoveAsync("sms:auth:users:list");
+
             return true;
         }
 
         public async Task<UserDto?> GetUserByIdAsync(string userId)
         {
-            var user = await _userManager.FindByIdAsync(userId)
-                ?? await _userManager.FindByNameAsync(userId)
-                ?? await _userManager.FindByEmailAsync(userId);
-
-            if (user is null)
-                return null;
-
-            var roles = await _userManager.GetRolesAsync(user);
-
-            return new UserDto
+            var cacheKey = $"sms:auth:user:{userId}";
+            return await _cache.GetOrCreateAsync(cacheKey, async ct =>
             {
-                Id = user.Id,
-                UserName = user.UserName ?? string.Empty,
-                Email = user.Email,
-                Status = user.Status.ToString(),
-                MustChangePassword = user.MustChangePassword,
-                Roles = roles.ToList()
-            };
+                var user = await _userManager.FindByIdAsync(userId)
+                    ?? await _userManager.FindByNameAsync(userId)
+                    ?? await _userManager.FindByEmailAsync(userId);
+
+                if (user is null)
+                    return null!;
+
+                var roles = await _userManager.GetRolesAsync(user);
+
+                return new UserDto
+                {
+                    Id = user.Id,
+                    UserName = user.UserName ?? string.Empty,
+                    Email = user.Email,
+                    Status = user.Status.ToString(),
+                    MustChangePassword = user.MustChangePassword,
+                    Roles = roles.ToList()
+                };
+            }, TimeSpan.FromMinutes(10));
         }
 
         public async Task<bool> DeactivateUserAsync(string userId)
@@ -461,6 +503,13 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
 
             user.Status = AccountStatus.InActive;
             var result = await _userManager.UpdateAsync(user);
+
+            if (result.Succeeded)
+            {
+                await _cache.RemoveAsync($"sms:auth:user:{userId}");
+                await _cache.RemoveAsync("sms:auth:users:list");
+            }
+
             return result.Succeeded;
         }
 
@@ -470,6 +519,13 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
             if (user is null) return false;
 
             var result = await _userManager.DeleteAsync(user);
+
+            if (result.Succeeded)
+            {
+                await _cache.RemoveAsync($"sms:auth:user:{userId}");
+                await _cache.RemoveAsync("sms:auth:users:list");
+            }
+
             return result.Succeeded;
         }
     }
