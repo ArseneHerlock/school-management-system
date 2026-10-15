@@ -5,10 +5,12 @@ using Microsoft.IdentityModel.Tokens;
 using SchoolManagementSystem.AuthService.Application.DTOs;
 using SchoolManagementSystem.AuthService.Application.Interfaces;
 using SchoolManagementSystem.AuthService.Domain.Enums;
+using SchoolManagementSystem.AuthService.Infrastructure.Persistence;
 using SchoolManagementSystem.BuildingBlocks.Caching;
 using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
 using System.Security.Claims;
 using System.Text;
 
@@ -20,29 +22,60 @@ namespace SchoolManagementSystem.AuthService.Infrastructure.Identity
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IConfiguration _configuration;
         private readonly IRedisCacheService _cache;
+        private readonly AuthDbContext _dbContext;
 
         public AuthManager(
             UserManager<ApplicationUser> userManager,
             RoleManager<IdentityRole> roleManager,
             IConfiguration configuration,
-            IRedisCacheService cache)
+            IRedisCacheService cache,
+            AuthDbContext dbContext)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _configuration = configuration;
             _cache = cache;
+            _dbContext = dbContext;
         }
 
         public async Task<IReadOnlyList<UserSummaryDto>> GetUsersAsync()
         {
             return await _cache.GetOrCreateAsync("sms:auth:users:list", async ct =>
             {
-                var users = await _userManager.Users.OrderBy(x => x.UserName).ToListAsync();
+                var users = await _dbContext.Users
+                    .AsNoTracking()
+                    .OrderBy(x => x.UserName)
+                    .ToListAsync(ct);
+
+                var userRoles = await (
+                    from ur in _dbContext.UserRoles.AsNoTracking()
+                    join r in _dbContext.Roles.AsNoTracking() on ur.RoleId equals r.Id
+                    select new { ur.UserId, RoleName = r.Name }
+                ).ToListAsync(ct);
+
+                var rolesByUser = userRoles
+                    .Where(x => !string.IsNullOrEmpty(x.RoleName))
+                    .GroupBy(x => x.UserId)
+                    .ToDictionary(g => g.Key, g => (IReadOnlyList<string>)g.Select(x => x.RoleName!).ToList());
+
                 var result = new List<UserSummaryDto>(users.Count);
                 foreach (var user in users)
-                    result.Add(new UserSummaryDto(user.Id, user.UserName ?? string.Empty, user.Email, user.Status.ToString(), user.MustChangePassword, (await _userManager.GetRolesAsync(user)).ToList()));
+                {
+                    var roles = rolesByUser.TryGetValue(user.Id, out var rList)
+                        ? rList
+                        : Array.Empty<string>();
+
+                    result.Add(new UserSummaryDto(
+                        user.Id,
+                        user.UserName ?? string.Empty,
+                        user.Email,
+                        user.Status.ToString(),
+                        user.MustChangePassword,
+                        roles));
+                }
+
                 return (IReadOnlyList<UserSummaryDto>)result;
-            }, TimeSpan.FromMinutes(5));
+            }, TimeSpan.FromMinutes(30));
         }
 
         public async Task<LoginResponse?> LoginAsync(LoginRequest request)

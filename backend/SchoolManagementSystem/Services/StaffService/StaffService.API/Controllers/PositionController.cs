@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 namespace StaffService.API.Controllers
 {
     [Route("api/[controller]")]
+    [Route("api/positions")]
     [ApiController]
     [Authorize]
     public class PositionController : ControllerBase

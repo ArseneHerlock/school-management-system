@@ -19,9 +19,16 @@ services:
     networks:
       - school-network
 
+  redis:
+    image: redis:latest
+    container_name: school-redis
+    restart: unless-stopped
+    networks:
+      - school-network
+
   attendance-service:
     image: ghcr.io/arseneherlock/school-attendance:latest
-    pull_policy: build
+    pull_policy: if_not_present
     container_name: school-attendance
     restart: unless-stopped
     ports:
@@ -41,8 +48,11 @@ services:
       - school-network
 
   auth-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/AuthService/SchoolManagementSystem.AuthService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-auth:latest
-    pull_policy: always
+    pull_policy: if_not_present
     container_name: school-auth
     restart: unless-stopped
     ports:
@@ -50,6 +60,11 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__Redis: ${ConnectionStrings__Redis:-redis:6379}
     networks:
       - school-network
 
@@ -63,6 +78,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
     networks:
       - school-network
 
@@ -76,6 +95,11 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__Redis: ${ConnectionStrings__Redis:-redis:6379}
     networks:
       - school-network
 
@@ -89,6 +113,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
       RabbitMQ__HostName: rabbitmq
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
@@ -110,6 +138,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
     networks:
       - school-network
 
@@ -123,6 +155,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
     networks:
       - school-network
 
@@ -136,6 +172,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
     volumes:
       - media-uploads:/app/uploads
     networks:
@@ -151,11 +191,16 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
       RabbitMQ__HostName: rabbitmq
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
       RabbitMQ__Username: guest
       RabbitMQ__Password: guest
+      ConnectionStrings__Redis: ${ConnectionStrings__Redis:-redis:6379}
     volumes:
       - news-uploads:/app/uploads
     depends_on:
@@ -175,6 +220,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
     networks:
       - school-network
 
@@ -188,6 +237,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
     networks:
       - school-network
 
@@ -201,6 +254,11 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__Redis: ${ConnectionStrings__Redis:-redis:6379}
     networks:
       - school-network
 
@@ -214,6 +272,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
       GrpcSettings__ParentServiceUrl: http://parent-service:8081
     networks:
       - school-network
@@ -228,6 +290,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
       RabbitMQ__Username: guest
@@ -249,6 +315,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      Kestrel__Endpoints__Http__Url: http://0.0.0.0:8080
+      Kestrel__Endpoints__Http__Protocols: Http1
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
+      Kestrel__Endpoints__Grpc__Protocols: Http2
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
       RabbitMQ__Username: guest
@@ -289,6 +359,9 @@ services:
       - school-network
 
   activity-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/ActivityService/ActivityService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-activity:latest
     container_name: school-activity
     restart: unless-stopped
@@ -311,6 +384,9 @@ services:
       - school-network
 
   development-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/DevelopmentService/DevelopmentService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-development:latest
     container_name: school-development
     restart: unless-stopped
@@ -333,6 +409,9 @@ services:
       - school-network
 
   api-gateway:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/Dockerfile
     image: ghcr.io/arseneherlock/school-gateway:latest
     container_name: school-gateway
     restart: unless-stopped

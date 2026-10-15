@@ -11,6 +11,8 @@ namespace ClassService.API.Controllers
     [ApiController]
     [Authorize]
     [Route("api/[controller]")]
+    [Route("api/classes")]
+    [Route("api/lops")]
     public class LopController : ControllerBase
     {
         private readonly IMediator _mediator;
