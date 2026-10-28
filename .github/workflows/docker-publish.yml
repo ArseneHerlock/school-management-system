@@ -92,4 +92,4 @@ jobs:
             -c Release -r linux-x64 /t:PublishContainer \
             -p:ContainerRegistry=ghcr.io \
             -p:ContainerRepository=${{ env.REPO_OWNER }}/${{ matrix.service.name }} \
-            -p:ContainerImageTags="latest;sha-${{ github.sha }}"
+            -p:ContainerImageTag=latest
