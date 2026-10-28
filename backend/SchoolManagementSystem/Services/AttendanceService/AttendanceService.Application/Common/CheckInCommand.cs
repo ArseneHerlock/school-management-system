@@ -5,6 +5,7 @@ using AttendanceService.Domain.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using AttendanceService.Application.Interfaces;
+using AttendanceService.Application.Common;
 
 namespace AttendanceService.Application.Commands
 {

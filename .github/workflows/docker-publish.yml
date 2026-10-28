@@ -1,9 +1,12 @@
-name: Docker Publish
+﻿name: Docker Publish
 
 on:
   push:
     branches:
       - develop
+    paths:
+      - "backend/**"
+      - ".github/workflows/docker-publish.yml"
   workflow_dispatch:
 
 permissions:
@@ -11,19 +14,65 @@ permissions:
   packages: write
 
 jobs:
-  docker:
-    name: Build and Push Docker Images
+  build-and-push:
+    name: Build & Push ${{ matrix.service.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # Không làm dừng các service khác nếu 1 service bị lỗi
+      matrix:
+        service:
+          - name: school-attendance
+            path: backend/SchoolManagementSystem/Services/AttendanceService/AttendanceService.API/AttendanceService.API.csproj
+          - name: school-auth
+            path: backend/SchoolManagementSystem/Services/AuthService/SchoolManagementSystem.AuthService.API/SchoolManagementSystem.AuthService.API.csproj
+          - name: school-billing
+            path: backend/SchoolManagementSystem/Services/BillingService/BillingService.API/BillingService.API.csproj
+          - name: school-class
+            path: backend/SchoolManagementSystem/Services/ClassService/ClassService.API/ClassService.API.csproj
+          - name: school-communication
+            path: backend/SchoolManagementSystem/Services/CommunicationService/CommunicationService.API/CommunicationService.API.csproj
+          - name: school-grade
+            path: backend/SchoolManagementSystem/Services/GradeService/GradeService.API/GradeService.API.csproj
+          - name: school-health
+            path: backend/SchoolManagementSystem/Services/HealthService/HealthService.API/HealthService.API.csproj
+          - name: school-media
+            path: backend/SchoolManagementSystem/Services/MediaService/MediaService.API/MediaService.API.csproj
+          - name: school-news
+            path: backend/SchoolManagementSystem/Services/NewsService/NewsService.API/NewsService.API.csproj
+          - name: school-parent
+            path: backend/SchoolManagementSystem/Services/ParentService/ParentService.API/ParentService.API.csproj
+          - name: school-schedule
+            path: backend/SchoolManagementSystem/Services/ScheduleService/API/ScheduleService.API.csproj
+          - name: school-staff
+            path: backend/SchoolManagementSystem/Services/StaffService/StaffService.API/StaffService.API.csproj
+          - name: school-student
+            path: backend/SchoolManagementSystem/Services/StudentService/StudentService.API/StudentService.API.csproj
+          - name: school-leave
+            path: backend/SchoolManagementSystem/Services/LeaveService/LeaveService.API/LeaveService.API.csproj
+          - name: school-assessment
+            path: backend/SchoolManagementSystem/Services/AssessmentService/AssessmentService.API/AssessmentService.API.csproj
+          - name: school-learning
+            path: backend/SchoolManagementSystem/Services/LearningService/LearningService.API/LearningService.API.csproj
+          - name: school-activity
+            path: backend/SchoolManagementSystem/Services/ActivityService/ActivityService.API/ActivityService.API.csproj
+          - name: school-development
+            path: backend/SchoolManagementSystem/Services/DevelopmentService/DevelopmentService.API/DevelopmentService.API.csproj
+          - name: school-gateway
+            path: backend/SchoolManagementSystem/Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj
 
     steps:
-      - name: Checkout
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup .NET
+      # Cài đặt đồng thời cả .NET 8 và .NET 10 cho toàn bộ các service
+      - name: Setup .NET SDKs
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "10.0.x"
+          dotnet-version: |
+            8.0.x
+            10.0.x
 
+      # Đăng nhập GHCR
       - name: Login to GHCR
         uses: docker/login-action@v3
         with:
@@ -31,154 +80,16 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and Push Attendance
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/AttendanceService/AttendanceService.API/AttendanceService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-attendance \
-            -p:ContainerImageTag=latest
+      # Chuyển repository_owner thành chữ thường để tránh lỗi GHCR 400 Bad Request
+      - name: Set lowercase repository owner
+        id: repo_owner
+        run: echo "REPO_OWNER=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
-      - name: Build and Push Auth
+      # Build và Push Container song song
+      - name: Build and Push ${{ matrix.service.name }}
         run: |
-          dotnet publish backend/SchoolManagementSystem/Services/AuthService/SchoolManagementSystem.AuthService.API/SchoolManagementSystem.AuthService.API.csproj \
+          dotnet publish ${{ matrix.service.path }} \
             -c Release -r linux-x64 /t:PublishContainer \
             -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-auth \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Billing
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/BillingService/BillingService.API/BillingService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-billing \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Class
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/ClassService/ClassService.API/ClassService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-class \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Communication
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/CommunicationService/CommunicationService.API/CommunicationService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-communication \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Grade
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/GradeService/GradeService.API/GradeService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-grade \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Health
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/HealthService/HealthService.API/HealthService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-health \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Media
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/MediaService/MediaService.API/MediaService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-media \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push News
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/NewsService/NewsService.API/NewsService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-news \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Parent
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/ParentService/ParentService.API/ParentService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-parent \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Schedule
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/ScheduleService/API/ScheduleService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-schedule \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Staff
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/StaffService/StaffService.API/StaffService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-staff \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Student
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/StudentService/StudentService.API/StudentService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-student \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Leave
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/LeaveService/LeaveService.API/LeaveService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-leave \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Assessment
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/AssessmentService/AssessmentService.API/AssessmentService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-assessment \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Learning
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/LearningService/LearningService.API/LearningService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-learning \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Activity
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/ActivityService/ActivityService.API/ActivityService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-activity \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Development
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Services/DevelopmentService/DevelopmentService.API/DevelopmentService.API.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-development \
-            -p:ContainerImageTag=latest
-
-      - name: Build and Push Gateway
-        run: |
-          dotnet publish backend/SchoolManagementSystem/Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/SchoolManagementSystem.ApiGateway.csproj \
-            -c Release -r linux-x64 /t:PublishContainer \
-            -p:ContainerRegistry=ghcr.io \
-            -p:ContainerRepository=${{ github.repository_owner }}/school-gateway \
-            -p:ContainerImageTag=latest
+            -p:ContainerRepository=${{ env.REPO_OWNER }}/${{ matrix.service.name }} \
+            -p:ContainerImageTags="latest;sha-${{ github.sha }}"

@@ -36,6 +36,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: ${NEON_CONNECTION_STRING}
       RabbitMQ__HostName: rabbitmq
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
@@ -49,7 +50,7 @@ services:
 
   auth-service:
     build:
-      context: ./SchoolManagementSystem
+      context: ../../backend/SchoolManagementSystem
       dockerfile: Services/AuthService/SchoolManagementSystem.AuthService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-auth:latest
     pull_policy: if_not_present
@@ -64,6 +65,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__AuthDb: ${NEON_CONNECTION_STRING}
       ConnectionStrings__Redis: ${ConnectionStrings__Redis:-redis:6379}
     networks:
       - school-network
@@ -82,6 +84,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__BillingDatabase: ${NEON_CONNECTION_STRING}
     networks:
       - school-network
 
@@ -99,6 +102,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__DefaultConnection: ${NEON_CONNECTION_STRING}
       ConnectionStrings__Redis: ${ConnectionStrings__Redis:-redis:6379}
     networks:
       - school-network
@@ -117,6 +121,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__CommunicationDatabase: ${NEON_CONNECTION_STRING}
       RabbitMQ__HostName: rabbitmq
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
@@ -142,6 +147,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__DefaultConnection: ${NEON_CONNECTION_STRING}
     networks:
       - school-network
 
@@ -159,6 +165,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__DefaultConnection: ${NEON_CONNECTION_STRING}
     networks:
       - school-network
 
@@ -176,6 +183,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__MediaDb: ${NEON_CONNECTION_STRING}
     volumes:
       - media-uploads:/app/uploads
     networks:
@@ -195,6 +203,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__NewsDb: ${NEON_CONNECTION_STRING}
       RabbitMQ__HostName: rabbitmq
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
@@ -224,6 +233,8 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__ParentDatabase: ${NEON_CONNECTION_STRING}
+      ConnectionStrings__NeonPostgreSqlUri: ${NEON_DATABASE_URL}
     networks:
       - school-network
 
@@ -241,6 +252,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__ScheduleDb: ${NEON_CONNECTION_STRING}
     networks:
       - school-network
 
@@ -258,6 +270,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__StaffDatabase: ${NEON_CONNECTION_STRING}
       ConnectionStrings__Redis: ${ConnectionStrings__Redis:-redis:6379}
     networks:
       - school-network
@@ -276,6 +289,8 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__StudentDatabase: ${NEON_CONNECTION_STRING}
+      ConnectionStrings__NeonPostgreSqlUri: ${NEON_DATABASE_URL}
       GrpcSettings__ParentServiceUrl: http://parent-service:8081
     networks:
       - school-network
@@ -294,6 +309,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__LeaveDatabase: ${NEON_CONNECTION_STRING}
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
       RabbitMQ__Username: guest
@@ -319,6 +335,7 @@ services:
       Kestrel__Endpoints__Http__Protocols: Http1
       Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:8081
       Kestrel__Endpoints__Grpc__Protocols: Http2
+      ConnectionStrings__AssessmentDatabase: ${NEON_CONNECTION_STRING}
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
       RabbitMQ__Username: guest
@@ -340,6 +357,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__LearningDatabase: ${NEON_CONNECTION_STRING}
       Grpc__ParentAddress: http://parent-service:8081
       Grpc__StudentAddress: http://student-service:8081
       RabbitMQ__Host: rabbitmq
@@ -360,7 +378,7 @@ services:
 
   activity-service:
     build:
-      context: ./SchoolManagementSystem
+      context: ../../backend/SchoolManagementSystem
       dockerfile: Services/ActivityService/ActivityService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-activity:latest
     container_name: school-activity
@@ -370,6 +388,7 @@ services:
       - "6293:8081"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Database: ${NEON_CONNECTION_STRING}
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
       RabbitMQ__Username: guest
@@ -385,7 +404,7 @@ services:
 
   development-service:
     build:
-      context: ./SchoolManagementSystem
+      context: ../../backend/SchoolManagementSystem
       dockerfile: Services/DevelopmentService/DevelopmentService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-development:latest
     container_name: school-development
@@ -395,6 +414,7 @@ services:
       - "6294:8081"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Database: ${NEON_CONNECTION_STRING}
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
       RabbitMQ__Username: guest
@@ -410,7 +430,7 @@ services:
 
   api-gateway:
     build:
-      context: ./SchoolManagementSystem
+      context: ../../backend/SchoolManagementSystem
       dockerfile: Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/Dockerfile
     image: ghcr.io/arseneherlock/school-gateway:latest
     container_name: school-gateway
