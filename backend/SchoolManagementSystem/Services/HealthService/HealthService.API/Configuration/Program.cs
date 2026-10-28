@@ -86,7 +86,21 @@ using (var scope = app.Services.CreateScope())
         {
             var db = services.GetRequiredService<HealthDbContext>();
             await db.Database.MigrateAsync();
-            logger.LogInformation("Database migration applied successfully for HealthService.");
+
+            // Tự động đảm bảo các cột chuẩn WHO tồn tại an toàn trong PostgreSQL
+            await db.Database.ExecuteSqlRawAsync(@"
+                ALTER TABLE ""ChiSoSucKhoe"" ADD COLUMN IF NOT EXISTS ""ThangTuoi"" integer NULL;
+                ALTER TABLE ""ChiSoSucKhoe"" ADD COLUMN IF NOT EXISTS ""Haz"" numeric(5,2) NULL;
+                ALTER TABLE ""ChiSoSucKhoe"" ADD COLUMN IF NOT EXISTS ""Waz"" numeric(5,2) NULL;
+                ALTER TABLE ""ChiSoSucKhoe"" ADD COLUMN IF NOT EXISTS ""Whz"" numeric(5,2) NULL;
+                ALTER TABLE ""ChiSoSucKhoe"" ADD COLUMN IF NOT EXISTS ""KetLuanHaz"" text NULL;
+                ALTER TABLE ""ChiSoSucKhoe"" ADD COLUMN IF NOT EXISTS ""KetLuanWaz"" text NULL;
+                ALTER TABLE ""ChiSoSucKhoe"" ADD COLUMN IF NOT EXISTS ""KetLuanWhz"" text NULL;
+                ALTER TABLE ""ChiSoSucKhoe"" ADD COLUMN IF NOT EXISTS ""KetLuanTongThe"" text NULL;
+                ALTER TABLE ""ChiSoSucKhoe"" ADD COLUMN IF NOT EXISTS ""TrangThaiTheTrang"" text NULL;
+            ");
+
+            logger.LogInformation("Database migration & WHO columns applied successfully for HealthService.");
         }
         catch (Exception ex)
         {

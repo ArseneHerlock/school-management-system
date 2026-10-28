@@ -1,3 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using HealthService.Application.Commands;
 using HealthService.Application.DTOs;
 using HealthService.Application.Interfaces;
 using MediatR;
@@ -5,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HealthService.Application.Queries
 {
-    /// <summary>Lấy chỉ số sức khỏe của nhiều học sinh trong cùng ngày (view cả lớp)</summary>
+    /// <summary>Lấy chỉ số sức khỏe của nhiều học sinh trong cùng ngày (view cả lớp) kèm chuẩn WHO</summary>
     public class GetChiSoTheoCaLopQuery : IRequest<List<ChiSoSucKhoeDto>>
     {
         public List<Guid> HocSinhIds { get; set; } = new();
@@ -20,20 +26,12 @@ namespace HealthService.Application.Queries
         public async Task<List<ChiSoSucKhoeDto>> Handle(GetChiSoTheoCaLopQuery request, CancellationToken cancellationToken)
         {
             var ngay = DateTime.SpecifyKind(request.NgayDo.Date, DateTimeKind.Utc);
-            return await _ctx.ChiSoSucKhoes
+            var entities = await _ctx.ChiSoSucKhoes
                 .AsNoTracking()
                 .Where(c => request.HocSinhIds.Contains(c.HocSinhId) && c.NgayDo == ngay)
-                .Select(c => new ChiSoSucKhoeDto
-                {
-                    Id = c.Id,
-                    HocSinhId = c.HocSinhId,
-                    NgayDo = c.NgayDo,
-                    CanNang = c.CanNang,
-                    ChieuCao = c.ChieuCao,
-                    VongDau = c.VongDau,
-                    VongNguc = c.VongNguc,
-                    GhiChu = c.GhiChu
-                }).ToListAsync(cancellationToken);
+                .ToListAsync(cancellationToken);
+
+            return entities.Select(c => NhapChiSoCommandHandler.ToDto(c)).ToList();
         }
     }
 }

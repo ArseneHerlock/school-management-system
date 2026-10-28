@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using HealthService.Application.Commands;
+using HealthService.Application.Common.WhoStandards;
 using HealthService.Application.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -54,15 +58,21 @@ namespace HealthService.API.Controllers
 
         /// <summary>
         /// [R] Lấy lịch sử chỉ số sức khỏe của 1 học sinh, sắp xếp từ mới nhất đến cũ nhất.
-        /// Query param: ?nam=2026 để lọc theo năm học.
+        /// Query param: ?nam=2026&ngaySinh=2022-06-15&gioiTinh=Nữ để tính toán chính xác Z-Score WHO.
         /// </summary>
         [HttpGet("lich-su/{hocSinhId:guid}")]
-        public async Task<IActionResult> LichSu(Guid hocSinhId, [FromQuery] int? nam)
+        public async Task<IActionResult> LichSu(
+            Guid hocSinhId,
+            [FromQuery] int? nam,
+            [FromQuery] DateTime? ngaySinh,
+            [FromQuery] string? gioiTinh)
         {
             var result = await _mediator.Send(new GetChiSoByHocSinhQuery
             {
                 HocSinhId = hocSinhId,
-                NamHoc    = nam
+                NamHoc    = nam,
+                NgaySinh  = ngaySinh,
+                GioiTinh  = gioiTinh
             });
             return Ok(result);
         }
@@ -79,8 +89,54 @@ namespace HealthService.API.Controllers
         }
 
         /// <summary>
-        /// [R] Tính BMI và phân loại theo chuẩn WHO cho cả lớp trong 1 ngày.
-        /// Chỉ tính được cho bé đã có đủ cân nặng + chiều cao (> 0).
+        /// [R] Lấy dữ liệu Biểu đồ Tăng trưởng WHO (HAZ, WAZ, WHZ) xuyên suốt quá trình học của trẻ.
+        /// Dành cho Phụ huynh xem con mình và Admin xem từng trẻ.
+        /// </summary>
+        [HttpGet("who/bieu-do/{hocSinhId:guid}")]
+        public async Task<IActionResult> GetBieuDoTangTruong(
+            Guid hocSinhId,
+            [FromQuery] string? tenHocSinh,
+            [FromQuery] DateTime? ngaySinh,
+            [FromQuery] string? gioiTinh)
+        {
+            var result = await _mediator.Send(new GetBieuDoTangTruongQuery
+            {
+                HocSinhId = hocSinhId,
+                TenHocSinh = tenHocSinh,
+                NgaySinh = ngaySinh,
+                GioiTinh = gioiTinh
+            });
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// [R] Thống kê tổng quan tình trạng thể trạng lớp/trường theo chuẩn WHO cho Admin và Giáo viên.
+        /// </summary>
+        [HttpPost("who/thong-ke-lop")]
+        public async Task<IActionResult> GetThongKeTheTrangLop([FromBody] GetThongKeTheTrangLopQuery query)
+        {
+            var result = await _mediator.Send(query);
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// [R] Lấy đường cong chuẩn tham chiếu WHO (0-60 tháng tuổi và 65-120 cm chiều cao).
+        /// </summary>
+        [HttpGet("who/chuan-curves")]
+        public IActionResult GetWhoStandardCurves([FromQuery] string? gioiTinh = "Nam")
+        {
+            var isMale = WhoGrowthStandardsService.IsMale(gioiTinh);
+            return Ok(new
+            {
+                GioiTinh = isMale ? "Nam" : "Nữ",
+                Haz = WhoGrowthStandardsService.GetHazReferenceCurve(isMale),
+                Waz = WhoGrowthStandardsService.GetWazReferenceCurve(isMale),
+                Whz = WhoGrowthStandardsService.GetWhzReferenceCurve(isMale)
+            });
+        }
+
+        /// <summary>
+        /// [R] Tính BMI và phân loại theo chuẩn WHO cho cả lớp trong 1 ngày (giữ lại tương thích API cũ).
         /// </summary>
         [HttpPost("bmi")]
         public async Task<IActionResult> PhanLoaiBmi([FromBody] GetBmiCaLopQuery query)
@@ -95,7 +151,7 @@ namespace HealthService.API.Controllers
 
         /// <summary>
         /// [C] Nhập hoặc cập nhật chỉ số sức khỏe cho 1 học sinh (upsert theo ngày đo).
-        /// Nếu đã có bản ghi cùng (HocSinhId + NgayDo) thì cập nhật, chưa có thì tạo mới.
+        /// Tự động tính toán Z-score và kết luận WHO tại Backend.
         /// </summary>
         [HttpPost]
         public async Task<IActionResult> NhapChiSo([FromBody] NhapChiSoCommand command)
@@ -115,15 +171,19 @@ namespace HealthService.API.Controllers
                 canNang = result.CanNang,
                 chieuCao = result.ChieuCao,
                 vongDau = result.VongDau,
-                vongNguc = result.VongNguc
+                vongNguc = result.VongNguc,
+                haz = result.Haz,
+                waz = result.Waz,
+                whz = result.Whz,
+                trangThaiTheTrang = result.TrangThaiTheTrang
             });
 
             return Ok(result);
         }
 
         /// <summary>
-        /// [C] Nhập chỉ số hàng loạt cho cả lớp trong 1 request
-        /// (tương ứng nút "Lưu chỉ số cả lớp" trên UI giáo viên).
+        /// [C] Nhập chỉ số hàng loạt cho cả lớp trong 1 request.
+        /// Giáo viên chỉ cần nhập Chiều cao & Cân nặng, Backend tính toàn bộ chỉ số còn lại.
         /// </summary>
         [HttpPost("hang-loat")]
         public async Task<IActionResult> NhapHangLoat([FromBody] NhapHangLoatCommand command)
@@ -145,7 +205,11 @@ namespace HealthService.API.Controllers
                     canNang = item.CanNang,
                     chieuCao = item.ChieuCao,
                     vongDau = item.VongDau,
-                    vongNguc = item.VongNguc
+                    vongNguc = item.VongNguc,
+                    haz = item.Haz,
+                    waz = item.Waz,
+                    whz = item.Whz,
+                    trangThaiTheTrang = item.TrangThaiTheTrang
                 });
             }
 

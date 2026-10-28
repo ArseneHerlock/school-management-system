@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AttendanceService.Domain.Entities;
@@ -21,19 +21,35 @@ namespace AttendanceService.Application.Commands
 
         public async Task<bool> Handle(CheckOutCommand request, CancellationToken cancellationToken)
         {
-            var today = request.Ngay?.Date ?? DateTime.UtcNow.Date;
+            var nowVietnam = VietnamTime.Now;
+            var today = DateTime.SpecifyKind(request.Ngay?.Date ?? nowVietnam.Date, DateTimeKind.Utc);
+            var nowVnTime = nowVietnam.TimeOfDay;
+
             var diemDanh = await _context.DiemDanhs
                 .Where(d => d.HocSinhId == request.HocSinhId && d.Ngay == today)
                 .OrderByDescending(d => d.GioDen)
                 .FirstOrDefaultAsync(cancellationToken);
 
-            if (diemDanh == null) return false;
+            if (diemDanh == null)
+            {
+                diemDanh = new DiemDanh
+                {
+                    Id = Guid.NewGuid(),
+                    HocSinhId = request.HocSinhId,
+                    Ngay = today,
+                    TrangThai = "Có mặt",
+                    GioDen = nowVnTime,
+                    GioVe = nowVnTime
+                };
+                _context.DiemDanhs.Add(diemDanh);
+            }
+            else
+            {
+                diemDanh.GioVe = nowVnTime;
+            }
 
-            diemDanh.GioVe = DateTime.UtcNow.TimeOfDay;
             await _context.SaveChangesAsync(cancellationToken);
             return true;
         }
     }
 }
-
-

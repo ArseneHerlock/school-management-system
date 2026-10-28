@@ -1,10 +1,15 @@
-﻿using HealthService.Application.DTOs;
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using HealthService.Application.DTOs;
 using MediatR;
 
 namespace HealthService.Application.Commands
 {
     /// <summary>
-    /// Nhập chỉ số hàng loạt cho cả lớp trong cùng một request (giống UI frontend "Nhập liệu cả lớp")
+    /// Nhập chỉ số hàng loạt cho cả lớp trong cùng một request.
+    /// Giáo viên chỉ cần nhập Chiều cao và Cân nặng, Backend tự động tính toán Z-Score và Kết luận WHO.
     /// </summary>
     public class NhapHangLoatCommand : IRequest<List<ChiSoSucKhoeDto>>
     {
@@ -30,8 +35,11 @@ namespace HealthService.Application.Commands
                     ChieuCao  = item.ChieuCao,
                     VongDau   = item.VongDau,
                     VongNguc  = item.VongNguc,
-                    GhiChu    = item.GhiChu
+                    GhiChu    = item.GhiChu,
+                    NgaySinh  = item.NgaySinh,
+                    GioiTinh  = item.GioiTinh
                 }, cancellationToken);
+
                 results.Add(result);
             }
             return results;

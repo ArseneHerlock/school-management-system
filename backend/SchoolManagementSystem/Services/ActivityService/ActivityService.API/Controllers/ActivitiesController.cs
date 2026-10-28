@@ -31,7 +31,7 @@ public sealed class ActivitiesController(IActivityService service, RabbitMqEvent
     }
 
     [HttpPost]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> Create([FromBody] CreateActivityRequest request, CancellationToken ct)
     {
         try
@@ -47,7 +47,7 @@ public sealed class ActivitiesController(IActivityService service, RabbitMqEvent
     }
 
     [HttpPut("{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> Update(Guid id, [FromBody] UpdateActivityRequest request, CancellationToken ct)
     {
         try
@@ -76,7 +76,7 @@ public sealed class ActivitiesController(IActivityService service, RabbitMqEvent
     }
 
     [HttpPatch("{id:guid}/active")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> SetActive(Guid id, [FromBody] bool isActive, CancellationToken ct)
     {
         var updated = await service.SetActiveAsync(id, isActive, ct);
@@ -87,7 +87,7 @@ public sealed class ActivitiesController(IActivityService service, RabbitMqEvent
     }
 
     [HttpPut("{id:guid}/criteria")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> LinkCriterion(Guid id, [FromBody] LinkCriterionRequest request, CancellationToken ct)
     {
         var linked = await service.LinkCriterionAsync(id, request, ct);
@@ -98,7 +98,7 @@ public sealed class ActivitiesController(IActivityService service, RabbitMqEvent
     }
 
     [HttpDelete("{id:guid}/criteria/{criterionId:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> UnlinkCriterion(Guid id, Guid criterionId, CancellationToken ct)
     {
         var unlinked = await service.UnlinkCriterionAsync(id, criterionId, ct);

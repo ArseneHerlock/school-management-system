@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
 using DevelopmentService.API.Grpc;
 using DevelopmentService.Application.Abstractions;
@@ -51,7 +51,7 @@ builder.Services.AddHealthChecks();
 
 // Database
 var connectionString = builder.Configuration.GetConnectionString("Database")
-    ?? "Host=ep-silent-grass-ax8p3v6b-pooler.c-4.us-east-2.aws.neon.tech;Port=5432;Database=kindergartenDB;Username=neondb_owner;Password=npg_TJUcOZ7nyg9z;SslMode=Require;TrustServerCertificate=true";
+    ?? "Host=ep-calm-rice-aoa7o3pq-pooler.c-2.ap-southeast-1.aws.neon.tech;Port=5432;Database=kindergartenDB;Username=neondb_owner;Password=npg_KEid0ysrac2l;SslMode=Require;TrustServerCertificate=true";
 
 builder.Services.AddDbContext<DevelopmentDbContext>(o => o.UseNpgsql(connectionString));
 builder.Services.AddScoped<IDevelopmentService, DevelopmentServiceImpl>();

@@ -6,6 +6,7 @@ RUN dotnet publish "Services/HealthService/HealthService.API/HealthService.API.c
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
+ENV DOTNET_ROLL_FORWARD=Major
 ENV ASPNETCORE_HTTP_PORTS=
 ENV Kestrel__Endpoints__Http__Url=http://+:8080
 ENV Kestrel__Endpoints__Grpc__Url=http://+:8081

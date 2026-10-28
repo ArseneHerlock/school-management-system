@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using AttendanceService.Domain.Entities;
@@ -31,9 +31,12 @@ namespace AttendanceService.Application.Commands
 
         public async Task<CheckInResult> Handle(CheckInCommand request, CancellationToken cancellationToken)
         {
-            var ngay = DateTime.SpecifyKind(request.Ngay?.Date ?? DateTime.UtcNow.Date, DateTimeKind.Utc);
+            var nowVietnam = VietnamTime.Now;
+            var ngay = DateTime.SpecifyKind(request.Ngay?.Date ?? nowVietnam.Date, DateTimeKind.Utc);
             var diemDanh = await _context.DiemDanhs
                 .FirstOrDefaultAsync(x => x.HocSinhId == request.HocSinhId && x.Ngay == ngay, cancellationToken);
+
+            var nowVnTime = nowVietnam.TimeOfDay;
 
             if (diemDanh is null)
             {
@@ -43,16 +46,16 @@ namespace AttendanceService.Application.Commands
                     HocSinhId = request.HocSinhId,
                     Ngay = ngay,
                     TrangThai = request.TrangThai,
-                    GioDen = DateTime.UtcNow.TimeOfDay
+                    GioDen = nowVnTime
                 };
                 _context.DiemDanhs.Add(diemDanh);
             }
             else
             {
                 // Một học sinh chỉ có một kết quả điểm danh trong một ngày.
-                // Xác nhận lại sẽ cập nhật kết quả, không tạo thêm lịch sử thao tác.
+                // Xác nhận lại sẽ cập nhật kết quả và giờ thực tế bấm nút.
                 diemDanh.TrangThai = request.TrangThai;
-                diemDanh.GioDen ??= DateTime.UtcNow.TimeOfDay;
+                diemDanh.GioDen = nowVnTime;
             }
             await _context.SaveChangesAsync(cancellationToken);
 

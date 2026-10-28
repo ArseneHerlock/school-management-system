@@ -41,7 +41,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+        options.JsonSerializerOptions.Converters.Add(new FlexibleDateOnlyJsonConverter());
+        options.JsonSerializerOptions.Converters.Add(new NullableFlexibleDateOnlyJsonConverter());
+    });
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddEndpointsApiExplorer();
@@ -85,3 +91,45 @@ app.MapGrpcService<StatusGrpcService>();
 app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "BillingService" })).AllowAnonymous();
 
 app.Run();
+
+public sealed class FlexibleDateOnlyJsonConverter : System.Text.Json.Serialization.JsonConverter<DateOnly>
+{
+    public override DateOnly Read(ref System.Text.Json.Utf8JsonReader reader, Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
+    {
+        if (reader.TokenType == System.Text.Json.JsonTokenType.String)
+        {
+            var str = reader.GetString();
+            if (string.IsNullOrWhiteSpace(str)) return DateOnly.FromDateTime(DateTime.UtcNow);
+            if (DateOnly.TryParse(str, out var d)) return d;
+            if (DateTime.TryParse(str, out var dt)) return DateOnly.FromDateTime(dt);
+        }
+        return DateOnly.FromDateTime(DateTime.UtcNow);
+    }
+
+    public override void Write(System.Text.Json.Utf8JsonWriter writer, DateOnly value, System.Text.Json.JsonSerializerOptions options)
+    {
+        writer.WriteStringValue(value.ToString("yyyy-MM-dd"));
+    }
+}
+
+public sealed class NullableFlexibleDateOnlyJsonConverter : System.Text.Json.Serialization.JsonConverter<DateOnly?>
+{
+    public override DateOnly? Read(ref System.Text.Json.Utf8JsonReader reader, Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
+    {
+        if (reader.TokenType == System.Text.Json.JsonTokenType.Null) return null;
+        if (reader.TokenType == System.Text.Json.JsonTokenType.String)
+        {
+            var str = reader.GetString();
+            if (string.IsNullOrWhiteSpace(str)) return null;
+            if (DateOnly.TryParse(str, out var d)) return d;
+            if (DateTime.TryParse(str, out var dt)) return DateOnly.FromDateTime(dt);
+        }
+        return null;
+    }
+
+    public override void Write(System.Text.Json.Utf8JsonWriter writer, DateOnly? value, System.Text.Json.JsonSerializerOptions options)
+    {
+        if (value.HasValue) writer.WriteStringValue(value.Value.ToString("yyyy-MM-dd"));
+        else writer.WriteNullValue();
+    }
+}

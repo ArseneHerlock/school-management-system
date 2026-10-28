@@ -8,7 +8,10 @@ public sealed class FeeService(IFeeRepository repository, IUnitOfWork unitOfWork
 {
     public async Task<FeeResponse> CreateAsync(CreateFeeRequest r, CancellationToken ct)
     {
-        var entity = new Fee(r.Name, r.ChargeType, r.Amount, r.Unit, r.EffectiveFrom, r.EffectiveTo, r.SchoolYear, r.Description);
+        var effectiveFrom = r.EffectiveFrom ?? DateOnly.FromDateTime(DateTime.UtcNow);
+        var unit = string.IsNullOrWhiteSpace(r.Unit) ? "tháng" : r.Unit;
+        var schoolYear = string.IsNullOrWhiteSpace(r.SchoolYear) ? $"{DateTime.UtcNow.Year}-{DateTime.UtcNow.Year + 1}" : r.SchoolYear;
+        var entity = new Fee(r.Name, r.ChargeType, r.Amount, unit, effectiveFrom, r.EffectiveTo, schoolYear, r.Description);
         await repository.AddAsync(entity, ct);
         await unitOfWork.SaveChangesAsync(ct);
         return Map(entity);
@@ -21,6 +24,15 @@ public sealed class FeeService(IFeeRepository repository, IUnitOfWork unitOfWork
     {
         var fee = await repository.GetAsync(id, ct)
             ?? throw new KeyNotFoundException($"Fee with ID '{id}' was not found.");
+        return Map(fee);
+    }
+
+    public async Task<FeeResponse> UpdateAsync(Guid id, UpdateFeeRequest r, CancellationToken ct)
+    {
+        var fee = await repository.GetAsync(id, ct)
+            ?? throw new KeyNotFoundException($"Fee with ID '{id}' was not found.");
+        fee.Update(r.Name, r.Amount, r.Unit, r.Description, r.ChargeType, r.SchoolYear);
+        await unitOfWork.SaveChangesAsync(ct);
         return Map(fee);
     }
 

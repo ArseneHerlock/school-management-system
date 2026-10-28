@@ -22,5 +22,17 @@ public sealed class Fee : Entity
         Name=name; ChargeType=chargeType; Amount=amount; Unit=unit; EffectiveFrom=from; EffectiveTo=to; SchoolYear=schoolYear; Description=description; IsActive=true;
     }
     public void UpdateAmount(decimal amount) { if(amount<0) throw new ArgumentOutOfRangeException(nameof(amount)); Amount=amount; Touch(); }
+    public void Update(string? name, decimal amount, string? unit, string? description, ChargeType? chargeType, string? schoolYear)
+    {
+        if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        if (!string.IsNullOrWhiteSpace(name)) Name = name;
+        if (!string.IsNullOrWhiteSpace(unit)) Unit = unit;
+        if (!string.IsNullOrWhiteSpace(schoolYear)) SchoolYear = schoolYear;
+        if (chargeType.HasValue) ChargeType = chargeType.Value;
+        Description = description;
+        Amount = amount;
+        Touch();
+    }
     public void Deactivate() { IsActive=false; Touch(); }
+    public void Activate() { IsActive=true; Touch(); }
 }

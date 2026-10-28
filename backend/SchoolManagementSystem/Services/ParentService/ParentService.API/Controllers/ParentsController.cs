@@ -32,7 +32,7 @@ public class ParentsController : ControllerBase
     }
 
     /// <summary>
-    /// Tra cứu thông tin chi tiết phụ huynh theo ID
+    /// Tra cứu thông tin chi tiết phụ huynh theo ID tài khoản hiện tại
     /// </summary>
     [HttpGet("me")]
     [Authorize(Roles = "PHU_HUYNH")]
@@ -43,6 +43,31 @@ public class ParentsController : ControllerBase
 
         var result = await _parentService.GetByTaiKhoanIdAsync(accountId, cancellationToken);
         return result is null ? NotFound(new { message = "Không tìm thấy hồ sơ phụ huynh cho tài khoản hiện tại." }) : Ok(result);
+    }
+
+    /// <summary>
+    /// Cập nhật thông tin phụ huynh cho tài khoản hiện tại
+    /// </summary>
+    [HttpPut("me")]
+    [Authorize(Roles = "PHU_HUYNH")]
+    public async Task<IActionResult> UpdateCurrentParent([FromBody] UpdateParentDto dto, CancellationToken cancellationToken)
+    {
+        var accountId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (string.IsNullOrWhiteSpace(accountId)) return Unauthorized();
+
+        var existing = await _parentService.GetByTaiKhoanIdAsync(accountId, cancellationToken);
+        if (existing is null) return NotFound(new { message = "Không tìm thấy hồ sơ phụ huynh cho tài khoản hiện tại." });
+
+        try
+        {
+            var result = await _parentService.UpdateAsync(existing.Id, dto, cancellationToken);
+            _events.Publish("parent.updated", new { result.Id, result.HoTen, result.SoDienThoai, result.TaiKhoanId, OccurredAt = DateTime.UtcNow });
+            return Ok(result);
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpGet("{id}")]
@@ -81,10 +106,19 @@ public class ParentsController : ControllerBase
     /// <summary>
     /// Cập nhật thông tin phụ huynh theo ID
     /// </summary>
-    [Authorize(Roles = "ADMIN")]
+    [Authorize(Roles = "ADMIN,PHU_HUYNH")]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateParentDto dto, CancellationToken cancellationToken)
     {
+        if (User.IsInRole("PHU_HUYNH") && !User.IsInRole("ADMIN"))
+        {
+            var accountId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var current = await _parentService.GetByTaiKhoanIdAsync(accountId ?? "", cancellationToken);
+            if (current == null || current.Id != id)
+            {
+                return Forbid();
+            }
+        }
         try
         {
             var result = await _parentService.UpdateAsync(id, dto, cancellationToken);

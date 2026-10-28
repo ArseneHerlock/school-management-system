@@ -101,8 +101,33 @@ public sealed class ScheduleEntry
 
     public void ReplaceTeachers(IEnumerable<(string TeacherId, string? Subject)> teachers)
     {
-        _teacherAssignments.Clear();
-        foreach (var teacher in teachers.Where(x => !string.IsNullOrWhiteSpace(x.TeacherId)).DistinctBy(x => x.TeacherId.Trim(), StringComparer.OrdinalIgnoreCase)) AssignTeacher(teacher.TeacherId, teacher.Subject);
+        var targetList = teachers
+            .Where(x => !string.IsNullOrWhiteSpace(x.TeacherId))
+            .DistinctBy(x => x.TeacherId.Trim(), StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        var toRemove = _teacherAssignments
+            .Where(a => !targetList.Any(t => string.Equals(t.TeacherId.Trim(), a.TeacherId, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+
+        foreach (var r in toRemove)
+        {
+            _teacherAssignments.Remove(r);
+        }
+
+        foreach (var t in targetList)
+        {
+            var existing = _teacherAssignments.FirstOrDefault(a => string.Equals(a.TeacherId, t.TeacherId.Trim(), StringComparison.OrdinalIgnoreCase));
+            if (existing != null)
+            {
+                existing.UpdateSubject(t.Subject);
+            }
+            else
+            {
+                _teacherAssignments.Add(ScheduleTeacherAssignment.Create(Id, t.TeacherId.Trim(), t.Subject));
+            }
+        }
+        UpdatedAt = DateTimeOffset.UtcNow;
     }
 
     private static void Validate(string title, DateOnly date, TimeOnly? start, TimeOnly? end, string? classId, bool schoolWide, string creatorId, ScheduleType type)

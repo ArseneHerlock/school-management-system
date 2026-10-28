@@ -16,4 +16,9 @@ public sealed class ScheduleTeacherAssignment
         if (string.IsNullOrWhiteSpace(teacherId)) throw new DomainException("Teacher ID is required.");
         return new ScheduleTeacherAssignment { Id = Guid.NewGuid(), ScheduleEntryId = scheduleId, TeacherId = teacherId.Trim(), Subject = string.IsNullOrWhiteSpace(subject) ? null : subject.Trim() };
     }
+
+    internal void UpdateSubject(string? subject)
+    {
+        Subject = string.IsNullOrWhiteSpace(subject) ? null : subject.Trim();
+    }
 }

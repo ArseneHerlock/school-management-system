@@ -8,7 +8,7 @@ namespace DevelopmentService.API.Controllers;
 
 [ApiController]
 [Authorize]
-[Route("api")]
+[Route("api/development")]
 public sealed class DevelopmentController(IDevelopmentService service, RabbitMqEventBus eventBus) : ControllerBase
 {
     // Domains
@@ -31,7 +31,7 @@ public sealed class DevelopmentController(IDevelopmentService service, RabbitMqE
     }
 
     [HttpPost("domains")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> CreateDomain([FromBody] CreateDomainRequest r, CancellationToken ct)
     {
         try
@@ -47,7 +47,7 @@ public sealed class DevelopmentController(IDevelopmentService service, RabbitMqE
     }
 
     [HttpPut("domains/{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> UpdateDomain(Guid id, [FromBody] UpdateDomainRequest r, CancellationToken ct)
     {
         try
@@ -104,7 +104,7 @@ public sealed class DevelopmentController(IDevelopmentService service, RabbitMqE
     }
 
     [HttpPost("criteria")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> CreateCriterion([FromBody] CreateCriterionRequest r, CancellationToken ct)
     {
         try
@@ -120,7 +120,7 @@ public sealed class DevelopmentController(IDevelopmentService service, RabbitMqE
     }
 
     [HttpPut("criteria/{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "ADMIN")]
     public async Task<IActionResult> UpdateCriterion(Guid id, [FromBody] UpdateCriterionRequest r, CancellationToken ct)
     {
         try
@@ -176,7 +176,7 @@ public sealed class DevelopmentController(IDevelopmentService service, RabbitMqE
     }
 
     [HttpPost("assessments")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> CreateAssessment([FromBody] CreateAssessmentRequest r, CancellationToken ct)
     {
         try
@@ -192,7 +192,7 @@ public sealed class DevelopmentController(IDevelopmentService service, RabbitMqE
     }
 
     [HttpPut("assessments/{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> UpdateAssessment(Guid id, [FromBody] UpdateAssessmentRequest r, CancellationToken ct)
     {
         var updated = await service.UpdateAssessmentAsync(id, r, ct);
@@ -203,7 +203,7 @@ public sealed class DevelopmentController(IDevelopmentService service, RabbitMqE
     }
 
     [HttpDelete("assessments/{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> DeleteAssessment(Guid id, CancellationToken ct)
     {
         var deleted = await service.DeleteAssessmentAsync(id, ct);

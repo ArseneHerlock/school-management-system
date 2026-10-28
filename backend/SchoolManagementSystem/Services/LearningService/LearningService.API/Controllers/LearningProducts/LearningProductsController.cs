@@ -121,7 +121,7 @@ public sealed class LearningProductsController(
         if (product is null)
             return NotFound(new { message = "Sản phẩm học tập không tồn tại." });
 
-        if (!User.IsInRole("ADMIN") && (!TryUserId(out var editorId) || product.CreatedBy != editorId))
+        if (!User.IsInRole("ADMIN") && !User.IsInRole("GIAO_VIEN") && (!TryUserId(out var editorId) || product.CreatedBy != editorId))
             return Forbid();
 
         if (request.MediaId == Guid.Empty || string.IsNullOrWhiteSpace(request.Title) || request.Title.Trim().Length > 200)
@@ -149,7 +149,7 @@ public sealed class LearningProductsController(
         if (product is null)
             return NotFound(new { message = "Sản phẩm học tập không tồn tại." });
 
-        if (!User.IsInRole("ADMIN") && (!TryUserId(out var editorId) || product.CreatedBy != editorId))
+        if (!User.IsInRole("ADMIN") && !User.IsInRole("GIAO_VIEN") && (!TryUserId(out var editorId) || product.CreatedBy != editorId))
             return Forbid();
 
         db.LearningProducts.Remove(product);

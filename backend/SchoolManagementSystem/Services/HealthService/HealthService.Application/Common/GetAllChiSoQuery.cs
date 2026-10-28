@@ -1,3 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using HealthService.Application.Commands;
 using HealthService.Application.DTOs;
 using HealthService.Application.Interfaces;
 using MediatR;
@@ -5,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HealthService.Application.Queries
 {
-    /// <summary>Lấy danh sách các chỉ số sức khỏe với bộ lọc tùy chọn</summary>
+    /// <summary>Lấy danh sách các chỉ số sức khỏe với bộ lọc tùy chọn, kèm Z-score và kết luận WHO</summary>
     public class GetAllChiSoQuery : IRequest<List<ChiSoSucKhoeDto>>
     {
         public Guid? HocSinhId { get; set; }
@@ -38,20 +44,11 @@ namespace HealthService.Application.Queries
                 query = query.Where(c => c.NgayDo.Year == request.NamHoc.Value);
             }
 
-            return await query
+            var entities = await query
                 .OrderByDescending(c => c.NgayDo)
-                .Select(c => new ChiSoSucKhoeDto
-                {
-                    Id = c.Id,
-                    HocSinhId = c.HocSinhId,
-                    NgayDo = c.NgayDo,
-                    CanNang = c.CanNang,
-                    ChieuCao = c.ChieuCao,
-                    VongDau = c.VongDau,
-                    VongNguc = c.VongNguc,
-                    GhiChu = c.GhiChu
-                })
                 .ToListAsync(cancellationToken);
+
+            return entities.Select(c => NhapChiSoCommandHandler.ToDto(c)).ToList();
         }
     }
 }

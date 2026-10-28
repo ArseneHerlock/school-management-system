@@ -148,10 +148,10 @@ public class DiemDanhController : ControllerBase
     }
 
     /// <summary>
-    /// Tạo mới bản ghi điểm danh thủ công (ADMIN, GIAO_VIEN).
+    /// Tạo mới bản ghi điểm danh thủ công (Chỉ GIAO_VIEN).
     /// </summary>
     [HttpPost]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> Create(
         [FromBody] CreateDiemDanhRequest request,
         CancellationToken cancellationToken)
@@ -212,10 +212,10 @@ public class DiemDanhController : ControllerBase
     }
 
     /// <summary>
-    /// Cập nhật bản ghi điểm danh (ADMIN, GIAO_VIEN).
+    /// Cập nhật bản ghi điểm danh (Chỉ GIAO_VIEN).
     /// </summary>
     [HttpPut("{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> Update(
         Guid id,
         [FromBody] UpdateDiemDanhRequest request,
@@ -283,10 +283,10 @@ public class DiemDanhController : ControllerBase
     }
 
     /// <summary>
-    /// Xóa bản ghi điểm danh (ADMIN, GIAO_VIEN).
+    /// Xóa bản ghi điểm danh (Chỉ GIAO_VIEN).
     /// </summary>
     [HttpDelete("{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
     {
         var record = await _dbContext.DiemDanhs
@@ -310,7 +310,7 @@ public class DiemDanhController : ControllerBase
         return NoContent();
     }
 
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     [HttpPost("den")]
     public async Task<IActionResult> DiemDanhDen(
         [FromBody] CheckInCommand command,
@@ -342,7 +342,7 @@ public class DiemDanhController : ControllerBase
         });
     }
 
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     [HttpPost("ve")]
     public async Task<IActionResult> DiemDanhVe(
         [FromBody] CheckOutCommand command,
@@ -358,7 +358,7 @@ public class DiemDanhController : ControllerBase
         {
             loai = "VE",
             hocSinhId = command.HocSinhId,
-            gioVe = DateTime.UtcNow.TimeOfDay.ToString(@"hh\:mm\:ss")
+            gioVe = AttendanceService.Application.Common.VietnamTime.Now.TimeOfDay.ToString(@"hh\:mm\:ss")
         }, cancellationToken);
 
         return Ok(new { Message = "Điểm danh về thành công" });
@@ -372,7 +372,7 @@ public class DiemDanhController : ControllerBase
     {
         var today = date.HasValue
             ? DateTime.SpecifyKind(date.Value.Date, DateTimeKind.Utc)
-            : DateTime.UtcNow.Date;
+            : DateTime.SpecifyKind(AttendanceService.Application.Common.VietnamTime.Now.Date, DateTimeKind.Utc);
 
         var records = await _dbContext.DiemDanhs
             .AsNoTracking()
@@ -398,7 +398,7 @@ public class DiemDanhController : ControllerBase
     {
         var today = date.HasValue
             ? DateTime.SpecifyKind(date.Value.Date, DateTimeKind.Utc)
-            : DateTime.UtcNow.Date;
+            : DateTime.SpecifyKind(AttendanceService.Application.Common.VietnamTime.Now.Date, DateTimeKind.Utc);
         var record = await _dbContext.DiemDanhs
             .AsNoTracking()
             .FirstOrDefaultAsync(

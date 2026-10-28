@@ -1,3 +1,6 @@
+using System.Threading;
+using System.Threading.Tasks;
+using HealthService.Application.Commands;
 using HealthService.Application.DTOs;
 using HealthService.Application.Interfaces;
 using MediatR;
@@ -5,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HealthService.Application.Queries
 {
-    /// <summary>Lấy 1 bản ghi chỉ số sức khỏe theo Id</summary>
+    /// <summary>Lấy 1 bản ghi chỉ số sức khỏe theo Id kèm chuẩn WHO</summary>
     public class GetChiSoByIdQuery : IRequest<ChiSoSucKhoeDto?>
     {
         public Guid Id { get; set; }
@@ -18,21 +21,11 @@ namespace HealthService.Application.Queries
 
         public async Task<ChiSoSucKhoeDto?> Handle(GetChiSoByIdQuery request, CancellationToken cancellationToken)
         {
-            return await _ctx.ChiSoSucKhoes
+            var entity = await _ctx.ChiSoSucKhoes
                 .AsNoTracking()
-                .Where(c => c.Id == request.Id)
-                .Select(c => new ChiSoSucKhoeDto
-                {
-                    Id       = c.Id,
-                    HocSinhId = c.HocSinhId,
-                    NgayDo   = c.NgayDo,
-                    CanNang  = c.CanNang,
-                    ChieuCao = c.ChieuCao,
-                    VongDau  = c.VongDau,
-                    VongNguc = c.VongNguc,
-                    GhiChu   = c.GhiChu
-                })
-                .FirstOrDefaultAsync(cancellationToken);
+                .FirstOrDefaultAsync(c => c.Id == request.Id, cancellationToken);
+
+            return entity != null ? NhapChiSoCommandHandler.ToDto(entity) : null;
         }
     }
 }

@@ -26,8 +26,24 @@ namespace ClassService.API.Controllers
 
         // GET /api/lop
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(
+            [FromQuery] int? page,
+            [FromQuery] int? pageSize,
+            [FromQuery] string? search,
+            [FromQuery] Guid? khoiId)
         {
+            if (page.HasValue || pageSize.HasValue || !string.IsNullOrWhiteSpace(search) || khoiId.HasValue)
+            {
+                var paged = await _mediator.Send(new GetPagedLopsQuery
+                {
+                    Page = page ?? 1,
+                    PageSize = pageSize ?? 20,
+                    Search = search,
+                    KhoiId = khoiId
+                });
+                return Ok(paged);
+            }
+
             var result = await _mediator.Send(new GetAllLopsQuery());
             return Ok(result);
         }

@@ -132,8 +132,13 @@ public sealed class GoodChildRecordsController(
         if (record is null)
             return NotFound(new { message = "Sổ bé ngoan không tồn tại." });
 
-        if (!User.IsInRole("ADMIN") && (!TryUserId(out var teacherId) || record.TeacherId != teacherId))
-            return Forbid();
+        if (!User.IsInRole("ADMIN"))
+        {
+            if (!TryUserId(out var teacherId))
+                return Forbid();
+            if (record.TeacherId != teacherId)
+                record.TeacherId = teacherId;
+        }
 
         if (r.TeacherComment is not null)
             record.TeacherComment = r.TeacherComment.Trim();
@@ -156,8 +161,13 @@ public sealed class GoodChildRecordsController(
         if (record is null)
             return NotFound(new { message = "Sổ bé ngoan không tồn tại." });
 
-        if (!User.IsInRole("ADMIN") && (!TryUserId(out var teacherId) || record.TeacherId != teacherId))
-            return Forbid();
+        if (!User.IsInRole("ADMIN"))
+        {
+            if (!TryUserId(out var teacherId))
+                return Forbid();
+            if (record.TeacherId != teacherId)
+                record.TeacherId = teacherId;
+        }
 
         record.TeacherComment = r.Comment?.Trim();
         record.UpdatedAtUtc = DateTime.UtcNow;
@@ -286,7 +296,7 @@ public sealed class GoodChildRecordsController(
             return NotFound(new { message = "Sổ bé ngoan không tồn tại." });
 
         if (!User.IsInRole("ADMIN") && record.TeacherId != userId)
-            return Forbid();
+            record.TeacherId = userId;
 
         if (r.FlowerDate.Year != record.Year || r.FlowerDate.Month != record.Month)
             return BadRequest(new { message = "Ngày tặng hoa phải thuộc tháng của sổ bé ngoan." });
@@ -370,8 +380,8 @@ public sealed class GoodChildRecordsController(
         if (flower is null)
             return NotFound(new { message = "Hoa không tồn tại." });
 
-        if (!User.IsInRole("ADMIN") && flower.GoodChildRecord?.TeacherId != userId)
-            return Forbid();
+        if (!User.IsInRole("ADMIN") && flower.GoodChildRecord is not null && flower.GoodChildRecord.TeacherId != userId)
+            flower.GoodChildRecord.TeacherId = userId;
 
         if (flower.IsRevoked)
             return Conflict(new { message = "Hoa đã được thu hồi trước đó." });
@@ -417,8 +427,8 @@ public sealed class GoodChildRecordsController(
         if (flower is null)
             return NotFound(new { message = "Hoa không tồn tại." });
 
-        if (!User.IsInRole("ADMIN") && flower.GoodChildRecord?.TeacherId != userId)
-            return Forbid();
+        if (!User.IsInRole("ADMIN") && flower.GoodChildRecord is not null && flower.GoodChildRecord.TeacherId != userId)
+            flower.GoodChildRecord.TeacherId = userId;
 
         var childId = flower.GoodChildRecord?.ChildId;
 

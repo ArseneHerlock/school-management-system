@@ -65,8 +65,14 @@ public class MediaController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    public async Task<IActionResult> Get(Guid id)
+    public async Task<IActionResult> Get(Guid id, [FromServices] IFileStorageService fileStorage)
     {
+        var accept = Request.Headers.Accept.ToString();
+        var forceFile = Request.Query.ContainsKey("file") || accept.StartsWith("image/", StringComparison.OrdinalIgnoreCase);
+        if (forceFile)
+        {
+            return await GetFile(id, fileStorage);
+        }
         var result = await _mediator.Send(new GetMediaQuery(id));
         if (result == null) return NotFound();
         return Ok(result);

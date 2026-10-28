@@ -47,6 +47,25 @@ public sealed class FeeController(
 
     [Authorize(Roles = "ADMIN,Admin")]
     [HttpPut("{id:guid}")]
+    public async Task<ActionResult<FeeResponse>> Update(
+        Guid id,
+        [FromBody] UpdateFeeRequest request,
+        CancellationToken ct)
+    {
+        var result = await service.UpdateAsync(id, request, ct);
+
+        await eventPublisher.PublishAsync("fee.updated", new
+        {
+            feeId = result.Id,
+            name = result.Name,
+            amount = result.Amount
+        }, ct);
+
+        return Ok(result);
+    }
+
+    [Authorize(Roles = "ADMIN,Admin")]
+    [HttpPut("{id:guid}/amount")]
     public async Task<ActionResult<FeeResponse>> UpdateAmount(
         Guid id,
         [FromBody] UpdateFeeAmountRequest request,
