@@ -7,10 +7,12 @@ namespace ClassService.Application.DTOs
         public int SiSo { get; set; }
         public string NamHoc { get; set; } = string.Empty;
         public Guid GiaoVienChuNhiemId { get; set; }
+        public Guid? GiaoVienPhuId { get; set; }
         public Guid KhoiId { get; set; }
         public int SiSoThucTe { get; set; }
         public string? TenKhoi { get; set; }
         public string? TenGiaoVienChuNhiem { get; set; }
+        public string? TenGiaoVienPhu { get; set; }
     }
 
     public class PagedLopResult
@@ -28,6 +30,7 @@ namespace ClassService.Application.DTOs
         public int SiSo { get; set; }
         public string NamHoc { get; set; } = string.Empty;
         public Guid GiaoVienChuNhiemId { get; set; }
+        public Guid? GiaoVienPhuId { get; set; }
         public Guid KhoiId { get; set; }
     }
 
@@ -37,6 +40,7 @@ namespace ClassService.Application.DTOs
         public int SiSo { get; set; }
         public string NamHoc { get; set; } = string.Empty;
         public Guid GiaoVienChuNhiemId { get; set; }
+        public Guid? GiaoVienPhuId { get; set; }
         public Guid KhoiId { get; set; }
     }
 

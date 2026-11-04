@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  fcm-clusterer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fcm_preschool_clusterer
+    ports:
+      - "8008:8008"
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1

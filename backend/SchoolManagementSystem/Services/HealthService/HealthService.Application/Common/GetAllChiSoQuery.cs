@@ -16,6 +16,7 @@ namespace HealthService.Application.Queries
     {
         public Guid? HocSinhId { get; set; }
         public DateTime? NgayDo { get; set; }
+        public int? Thang { get; set; }
         public int? NamHoc { get; set; }
     }
 
@@ -37,6 +38,11 @@ namespace HealthService.Application.Queries
             {
                 var utcDate = DateTime.SpecifyKind(request.NgayDo.Value.Date, DateTimeKind.Utc);
                 query = query.Where(c => c.NgayDo == utcDate);
+            }
+
+            if (request.Thang.HasValue && request.Thang.Value >= 1 && request.Thang.Value <= 12)
+            {
+                query = query.Where(c => c.NgayDo.Month == request.Thang.Value);
             }
 
             if (request.NamHoc.HasValue)

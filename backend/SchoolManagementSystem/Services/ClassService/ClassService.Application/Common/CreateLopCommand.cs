@@ -12,6 +12,7 @@ namespace ClassService.Application.Commands
         public int SiSo { get; set; }
         public string NamHoc { get; set; } = string.Empty;
         public Guid GiaoVienChuNhiemId { get; set; }
+        public Guid? GiaoVienPhuId { get; set; }
         public Guid KhoiId { get; set; }
     }
 
@@ -35,6 +36,7 @@ namespace ClassService.Application.Commands
                 SiSo = request.SiSo,
                 NamHoc = request.NamHoc,
                 GiaoVienChuNhiemId = request.GiaoVienChuNhiemId,
+                GiaoVienPhuId = request.GiaoVienPhuId,
                 KhoiId = request.KhoiId
             };
             _context.Lops.Add(lop);
@@ -42,7 +44,16 @@ namespace ClassService.Application.Commands
 
             await _cache.RemoveAsync("sms:class:list", cancellationToken);
 
-            return new LopDto { Id = lop.Id, TenLop = lop.TenLop, SiSo = lop.SiSo, NamHoc = lop.NamHoc, GiaoVienChuNhiemId = lop.GiaoVienChuNhiemId, KhoiId = lop.KhoiId };
+            return new LopDto
+            {
+                Id = lop.Id,
+                TenLop = lop.TenLop,
+                SiSo = lop.SiSo,
+                NamHoc = lop.NamHoc,
+                GiaoVienChuNhiemId = lop.GiaoVienChuNhiemId,
+                GiaoVienPhuId = lop.GiaoVienPhuId,
+                KhoiId = lop.KhoiId
+            };
         }
     }
 }

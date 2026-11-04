@@ -45,6 +45,26 @@ namespace HealthService.Application.DTOs
     }
 
     /// <summary>
+    /// Điểm dữ liệu biểu đồ tích hợp sẵn đường chuẩn và điểm đo thực tế của trẻ do Backend tính toán
+    /// </summary>
+    public class WhoChartPointDto
+    {
+        public decimal X { get; set; }
+        public string Label { get; set; } = string.Empty;
+        public decimal SdNeg3 { get; set; }
+        public decimal SdNeg2 { get; set; }
+        public decimal SdNeg1 { get; set; }
+        public decimal Median { get; set; }
+        public decimal SdPos1 { get; set; }
+        public decimal SdPos2 { get; set; }
+        public decimal SdPos3 { get; set; }
+        public decimal? BeThucTe { get; set; }
+        public decimal? ZScore { get; set; }
+        public string? PhanLoai { get; set; }
+        public DateTime? NgayDo { get; set; }
+    }
+
+    /// <summary>
     /// DTO Biểu đồ phát triển xuyên suốt của một học sinh so với đường cong chuẩn WHO
     /// </summary>
     public class BieuDoTangTruongDto
@@ -55,7 +75,12 @@ namespace HealthService.Application.DTOs
         public string GioiTinh { get; set; } = "Nam";
         public int ThangTuoiHienTai { get; set; }
 
-        // Đường chuẩn WHO tham chiếu
+        // Dữ liệu biểu đồ tích hợp trọn gói đã được Backend nội suy và gắn Z-score chính xác
+        public List<WhoChartPointDto> HazChartData { get; set; } = new();
+        public List<WhoChartPointDto> WazChartData { get; set; } = new();
+        public List<WhoChartPointDto> WhzChartData { get; set; } = new();
+
+        // Đường chuẩn WHO tham chiếu gốc
         public List<WhoChartCurvePoint> HazCurve { get; set; } = new();
         public List<WhoChartCurvePoint> WazCurve { get; set; } = new();
         public List<WhoChartCurvePoint> WhzCurve { get; set; } = new();
@@ -65,6 +90,8 @@ namespace HealthService.Application.DTOs
 
         // Đợt đo mới nhất
         public ChiSoSucKhoeDto? LanDoMoiNhat { get; set; }
+        public string XuHuongPhatTrien { get; set; } = "neutral";
+        public string NhanXetXuHuong { get; set; } = string.Empty;
     }
 
     /// <summary>

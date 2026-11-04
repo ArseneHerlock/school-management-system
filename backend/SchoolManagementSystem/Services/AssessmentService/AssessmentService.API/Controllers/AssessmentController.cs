@@ -111,7 +111,7 @@ public sealed class AssessmentController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> Create([FromBody] CreateAssessmentRequest r, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(r.ChildId))
@@ -206,7 +206,7 @@ public sealed class AssessmentController : ControllerBase
     }
 
     [HttpDelete("{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
     {
         var assessment = await _db.Assessments.FirstOrDefaultAsync(x => x.Id == id, ct);
@@ -274,7 +274,7 @@ public sealed class AssessmentController : ControllerBase
     }
 
     [HttpPost("rewards")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> Reward([FromBody] CreateRewardRequest r, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(r.ChildId) || string.IsNullOrWhiteSpace(r.RewardType))
@@ -317,7 +317,7 @@ public sealed class AssessmentController : ControllerBase
     }
 
     [HttpPut("rewards/{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> UpdateReward(Guid id, [FromBody] UpdateRewardRequest r, CancellationToken ct)
     {
         var reward = await _db.Rewards.FirstOrDefaultAsync(x => x.Id == id, ct);
@@ -350,7 +350,7 @@ public sealed class AssessmentController : ControllerBase
     }
 
     [HttpDelete("rewards/{id:guid}")]
-    [Authorize(Roles = "ADMIN,GIAO_VIEN")]
+    [Authorize(Roles = "GIAO_VIEN")]
     public async Task<IActionResult> DeleteReward(Guid id, CancellationToken ct)
     {
         var reward = await _db.Rewards.FirstOrDefaultAsync(x => x.Id == id, ct);

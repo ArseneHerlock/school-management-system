@@ -88,6 +88,7 @@ namespace ClassService.API.Controllers
                 SiSo = dto.SiSo,
                 NamHoc = dto.NamHoc,
                 GiaoVienChuNhiemId = dto.GiaoVienChuNhiemId,
+                GiaoVienPhuId = dto.GiaoVienPhuId,
                 KhoiId = dto.KhoiId
             };
             var result = await _mediator.Send(cmd);
@@ -99,6 +100,7 @@ namespace ClassService.API.Controllers
                 siSo = result.SiSo,
                 namHoc = result.NamHoc,
                 giaoVienChuNhiemId = result.GiaoVienChuNhiemId,
+                giaoVienPhuId = result.GiaoVienPhuId,
                 khoiId = result.KhoiId
             });
 
@@ -122,6 +124,7 @@ namespace ClassService.API.Controllers
                 SiSo = dto.SiSo,
                 NamHoc = dto.NamHoc,
                 GiaoVienChuNhiemId = dto.GiaoVienChuNhiemId,
+                GiaoVienPhuId = dto.GiaoVienPhuId,
                 KhoiId = dto.KhoiId
             };
             var success = await _mediator.Send(cmd);
@@ -134,6 +137,7 @@ namespace ClassService.API.Controllers
                 siSo = dto.SiSo,
                 namHoc = dto.NamHoc,
                 giaoVienChuNhiemId = dto.GiaoVienChuNhiemId,
+                giaoVienPhuId = dto.GiaoVienPhuId,
                 khoiId = dto.KhoiId
             });
 

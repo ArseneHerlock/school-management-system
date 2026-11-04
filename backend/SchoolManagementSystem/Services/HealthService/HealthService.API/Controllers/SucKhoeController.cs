@@ -30,16 +30,22 @@ namespace HealthService.API.Controllers
         // ─────────────────────────────────────────────────────────────────────
 
         /// <summary>
-        /// [R] Lấy danh sách các bản ghi chỉ số sức khỏe với bộ lọc tùy chọn.
+        /// [R] Lấy danh sách các bản ghi chỉ số sức khỏe với bộ lọc tùy chọn (hocSinhId, ngayDo, thang, nam/namHoc).
         /// </summary>
         [HttpGet]
-        public async Task<IActionResult> GetAll([FromQuery] Guid? hocSinhId, [FromQuery] DateTime? ngayDo, [FromQuery] int? namHoc)
+        public async Task<IActionResult> GetAll(
+            [FromQuery] Guid? hocSinhId,
+            [FromQuery] DateTime? ngayDo,
+            [FromQuery] int? thang,
+            [FromQuery] int? nam,
+            [FromQuery] int? namHoc)
         {
             var result = await _mediator.Send(new GetAllChiSoQuery
             {
                 HocSinhId = hocSinhId,
                 NgayDo = ngayDo,
-                NamHoc = namHoc
+                Thang = thang,
+                NamHoc = nam ?? namHoc
             });
             return Ok(result);
         }

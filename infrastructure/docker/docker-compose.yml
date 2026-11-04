@@ -27,8 +27,11 @@ services:
       - school-network
 
   attendance-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/AttendanceService/AttendanceService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-attendance:latest
-    pull_policy: if_not_present
+    pull_policy: build
     container_name: school-attendance
     restart: unless-stopped
     ports:
@@ -50,7 +53,7 @@ services:
 
   auth-service:
     build:
-      context: ../../backend/SchoolManagementSystem
+      context: ./SchoolManagementSystem
       dockerfile: Services/AuthService/SchoolManagementSystem.AuthService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-auth:latest
     pull_policy: if_not_present
@@ -71,8 +74,11 @@ services:
       - school-network
 
   billing-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/BillingService/BillingService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-billing:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-billing
     restart: unless-stopped
     ports:
@@ -89,8 +95,11 @@ services:
       - school-network
 
   class-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/ClassService/ClassService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-class:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-class
     restart: unless-stopped
     ports:
@@ -108,8 +117,11 @@ services:
       - school-network
 
   communication-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/CommunicationService/CommunicationService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-communication:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-communication
     restart: unless-stopped
     ports:
@@ -134,8 +146,11 @@ services:
       - school-network
 
   grade-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/GradeService/GradeService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-grade:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-grade
     restart: unless-stopped
     ports:
@@ -152,8 +167,11 @@ services:
       - school-network
 
   health-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/HealthService/HealthService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-health:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-health
     restart: unless-stopped
     ports:
@@ -170,10 +188,14 @@ services:
       - school-network
 
   media-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/MediaService/MediaService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-media:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-media
     restart: unless-stopped
+    user: "0:0"
     ports:
       - "5067:8080"
     environment:
@@ -190,10 +212,14 @@ services:
       - school-network
 
   news-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/NewsService/NewsService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-news:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-news
     restart: unless-stopped
+    user: "0:0"
     ports:
       - "8080:8080"
     environment:
@@ -219,8 +245,11 @@ services:
       - school-network
 
   parent-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/ParentService/ParentService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-parent:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-parent
     restart: unless-stopped
     ports:
@@ -239,8 +268,11 @@ services:
       - school-network
 
   schedule-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/ScheduleService/API/Dockerfile
     image: ghcr.io/arseneherlock/school-schedule:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-schedule
     restart: unless-stopped
     ports:
@@ -257,8 +289,11 @@ services:
       - school-network
 
   staff-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/StaffService/StaffService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-staff:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-staff
     restart: unless-stopped
     ports:
@@ -276,8 +311,11 @@ services:
       - school-network
 
   student-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/StudentService/StudentService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-student:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-student
     restart: unless-stopped
     ports:
@@ -296,8 +334,11 @@ services:
       - school-network
 
   leave-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/LeaveService/LeaveService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-leave:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-leave
     restart: unless-stopped
     ports:
@@ -322,8 +363,11 @@ services:
       - school-network
 
   assessment-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/AssessmentService/AssessmentService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-assessment:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-assessment
     restart: unless-stopped
     ports:
@@ -348,8 +392,11 @@ services:
       - school-network
 
   learning-service:
+    build:
+      context: ./SchoolManagementSystem
+      dockerfile: Services/LearningService/LearningService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-learning:latest
-    pull_policy: always
+    pull_policy: build
     container_name: school-learning
     restart: unless-stopped
     ports:
@@ -378,9 +425,10 @@ services:
 
   activity-service:
     build:
-      context: ../../backend/SchoolManagementSystem
+      context: ./SchoolManagementSystem
       dockerfile: Services/ActivityService/ActivityService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-activity:latest
+    pull_policy: build
     container_name: school-activity
     restart: unless-stopped
     ports:
@@ -404,9 +452,10 @@ services:
 
   development-service:
     build:
-      context: ../../backend/SchoolManagementSystem
+      context: ./SchoolManagementSystem
       dockerfile: Services/DevelopmentService/DevelopmentService.API/Dockerfile
     image: ghcr.io/arseneherlock/school-development:latest
+    pull_policy: build
     container_name: school-development
     restart: unless-stopped
     ports:
@@ -415,6 +464,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__Database: ${NEON_CONNECTION_STRING}
+      FCM_SERVICE_URL: http://fcm-service:8008
       RabbitMQ__Host: rabbitmq
       RabbitMQ__Port: 5672
       RabbitMQ__Username: guest
@@ -430,9 +480,10 @@ services:
 
   api-gateway:
     build:
-      context: ../../backend/SchoolManagementSystem
+      context: ./SchoolManagementSystem
       dockerfile: Gateway/ApiGateway/SchoolManagementSystem.ApiGateway/Dockerfile
     image: ghcr.io/arseneherlock/school-gateway:latest
+    pull_policy: build
     container_name: school-gateway
     restart: unless-stopped
     ports:
@@ -457,6 +508,22 @@ services:
       ReverseProxy__Clusters__learning__Destinations__destination1__Address: http://learning-service:8080/
       ReverseProxy__Clusters__activity__Destinations__destination1__Address: http://activity-service:8080/
       ReverseProxy__Clusters__development__Destinations__destination1__Address: http://development-service:8080/
+      ReverseProxy__Clusters__fcm__Destinations__destination1__Address: http://fcm-service:8008/
+    networks:
+      - school-network
+
+  fcm-service:
+    build:
+      context: ./SchoolManagementSystem/Services/FcmService
+      dockerfile: Dockerfile
+    image: school-fcm:latest
+    pull_policy: build
+    container_name: school-fcm
+    restart: unless-stopped
+    ports:
+      - "8008:8008"
+    environment:
+      - PYTHONUNBUFFERED=1
     networks:
       - school-network
 

@@ -103,12 +103,15 @@ namespace HealthService.Application.Common.WhoStandards
             decimal chieuCao,
             DateTime ngayDo,
             DateTime? ngaySinh = null,
-            string? gioiTinh = "Nam")
+            string? gioiTinh = "Nam",
+            int? thangTuoiExplicit = null)
         {
             var isMale = IsMale(gioiTinh);
             var thangTuoi = ngaySinh.HasValue
                 ? CalculateAgeInMonths(ngaySinh.Value, ngayDo)
-                : 48; // Mặc định 4 tuổi nếu chưa có ngày sinh
+                : (thangTuoiExplicit.HasValue
+                    ? Math.Clamp(thangTuoiExplicit.Value, 0, 60)
+                    : 48); // Mặc định 4 tuổi nếu chưa có ngày sinh hoặc tháng tuổi
 
             var haz = CalculateHaz(chieuCao, thangTuoi, isMale);
             var waz = CalculateWaz(canNang, thangTuoi, isMale);
@@ -171,33 +174,57 @@ namespace HealthService.Application.Common.WhoStandards
 
             if (value > p.Median)
             {
-                if (value <= p.SdPos2)
+                if (value <= p.SdPos1)
                 {
-                    var step = (p.SdPos2 - p.Median) / 2m;
+                    var step = p.SdPos1 - p.Median;
                     return step > 0 ? (value - p.Median) / step : 0m;
                 }
-                else
+                else if (value <= p.SdPos2)
+                {
+                    var step = p.SdPos2 - p.SdPos1;
+                    return step > 0 ? 1m + ((value - p.SdPos1) / step) : 1m;
+                }
+                else if (value <= p.SdPos3)
                 {
                     var step = p.SdPos3 - p.SdPos2;
                     return step > 0 ? 2m + ((value - p.SdPos2) / step) : 2m;
                 }
+                else
+                {
+                    // Công thức chuẩn WHO Anthro khi vượt +3 SD:
+                    // Final Z = 3 + (Y - SD3pos) / SD23pos (với SD23pos = SD3pos - SD2pos)
+                    var step = p.SdPos3 - p.SdPos2;
+                    return step > 0 ? 3m + ((value - p.SdPos3) / step) : 3m;
+                }
             }
             else
             {
-                if (value >= p.SdNeg2)
+                if (value >= p.SdNeg1)
                 {
-                    var step = (p.Median - p.SdNeg2) / 2m;
+                    var step = p.Median - p.SdNeg1;
                     return step > 0 ? -((p.Median - value) / step) : 0m;
                 }
-                else
+                else if (value >= p.SdNeg2)
+                {
+                    var step = p.SdNeg1 - p.SdNeg2;
+                    return step > 0 ? -1m - ((p.SdNeg1 - value) / step) : -1m;
+                }
+                else if (value >= p.SdNeg3)
                 {
                     var step = p.SdNeg2 - p.SdNeg3;
                     return step > 0 ? -2m - ((p.SdNeg2 - value) / step) : -2m;
                 }
+                else
+                {
+                    // Công thức chuẩn WHO Anthro khi dưới -3 SD:
+                    // Final Z = -3 - (SD3neg - Y) / SD23neg (với SD23neg = SD2neg - SD3neg)
+                    var step = p.SdNeg2 - p.SdNeg3;
+                    return step > 0 ? -3m - ((p.SdNeg3 - value) / step) : -3m;
+                }
             }
         }
 
-        private static WhoPoint GetInterpolatedPoint(SortedDictionary<decimal, WhoPoint> table, decimal x)
+        public static WhoPoint GetInterpolatedPoint(SortedDictionary<decimal, WhoPoint> table, decimal x)
         {
             var keys = table.Keys.ToList();
             if (x <= keys.First()) return table[keys.First()];
@@ -229,26 +256,27 @@ namespace HealthService.Application.Common.WhoStandards
 
         public static (string code, string label) ClassifyHaz(decimal haz)
         {
-            if (haz < -3m) return ("THAP_COI_NANG", "Suy dinh dưỡng thể thấp còi mức độ nặng");
-            if (haz < -2m) return ("THAP_COI", "Suy dinh dưỡng thể thấp còi");
-            if (haz <= 2m) return ("BINH_THUONG", "Chiều cao phát triển bình thường");
-            return ("CAO", "Chiều cao vượt chuẩn so với tuổi");
+            if (haz < -3m) return ("THAP_COI_NANG", "Thấp còi nặng");
+            if (haz < -2m) return ("THAP_COI", "Thấp còi");
+            if (haz <= 2m) return ("BINH_THUONG", "Bình thường");
+            if (haz <= 3m) return ("CAO", "Cao");
+            return ("RAT_CAO", "Rất cao");
         }
 
         public static (string code, string label) ClassifyWaz(decimal waz)
         {
-            if (waz < -3m) return ("NHE_CAN_NANG", "Suy dinh dưỡng thể nhẹ cân mức độ nặng");
-            if (waz < -2m) return ("NHE_CAN", "Suy dinh dưỡng thể nhẹ cân");
-            if (waz <= 2m) return ("BINH_THUONG", "Cân nặng bình thường theo tuổi");
-            return ("CAN_NANG_CAO", "Cân nặng cao hơn so với tuổi");
+            if (waz < -3m) return ("NHE_CAN_NANG", "Nhẹ cân nặng");
+            if (waz < -2m) return ("NHE_CAN", "Nhẹ cân");
+            if (waz <= 2m) return ("BINH_THUONG", "Bình thường");
+            if (waz <= 3m) return ("THUA_CAN", "Thừa cân");
+            return ("BEO_PHI", "Béo phì");
         }
 
         public static (string code, string label) ClassifyWhz(decimal whz)
         {
-            if (whz < -3m) return ("GAY_COM_NANG", "Gầy còm mức độ nặng (Suy dinh dưỡng cấp nặng)");
-            if (whz < -2m) return ("GAY_COM", "Gầy còm (Suy dinh dưỡng cấp)");
-            if (whz <= 1m) return ("BINH_THUONG", "Thể trạng cân đối, dinh dưỡng bình thường");
-            if (whz <= 2m) return ("NGUY_CO_THUA_CAN", "Nguy cơ thừa cân");
+            if (whz < -3m) return ("GAY_COM_NANG", "Gầy còm nặng");
+            if (whz < -2m) return ("GAY_COM", "Gầy còm");
+            if (whz <= 2m) return ("BINH_THUONG", "Bình thường");
             if (whz <= 3m) return ("THUA_CAN", "Thừa cân");
             return ("BEO_PHI", "Béo phì");
         }
@@ -257,35 +285,61 @@ namespace HealthService.Application.Common.WhoStandards
             string codeHaz, string codeWaz, string codeWhz,
             decimal haz, decimal waz, decimal whz)
         {
-            if (codeWhz == "BEO_PHI")
+            // Kiểm tra ngưỡng sinh học bất thường theo chuẩn WHO Anthro (> 5 SD hoặc < -5 SD)
+            if (Math.Abs(waz) > 5m || Math.Abs(haz) > 5m || Math.Abs(whz) > 5m)
+            {
+                return (
+                    "CANH_BAO_SO_DO",
+                    "Số đo vượt ngưỡng sinh học khả dĩ (> 5 SD theo chuẩn WHO Anthro). Cần kiểm tra lại có bị nhập nhầm số liệu cân nặng/chiều cao không.",
+                    true,
+                    "Đề nghị giáo viên / nhân viên y tế kiểm tra và đo lại cho trẻ trước khi kết luận thể trạng."
+                );
+            }
+
+            if (codeWhz == "BEO_PHI" || codeWaz == "BEO_PHI")
             {
                 return (
                     "BEO_PHI",
-                    "Trẻ có dấu hiệu béo phì. Cần điều chỉnh chế độ ăn giảm tinh bột, nước ngọt có đường và tăng cường vận động.",
+                    "Trẻ béo phì (Z-score > +3 SD). Cần điều chỉnh chế độ ăn giảm tinh bột, nước ngọt có đường và tăng cường vận động.",
                     true,
                     "Nhà trường và phụ huynh cần phối hợp kiểm soát khẩu phần, hạn chế đồ chiên rán, bánh kẹo ngọt; khuyến khích bé tham gia các trò chơi vận động ngoài trời ít nhất 60 phút mỗi ngày."
                 );
             }
 
-            if (codeWhz == "THUA_CAN")
+            if (codeWhz == "THUA_CAN" || codeWaz == "THUA_CAN")
             {
                 return (
                     "THUA_CAN",
-                    "Trẻ đang ở mức thừa cân. Cần theo dõi chế độ dinh dưỡng để tránh phát triển thành béo phì.",
+                    "Trẻ thừa cân (+2 SD < Z-score ≤ +3 SD). Cần theo dõi chế độ dinh dưỡng để tránh phát triển thành béo phì.",
                     true,
                     "Duy trì chế độ ăn giàu chất xơ, tăng rau xanh, trái cây ít ngọt; giảm bớt thức ăn giàu năng lượng và duy trì thói quen tập thể dục nhẹ nhàng hàng ngày."
                 );
             }
 
-            if (codeWhz == "GAY_COM_NANG" || codeWhz == "GAY_COM" || codeHaz.StartsWith("THAP_COI") || codeWaz.StartsWith("NHE_CAN"))
+            if (codeWhz == "GAY_COM_NANG" || codeHaz == "THAP_COI_NANG" || codeWaz == "NHE_CAN_NANG")
             {
                 var details = new List<string>();
-                if (codeHaz.StartsWith("THAP_COI")) details.Add("thấp còi");
-                if (codeWaz.StartsWith("NHE_CAN")) details.Add("nhẹ cân");
-                if (codeWhz.StartsWith("GAY_COM")) details.Add("gầy còm");
+                if (codeHaz == "THAP_COI_NANG") details.Add("thấp còi nặng");
+                if (codeWaz == "NHE_CAN_NANG") details.Add("nhẹ cân nặng");
+                if (codeWhz == "GAY_COM_NANG") details.Add("gầy còm nặng");
+
+                return (
+                    "SUY_DINH_DUONG_NANG",
+                    $"Trẻ có dấu hiệu suy dinh dưỡng nặng ({string.Join(", ", details)}). Cần can thiệp y tế và dinh dưỡng tăng cường.",
+                    true,
+                    "Cần đưa trẻ đến khám chuyên khoa dinh dưỡng/y tế; bổ sung vi chất dinh dưỡng điều trị và theo dõi sát cân nặng/chiều cao hàng tuần."
+                );
+            }
+
+            if (codeWhz == "GAY_COM" || codeHaz == "THAP_COI" || codeWaz == "NHE_CAN")
+            {
+                var details = new List<string>();
+                if (codeHaz == "THAP_COI") details.Add("thấp còi");
+                if (codeWaz == "NHE_CAN") details.Add("nhẹ cân");
+                if (codeWhz == "GAY_COM") details.Add("gầy còm");
 
                 var detailStr = string.Join(", ", details);
-                var trangThai = codeWhz.StartsWith("GAY_COM") ? "GAY_COM" : (codeHaz.StartsWith("THAP_COI") ? "THAP_COI" : "NHE_CAN");
+                var trangThai = codeWhz == "GAY_COM" ? "GAY_COM" : (codeHaz == "THAP_COI" ? "THAP_COI" : "NHE_CAN");
 
                 return (
                     trangThai,
@@ -295,19 +349,9 @@ namespace HealthService.Application.Common.WhoStandards
                 );
             }
 
-            if (codeWhz == "NGUY_CO_THUA_CAN")
-            {
-                return (
-                    "NGUY_CO_THUA_CAN",
-                    "Trẻ có nguy cơ thừa cân. Cần chú ý cân đối năng lượng nạp vào.",
-                    false,
-                    "Khuyến khích bé uống nước lọc, ăn đúng bữa, hạn chế ăn vặt đồ ngọt trước giờ ngủ; tăng cường vui chơi vận động."
-                );
-            }
-
             return (
                 "BINH_THUONG",
-                "Thể trạng bé phát triển rất tốt, cân đối theo các chỉ số chuẩn của Tổ chức Y tế Thế giới (WHO).",
+                "Thể trạng bé phát triển bình thường theo chuẩn Tổ chức Y tế Thế giới (WHO 2006).",
                 false,
                 "Tiếp tục duy trì thực đơn dinh dưỡng đầy đủ 4 nhóm chất và chế độ sinh hoạt, nghỉ ngơi khoa học hiện tại."
             );

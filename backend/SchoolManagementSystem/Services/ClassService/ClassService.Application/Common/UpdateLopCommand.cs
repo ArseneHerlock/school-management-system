@@ -11,6 +11,7 @@ namespace ClassService.Application.Commands
         public int SiSo { get; set; }
         public string NamHoc { get; set; } = string.Empty;
         public Guid GiaoVienChuNhiemId { get; set; }
+        public Guid? GiaoVienPhuId { get; set; }
         public Guid KhoiId { get; set; }
     }
 
@@ -33,6 +34,7 @@ namespace ClassService.Application.Commands
             lop.SiSo = request.SiSo;
             lop.NamHoc = request.NamHoc;
             lop.GiaoVienChuNhiemId = request.GiaoVienChuNhiemId;
+            lop.GiaoVienPhuId = request.GiaoVienPhuId;
             lop.KhoiId = request.KhoiId;
             await _context.SaveChangesAsync(cancellationToken);
 

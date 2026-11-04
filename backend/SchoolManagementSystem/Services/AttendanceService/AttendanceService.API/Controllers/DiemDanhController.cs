@@ -48,7 +48,7 @@ public class DiemDanhController : ControllerBase
     }
 
     /// <summary>
-    /// Danh sách điểm danh với bộ lọc linh hoạt và phân trang.
+    /// Danh sách điểm danh với bộ lọc linh hoạt theo ngày, tháng/năm và phân trang mở rộng.
     /// </summary>
     [HttpGet]
     public async Task<IActionResult> GetAll(
@@ -56,13 +56,16 @@ public class DiemDanhController : ControllerBase
         [FromQuery] DateTime? date,
         [FromQuery] DateTime? from,
         [FromQuery] DateTime? to,
+        [FromQuery] int? month,
+        [FromQuery] int? year,
         [FromQuery] string? trangThai,
+        [FromQuery] bool all = false,
         [FromQuery] int page = 1,
-        [FromQuery] int pageSize = 50,
+        [FromQuery] int pageSize = 5000,
         CancellationToken cancellationToken = default)
     {
         if (page < 1) page = 1;
-        if (pageSize < 1 || pageSize > 200) pageSize = 50;
+        if (pageSize < 1 || pageSize > 50000) pageSize = 5000;
 
         var query = _dbContext.DiemDanhs.AsNoTracking().AsQueryable();
 
@@ -75,6 +78,18 @@ public class DiemDanhController : ControllerBase
         {
             var targetDate = DateTime.SpecifyKind(date.Value.Date, DateTimeKind.Utc);
             query = query.Where(x => x.Ngay.Date == targetDate);
+        }
+        else if (month.HasValue && year.HasValue && month.Value >= 1 && month.Value <= 12)
+        {
+            var startOfMonth = new DateTime(year.Value, month.Value, 1, 0, 0, 0, DateTimeKind.Utc);
+            var startOfNextMonth = startOfMonth.AddMonths(1);
+            query = query.Where(x => x.Ngay >= startOfMonth && x.Ngay < startOfNextMonth);
+        }
+        else if (year.HasValue)
+        {
+            var startOfYear = new DateTime(year.Value, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            var startOfNextYear = startOfYear.AddYears(1);
+            query = query.Where(x => x.Ngay >= startOfYear && x.Ngay < startOfNextYear);
         }
         else
         {
@@ -96,11 +111,15 @@ public class DiemDanhController : ControllerBase
         }
 
         var totalItems = await query.CountAsync(cancellationToken);
-        var items = await query
+        var orderedQuery = query
             .OrderByDescending(x => x.Ngay)
-            .ThenByDescending(x => x.GioDen)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
+            .ThenByDescending(x => x.GioDen);
+
+        var pagedQuery = all
+            ? orderedQuery
+            : orderedQuery.Skip((page - 1) * pageSize).Take(pageSize);
+
+        var items = await pagedQuery
             .Select(x => new
             {
                 x.Id,
@@ -115,9 +134,9 @@ public class DiemDanhController : ControllerBase
         return Ok(new
         {
             page,
-            pageSize,
+            pageSize = all ? totalItems : pageSize,
             totalItems,
-            totalPages = (int)Math.Ceiling((double)totalItems / pageSize),
+            totalPages = all || pageSize <= 0 ? 1 : (int)Math.Ceiling((double)totalItems / pageSize),
             data = items
         });
     }

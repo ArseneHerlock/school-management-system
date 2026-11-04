@@ -63,7 +63,9 @@ namespace ClassService.Application.Queries
                 SELECT l.""Id"", l.""TenLop"", l.""SiSo"", l.""NamHoc"", l.""GiaoVienChuNhiemId"", l.""KhoiId"",
                        COALESCE(hsl.""Count"", 0) AS ""SiSoThucTe"",
                        k.""TenKhoi"" AS ""TenKhoi"",
-                       s.""FullName"" AS ""TenGiaoVienChuNhiem""
+                       s.""FullName"" AS ""TenGiaoVienChuNhiem"",
+                       l.""GiaoVienPhuId"",
+                       s2.""FullName"" AS ""TenGiaoVienPhu""
                 FROM ""Lop"" l
                 LEFT JOIN (
                     SELECT ""LopId"", COUNT(*) AS ""Count""
@@ -72,8 +74,9 @@ namespace ClassService.Application.Queries
                 ) hsl ON l.""Id"" = hsl.""LopId""
                 LEFT JOIN ""Khoi"" k ON l.""KhoiId"" = k.""Id""
                 LEFT JOIN ""staff"" s ON (l.""GiaoVienChuNhiemId"" = s.""StaffId"" OR l.""GiaoVienChuNhiemId"" = s.""UserId"")
+                LEFT JOIN ""staff"" s2 ON (l.""GiaoVienPhuId"" = s2.""StaffId"" OR l.""GiaoVienPhuId"" = s2.""UserId"")
                 WHERE (@khoiId IS NULL OR l.""KhoiId"" = @khoiId)
-                  AND (@search IS NULL OR l.""TenLop"" ILIKE @search OR l.""NamHoc"" ILIKE @search OR k.""TenKhoi"" ILIKE @search OR s.""FullName"" ILIKE @search)
+                  AND (@search IS NULL OR l.""TenLop"" ILIKE @search OR l.""NamHoc"" ILIKE @search OR k.""TenKhoi"" ILIKE @search OR s.""FullName"" ILIKE @search OR s2.""FullName"" ILIKE @search)
                 ORDER BY l.""TenLop"" ASC
                 LIMIT @limit OFFSET @offset";
 
@@ -97,6 +100,8 @@ namespace ClassService.Application.Queries
                     SiSoThucTe = Convert.ToInt32(reader.GetValue(6)),
                     TenKhoi = reader.IsDBNull(7) ? null : reader.GetString(7),
                     TenGiaoVienChuNhiem = reader.IsDBNull(8) ? null : reader.GetString(8),
+                    GiaoVienPhuId = reader.IsDBNull(9) ? null : reader.GetGuid(9),
+                    TenGiaoVienPhu = reader.IsDBNull(10) ? null : reader.GetString(10),
                 });
             }
 

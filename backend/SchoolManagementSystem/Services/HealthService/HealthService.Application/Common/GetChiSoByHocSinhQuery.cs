@@ -36,14 +36,15 @@ namespace HealthService.Application.Queries
             return entities.Select(c =>
             {
                 WhoEvaluationResult? eval = null;
-                if (c.CanNang.HasValue && c.CanNang > 0 && c.ChieuCao.HasValue && c.ChieuCao > 0 && (request.NgaySinh.HasValue || !string.IsNullOrWhiteSpace(request.GioiTinh)))
+                if (c.CanNang.HasValue && c.CanNang > 0 && c.ChieuCao.HasValue && c.ChieuCao > 0 && (request.NgaySinh.HasValue || c.ThangTuoi.HasValue || !string.IsNullOrWhiteSpace(request.GioiTinh)))
                 {
                     eval = WhoGrowthStandardsService.Evaluate(
                         c.CanNang.Value,
                         c.ChieuCao.Value,
                         c.NgayDo,
                         request.NgaySinh,
-                        request.GioiTinh
+                        request.GioiTinh,
+                        c.ThangTuoi
                     );
                 }
                 return NhapChiSoCommandHandler.ToDto(c, eval);
