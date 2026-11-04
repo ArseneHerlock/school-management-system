@@ -64,12 +64,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Cài đặt đồng thời cả .NET 8 và .NET 10 cho toàn bộ các service
+      # Cài đặt .NET 10 cho toàn bộ các service
       - name: Setup .NET SDKs
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
-            8.0.x
             10.0.x
 
       # Đăng nhập GHCR
