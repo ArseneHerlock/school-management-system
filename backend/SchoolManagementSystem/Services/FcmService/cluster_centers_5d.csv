@@ -1,0 +1,5 @@
+cluster_id,cluster_name,cluster_tag,TheChat,NhanThuc,NgonNgu,TinhCamXaHoi,ThamMy,Mean_Score
+1,Cụm 1: Phát triển Toàn diện / Vượt trội (Holistically Advanced / On-Track),Vượt trội,0.949552894289098,0.9463728966372241,0.9309294435475883,0.8719372202840417,0.8444488546102864,0.9086482618736478
+2,Cụm 2: Phát triển Đạt chuẩn / Vững vàng (Developmentally Ready / Age-Appropriate),Đạt chuẩn,0.8988352529267332,0.8844528274779454,0.8076054024190266,0.7495169020761596,0.648121626122722,0.7977064022045174
+3,Cụm 3: Phát triển Không đồng đều / Cần bồi dưỡng phân hóa (Asynchronous / Emerging),Lệch pha,0.7901365417927179,0.804446994395289,0.7037581548319752,0.5749140236330428,0.5527926708646944,0.685209677103544
+4,Cụm 4: Có nguy cơ chậm phát triển / Cần hỗ trợ can thiệp sớm (Developmentally Vulnerable),Cần hỗ trợ,0.6708577972973928,0.44602844956724297,0.48537179964305877,0.4796471103534164,0.3377804277411428,0.4839371169204508

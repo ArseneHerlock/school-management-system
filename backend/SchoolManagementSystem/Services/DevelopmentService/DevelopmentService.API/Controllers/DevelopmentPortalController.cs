@@ -566,14 +566,25 @@ public sealed class DevelopmentPortalController(
             SELECT 
                 a.""ChildId"",
                 a.""Result"",
-                c.""Code"" as ""CriterionCode"",
-                c.""Name"" as ""CriterionName"",
-                c.""DevelopmentDomainId"",
-                d.""Code"" as ""DomainCode"",
-                d.""Name"" as ""DomainName""
+                COALESCE(c.""Code"", dac.""Code"", '') as ""CriterionCode"",
+                COALESCE(c.""Name"", dac.""Name"", '') as ""CriterionName"",
+                COALESCE(c.""DevelopmentDomainId"", dom.""Id"") as ""DevelopmentDomainId"",
+                COALESCE(d.""Code"", dom.""Code"", '') as ""DomainCode"",
+                COALESCE(d.""Name"", dom.""Name"", '') as ""DomainName"",
+                COALESCE(act.""Code"", '') as ""ActivityCode"",
+                COALESCE(act.""Name"", '') as ""ActivityName""
             FROM ""ChildDevelopmentAssessments"" a
-            JOIN ""DevelopmentCriteria"" c ON a.""DevelopmentCriterionId"" = c.""Id""
+            LEFT JOIN ""DevelopmentCriteria"" c ON a.""DevelopmentCriterionId"" = c.""Id""
             LEFT JOIN ""DevelopmentDomains"" d ON c.""DevelopmentDomainId"" = d.""Id""
+            LEFT JOIN ""ActivityCriteria"" dac ON a.""DevelopmentCriterionId"" = dac.""Id""
+            LEFT JOIN ""Activities"" act ON a.""ActivityId"" = act.""Id""
+            LEFT JOIN ""DevelopmentDomains"" dom ON (
+                (act.""Code"" LIKE '%PTTC%' AND act.""Code"" NOT LIKE '%PTTCXH%' AND dom.""Code"" = 'GDMN-PHYSICAL') OR
+                (act.""Code"" LIKE '%PTNT%' AND dom.""Code"" = 'GDMN-COGNITION') OR
+                (act.""Code"" LIKE '%PTNN%' AND dom.""Code"" = 'GDMN-LANGUAGE') OR
+                (act.""Code"" LIKE '%PTTCXH%' AND dom.""Code"" = 'GDMN-SOCIAL-EMOTIONAL') OR
+                (act.""Code"" LIKE '%PTTM%' AND dom.""Code"" = 'GDMN-AESTHETIC')
+            )
         ", ct);
 
         List<Dictionary<string, object?>> oldAssessments;
@@ -621,6 +632,29 @@ public sealed class DevelopmentPortalController(
                 existingMap[cid] = exId;
         }
 
+        var intakeSurveys = await QueryRowsAsync(@"
+            SELECT LOWER(TRIM(""TenTre"")) as ""NormalizedName"", ""KhaoSatDauVao""
+            FROM ""EnrollmentApplications""
+            WHERE ""KhaoSatDauVao"" IS NOT NULL
+        ", ct);
+
+        var intakeSurveyMap = new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase);
+        foreach (var sRow in intakeSurveys)
+        {
+            var name = Convert.ToString(sRow["NormalizedName"]) ?? "";
+            var kVal = sRow["KhaoSatDauVao"];
+            if (kVal != null)
+            {
+                try
+                {
+                    var jsonStr = kVal is string s ? s : kVal.ToString()!;
+                    using var doc = JsonDocument.Parse(jsonStr);
+                    intakeSurveyMap[name] = doc.RootElement.Clone();
+                }
+                catch { }
+            }
+        }
+
         var fcmBaseUrl = Environment.GetEnvironmentVariable("FCM_SERVICE_URL")
                          ?? configuration["FcmService:BaseUrl"]
                          ?? "http://localhost:8008";
@@ -658,6 +692,7 @@ public sealed class DevelopmentPortalController(
             {
                 var isPass = a["Result"] is bool b && b;
                 var code = Convert.ToString(a["CriterionCode"]) ?? "";
+                var actCode = Convert.ToString(a["ActivityCode"]) ?? "";
                 var dName = (Convert.ToString(a["DomainName"]) ?? "").ToLowerInvariant();
 
                 if (Indicator31Features.Contains(code))
@@ -665,15 +700,15 @@ public sealed class DevelopmentPortalController(
                     specificIndicators[code] = isPass ? 1.0 : 0.0;
                 }
 
-                if (dName.Contains("thể chất") || code.Contains("PTTC") || code.StartsWith("phys_"))
+                if (dName.Contains("thể chất") || (actCode.Contains("PTTC") && !actCode.Contains("PTTCXH")) || (code.Contains("PTTC") && !code.Contains("PTTCXH")) || code.StartsWith("phys_"))
                     AddDomain("Thể chất", isPass);
-                else if (dName.Contains("nhận thức") || code.Contains("PTNT") || code.StartsWith("cog_"))
+                else if (dName.Contains("nhận thức") || actCode.Contains("PTNT") || code.Contains("PTNT") || code.StartsWith("cog_"))
                     AddDomain("Nhận thức", isPass);
-                else if (dName.Contains("ngôn ngữ") || code.Contains("PTNN") || code.StartsWith("lang_"))
+                else if (dName.Contains("ngôn ngữ") || actCode.Contains("PTNN") || code.Contains("PTNN") || code.StartsWith("lang_"))
                     AddDomain("Ngôn ngữ", isPass);
-                else if (dName.Contains("tình cảm") || code.Contains("PTTCXH") || code.StartsWith("soc_"))
+                else if (dName.Contains("tình cảm") || actCode.Contains("PTTCXH") || code.Contains("PTTCXH") || code.StartsWith("soc_"))
                     AddDomain("Tình cảm - Xã hội", isPass);
-                else if (dName.Contains("thẩm m") || code.Contains("PTTM") || code.StartsWith("aes_"))
+                else if (dName.Contains("thẩm m") || actCode.Contains("PTTM") || code.Contains("PTTM") || code.StartsWith("aes_"))
                     AddDomain("Thẩm mĩ", isPass);
             }
 
@@ -692,52 +727,79 @@ public sealed class DevelopmentPortalController(
 
             var totalAssessed = domainStats.Values.Sum(v => v.Total);
             var totalPassed = domainStats.Values.Sum(v => v.Pass);
-            // Khi chưa có đánh giá nào, truyền đúng 0.0 để thuật toán FCM tự tính khoảng cách chuẩn tới các tâm cụm
             var overallRate = totalAssessed > 0 ? (double)totalPassed / totalAssessed : 0.0;
+            var childNameNorm = (Convert.ToString(child["TenHocSinh"]) ?? "").Trim().ToLowerInvariant();
+            var features5D = new Dictionary<string, double>();
 
-            var features = new Dictionary<string, double>();
-
-            // Nếu Admin cung cấp bảng khảo sát đầu vào (Intake Survey) trực tiếp cho trẻ:
-            if (body.TryGetProperty("intakeFeatures", out var intFeatsElem) &&
-                intFeatsElem.ValueKind == JsonValueKind.Object &&
-                intFeatsElem.TryGetProperty(cIdStr, out var childIntake) &&
-                childIntake.ValueKind == JsonValueKind.Object)
+            if (totalAssessed > 0)
             {
-                foreach (var featCode in Indicator31Features)
-                {
-                    if (childIntake.TryGetProperty(featCode, out var val) && val.TryGetDouble(out var dVal))
-                        features[featCode] = dVal;
-                    else
-                        features[featCode] = 0.5;
-                }
+                features5D["TheChat"] = domainStats["Thể chất"].Total > 0 ? Math.Round((double)domainStats["Thể chất"].Pass / domainStats["Thể chất"].Total, 3) : Math.Round(overallRate, 3);
+                features5D["NhanThuc"] = domainStats["Nhận thức"].Total > 0 ? Math.Round((double)domainStats["Nhận thức"].Pass / domainStats["Nhận thức"].Total, 3) : Math.Round(overallRate, 3);
+                features5D["NgonNgu"] = domainStats["Ngôn ngữ"].Total > 0 ? Math.Round((double)domainStats["Ngôn ngữ"].Pass / domainStats["Ngôn ngữ"].Total, 3) : Math.Round(overallRate, 3);
+                features5D["TinhCamXaHoi"] = domainStats["Tình cảm - Xã hội"].Total > 0 ? Math.Round((double)domainStats["Tình cảm - Xã hội"].Pass / domainStats["Tình cảm - Xã hội"].Total, 3) : Math.Round(overallRate, 3);
+                features5D["ThamMy"] = domainStats["Thẩm mĩ"].Total > 0 ? Math.Round((double)domainStats["Thẩm mĩ"].Pass / domainStats["Thẩm mĩ"].Total, 3) : Math.Round(overallRate, 3);
             }
             else
             {
-                foreach (var featCode in Indicator31Features)
+                // Trẻ mới nhập học: Lấy bảng khảo sát đầu vào (Intake Survey) 31 chỉ số do phụ huynh điền
+                JsonElement? childIntake = null;
+                if (body.TryGetProperty("intakeFeatures", out var intFeatsElem) &&
+                    intFeatsElem.ValueKind == JsonValueKind.Object &&
+                    intFeatsElem.TryGetProperty(cIdStr, out var cIntake) &&
+                    cIntake.ValueKind == JsonValueKind.Object)
                 {
-                    if (featCode == "aes_special_talent")
+                    childIntake = cIntake;
+                }
+                else if (intakeSurveyMap.TryGetValue(childNameNorm, out var survElem) && survElem.ValueKind == JsonValueKind.Object)
+                {
+                    childIntake = survElem;
+                }
+
+                if (childIntake.HasValue)
+                {
+                    var physList = new List<double>();
+                    var cogList = new List<double>();
+                    var langList = new List<double>();
+                    var socList = new List<double>();
+                    var aesList = new List<double>();
+
+                    foreach (var prop in childIntake.Value.EnumerateObject())
                     {
-                        features[featCode] = specificIndicators.TryGetValue(featCode, out var stVal) ? stVal : 0.0;
-                        continue;
+                        var pName = prop.Name.ToLowerInvariant();
+                        double val = 0.5;
+                        if (prop.Value.ValueKind == JsonValueKind.Number && prop.Value.TryGetDouble(out var dv))
+                            val = dv;
+                        else if (prop.Value.ValueKind == JsonValueKind.String && double.TryParse(prop.Value.GetString(), CultureInfo.InvariantCulture, out var dv2))
+                            val = dv2;
+
+                        val = Math.Max(0.0, Math.Min(1.0, val));
+
+                        if (pName.StartsWith("phys")) physList.Add(val);
+                        else if (pName.StartsWith("cog")) cogList.Add(val);
+                        else if (pName.StartsWith("lang")) langList.Add(val);
+                        else if (pName.StartsWith("soc")) socList.Add(val);
+                        else if (pName.StartsWith("aes")) aesList.Add(val);
                     }
-                    if (specificIndicators.TryGetValue(featCode, out var val))
-                    {
-                        features[featCode] = val;
-                        continue;
-                    }
-                    var prefix = featCode.Split('_')[0];
-                    if (DomainPrefixMap.TryGetValue(prefix, out var dName) && domainStats.TryGetValue(dName, out var dStat) && dStat.Total > 0)
-                    {
-                        features[featCode] = Math.Round((double)dStat.Pass / dStat.Total, 3);
-                    }
-                    else
-                    {
-                        features[featCode] = Math.Round(overallRate, 3);
-                    }
+
+                    // Tính trung bình cộng theo 5 lĩnh vực
+                    features5D["TheChat"] = physList.Count > 0 ? Math.Round(physList.Average(), 3) : 0.88;
+                    features5D["NhanThuc"] = cogList.Count > 0 ? Math.Round(cogList.Average(), 3) : 0.88;
+                    features5D["NgonNgu"] = langList.Count > 0 ? Math.Round(langList.Average(), 3) : 0.82;
+                    features5D["TinhCamXaHoi"] = socList.Count > 0 ? Math.Round(socList.Average(), 3) : 0.75;
+                    features5D["ThamMy"] = aesList.Count > 0 ? Math.Round(aesList.Average(), 3) : 0.60;
+                }
+                else
+                {
+                    // Điểm khởi điểm chuẩn GDMN
+                    features5D["TheChat"] = 0.88;
+                    features5D["NhanThuc"] = 0.88;
+                    features5D["NgonNgu"] = 0.82;
+                    features5D["TinhCamXaHoi"] = 0.75;
+                    features5D["ThamMy"] = 0.60;
                 }
             }
 
-            var reqJson = JsonSerializer.Serialize(new { child_id = cIdStr, features });
+            var reqJson = JsonSerializer.Serialize(new { child_id = cIdStr, features = features5D });
             using var resp = await httpClient.PostAsync(
                 $"{fcmBaseUrl.TrimEnd('/')}/api/v1/fcm/predict",
                 new StringContent(reqJson, Encoding.UTF8, "application/json"),
@@ -755,7 +817,7 @@ public sealed class DevelopmentPortalController(
             var clusterTag = fcmData.TryGetProperty("cluster_tag", out var ctProp) ? ctProp.GetString() : "";
             var memberships = fcmData.GetProperty("memberships");
             var radarScores = fcmData.GetProperty("radar_scores");
-            var featuresSnapshot = fcmData.TryGetProperty("features_snapshot", out var fsProp) ? fsProp : default;
+            var featuresSnapshot = fcmData.TryGetProperty("features_5d", out var fsProp) ? fsProp : (fcmData.TryGetProperty("radar_scores", out var rsProp) ? rsProp : default);
 
             int? prevClusterId = prevClusterMap.TryGetValue(cIdStr, out var pcl) ? pcl : null;
             var trend = "MAINTAIN";
@@ -1933,16 +1995,46 @@ public sealed class DevelopmentPortalController(
 
     [HttpGet("api/development/activities-with-criteria")]
     [HttpGet("api/activities-with-criteria")]
-    public async Task<IActionResult> GetActivitiesWithCriteria(CancellationToken ct)
+    public async Task<IActionResult> GetActivitiesWithCriteria(
+        [FromQuery] string? classId,
+        [FromQuery] string? scope,
+        CancellationToken ct)
     {
         await EnsureActivityCriteriaTableAsync(ct);
 
-        var acts = await QueryRowsAsync(@"
-            SELECT ""Id"", ""Code"", ""Name"", ""Description"", ""Instructions"", ""MinAgeMonths"", ""MaxAgeMonths"", ""IsActive""
-            FROM ""Activities""
-            WHERE ""IsActive"" = true
-            ORDER BY ""Name"" ASC
-        ", ct);
+        var whereClauses = new List<string> { @"a.""IsActive"" = true" };
+        var queryParams = new List<(string Name, object? Value)>();
+
+        if (!string.IsNullOrWhiteSpace(classId) && Guid.TryParse(classId, out var clsGuid))
+        {
+            whereClauses.Add(@"(a.""LopId"" = @clsId OR a.""Scope"" = 'SCHOOL' OR a.""LopId"" IS NULL)");
+            queryParams.Add(("@clsId", clsGuid));
+        }
+        else if (string.Equals(scope, "SCHOOL", StringComparison.OrdinalIgnoreCase))
+        {
+            whereClauses.Add(@"(a.""Scope"" = 'SCHOOL' OR a.""LopId"" IS NULL)");
+        }
+        else if (string.Equals(scope, "CLASS", StringComparison.OrdinalIgnoreCase))
+        {
+            whereClauses.Add(@"(a.""Scope"" = 'CLASS' AND a.""LopId"" IS NOT NULL)");
+        }
+
+        var whereSql = "WHERE " + string.Join(" AND ", whereClauses);
+
+        var acts = await QueryRowsAsync($@"
+            SELECT 
+                a.""Id"", a.""Code"", a.""Name"", a.""Description"", a.""Instructions"", 
+                a.""MinAgeMonths"", a.""MaxAgeMonths"", a.""IsActive"",
+                COALESCE(a.""Scope"", 'SCHOOL') as ""Scope"",
+                a.""LopId"",
+                COALESCE(l.""TenLop"", '') as ""TenLop"",
+                COALESCE(a.""DomainCode"", 'GDMN-PHYSICAL') as ""DomainCode"",
+                COALESCE(a.""DomainName"", 'Thể chất') as ""DomainName""
+            FROM ""Activities"" a
+            LEFT JOIN ""Lop"" l ON a.""LopId"" = l.""Id""
+            {whereSql}
+            ORDER BY CASE WHEN a.""Scope"" = 'SCHOOL' THEN 0 ELSE 1 END, a.""Name"" ASC
+        ", ct, queryParams.ToArray());
 
         var allCriteria = await QueryRowsAsync(@"
             SELECT ""Id"", ""ActivityId"", ""Code"", ""Name"", ""Description"", ""ObservationGuide"", ""SortOrder""
@@ -1960,6 +2052,11 @@ public sealed class DevelopmentPortalController(
             var actName = Convert.ToString(a["Name"]) ?? "";
             var actCode = Convert.ToString(a["Code"]) ?? "";
             var desc = Convert.ToString(a["Description"]) ?? "";
+            var actScope = Convert.ToString(a["Scope"]) ?? "SCHOOL";
+            var lopId = a["LopId"];
+            var tenLop = Convert.ToString(a["TenLop"]) ?? "";
+            var dCode = Convert.ToString(a["DomainCode"]) ?? "GDMN-PHYSICAL";
+            var dName = Convert.ToString(a["DomainName"]) ?? "Thể chất";
 
             if (!critByAct.TryGetValue(actId, out var crits) || crits.Count == 0)
             {
@@ -1979,6 +2076,11 @@ public sealed class DevelopmentPortalController(
                 code = actCode,
                 name = actName,
                 description = desc,
+                scope = actScope,
+                classId = lopId,
+                className = tenLop,
+                domainCode = dCode,
+                domainName = dName,
                 criteria = crits.Select(c => new
                 {
                     id = Convert.ToString(c["Id"]),
@@ -1991,6 +2093,117 @@ public sealed class DevelopmentPortalController(
         }
 
         return Ok(result);
+    }
+
+    [HttpPost("api/development/activities")]
+    [HttpPost("api/activities")]
+    public async Task<IActionResult> CreateActivity([FromBody] JsonElement body, CancellationToken ct)
+    {
+        string GetStr(string prop) => body.TryGetProperty(prop, out var v) && v.ValueKind != JsonValueKind.Null ? v.ToString().Trim() : string.Empty;
+
+        var name = GetStr("name");
+        if (string.IsNullOrWhiteSpace(name))
+            return BadRequest(new { error = "Vui lòng nhập tên hoạt động rèn luyện." });
+
+        var scope = GetStr("scope");
+        if (string.IsNullOrWhiteSpace(scope)) scope = "SCHOOL";
+
+        Guid? lopId = null;
+        var classIdStr = GetStr("classId");
+        if (Guid.TryParse(classIdStr, out var cGuid))
+        {
+            lopId = cGuid;
+            scope = "CLASS";
+        }
+
+        var domainCode = GetStr("domainCode");
+        var domainName = GetStr("domainName");
+
+        if (string.IsNullOrWhiteSpace(domainCode) || string.IsNullOrWhiteSpace(domainName))
+        {
+            var domain = GetStr("domain");
+            if (domain.Contains("nhận thức", StringComparison.OrdinalIgnoreCase) || domain.Contains("cog", StringComparison.OrdinalIgnoreCase))
+            {
+                domainCode = "GDMN-COGNITION";
+                domainName = "Nhận thức";
+            }
+            else if (domain.Contains("ngôn ngữ", StringComparison.OrdinalIgnoreCase) || domain.Contains("lang", StringComparison.OrdinalIgnoreCase))
+            {
+                domainCode = "GDMN-LANGUAGE";
+                domainName = "Ngôn ngữ";
+            }
+            else if (domain.Contains("tình cảm", StringComparison.OrdinalIgnoreCase) || domain.Contains("xã hội", StringComparison.OrdinalIgnoreCase) || domain.Contains("soc", StringComparison.OrdinalIgnoreCase))
+            {
+                domainCode = "GDMN-SOCIAL-EMOTIONAL";
+                domainName = "Tình cảm - Xã hội";
+            }
+            else if (domain.Contains("thẩm m", StringComparison.OrdinalIgnoreCase) || domain.Contains("aes", StringComparison.OrdinalIgnoreCase))
+            {
+                domainCode = "GDMN-AESTHETIC";
+                domainName = "Thẩm mỹ";
+            }
+            else
+            {
+                domainCode = "GDMN-PHYSICAL";
+                domainName = "Thể chất";
+            }
+        }
+
+        var code = GetStr("code");
+        if (string.IsNullOrWhiteSpace(code))
+        {
+            var prefix = domainCode switch
+            {
+                "GDMN-COGNITION" => "GDMN-ACT-PTNT",
+                "GDMN-LANGUAGE" => "GDMN-ACT-PTNN",
+                "GDMN-SOCIAL-EMOTIONAL" => "GDMN-ACT-PTTCXH",
+                "GDMN-AESTHETIC" => "GDMN-ACT-PTTM",
+                _ => "GDMN-ACT-PTTC"
+            };
+            code = $"{prefix}-{DateTime.UtcNow:MMdd}-{Guid.NewGuid().ToString("N")[..4].ToUpper()}";
+        }
+
+        var desc = GetStr("description");
+        var instructions = GetStr("instructions");
+        int minAge = body.TryGetProperty("minAgeMonths", out var mi) && mi.TryGetInt32(out var miVal) ? miVal : 18;
+        int maxAge = body.TryGetProperty("maxAgeMonths", out var ma) && ma.TryGetInt32(out var maVal) ? maVal : 72;
+        var newId = Guid.NewGuid();
+
+        await ExecuteAsync(@"
+            INSERT INTO ""Activities"" (
+                ""Id"", ""Code"", ""Name"", ""Description"", ""Instructions"", ""MinAgeMonths"", ""MaxAgeMonths"",
+                ""IsActive"", ""Scope"", ""LopId"", ""DomainCode"", ""DomainName"", ""CreatedAt""
+            ) VALUES (
+                @id, @code, @name, @desc, @instructions, @minAge, @maxAge,
+                true, @scope, @lopId, @dCode, @dName, NOW()
+            )
+        ", ct, 
+        ("@id", newId), ("@code", code), ("@name", name), ("@desc", desc), ("@instructions", instructions),
+        ("@minAge", minAge), ("@maxAge", maxAge), ("@scope", scope), ("@lopId", (object?)lopId ?? DBNull.Value),
+        ("@dCode", domainCode), ("@dName", domainName));
+
+        var crits = await SeedDefaultCriteriaForActivityAsync(newId, name, ct);
+
+        return Ok(new
+        {
+            id = newId,
+            code,
+            name,
+            description = desc,
+            scope,
+            classId = lopId,
+            domainCode,
+            domainName,
+            criteria = crits
+        });
+    }
+
+    [HttpDelete("api/development/activities/{id:guid}")]
+    [HttpDelete("api/activities/{id:guid}")]
+    public async Task<IActionResult> DeleteActivity(Guid id, CancellationToken ct)
+    {
+        await ExecuteAsync(@"UPDATE ""Activities"" SET ""IsActive"" = false WHERE ""Id"" = @id", ct, ("@id", id));
+        return Ok(new { success = true, message = "Đã ẩn hoạt động thành công." });
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -2822,5 +3035,114 @@ public sealed class DevelopmentPortalController(
         }
 
         return BadRequest(new { error = "Hành động không hợp lệ (SAVE_DRAFT, SUBMIT_REPORT, APPROVE_REPORT, REQUEST_REVISION)." });
+    }
+
+    // -------------------------------------------------------------
+    // 9. INCIDENT & SAFETY REPORTS (/api/development/incidents)
+    // -------------------------------------------------------------
+    [HttpGet("api/development/incidents")]
+    public async Task<IActionResult> GetIncidents(
+        [FromQuery] string? classId,
+        [FromQuery] string? childId,
+        [FromQuery] int? month,
+        [FromQuery] int? year,
+        CancellationToken ct)
+    {
+        var sql = @"
+            SELECT 
+                i.*,
+                s.""TenHocSinh"",
+                s.""NgaySinh"",
+                s.""GioiTinh"",
+                l.""TenLop""
+            FROM ""IncidentReports"" i
+            JOIN ""HocSinh"" s ON i.""ChildId"" = s.""Id""
+            LEFT JOIN ""Lop"" l ON i.""ClassId"" = l.""Id""
+            WHERE 1=1
+        ";
+        var pars = new List<(string, object?)>();
+
+        if (!string.IsNullOrWhiteSpace(classId) && Guid.TryParse(classId, out var cGuid))
+        {
+            sql += " AND i.\"ClassId\" = @clsId";
+            pars.Add(("@clsId", cGuid));
+        }
+
+        if (!string.IsNullOrWhiteSpace(childId) && Guid.TryParse(childId, out var chGuid))
+        {
+            sql += " AND i.\"ChildId\" = @childId";
+            pars.Add(("@childId", chGuid));
+        }
+
+        if (month.HasValue && month.Value > 0)
+        {
+            sql += " AND EXTRACT(MONTH FROM i.\"IncidentDate\") = @month";
+            pars.Add(("@month", month.Value));
+        }
+
+        if (year.HasValue && year.Value > 0)
+        {
+            sql += " AND EXTRACT(YEAR FROM i.\"IncidentDate\") = @year";
+            pars.Add(("@year", year.Value));
+        }
+
+        sql += " ORDER BY i.\"IncidentDate\" DESC";
+
+        var rows = await QueryRowsAsync(sql, ct, pars.ToArray());
+        return Ok(rows);
+    }
+
+    [HttpPost("api/development/incidents")]
+    public async Task<IActionResult> PostIncident([FromBody] JsonElement body, CancellationToken ct)
+    {
+        string GetStr(string prop) =>
+            body.TryGetProperty(prop, out var v) && v.ValueKind != JsonValueKind.Null ? v.ToString() : string.Empty;
+
+        var childIdStr = GetStr("childId");
+        var classIdStr = GetStr("classId");
+        var incidentType = GetStr("incidentType");
+        var severity = string.IsNullOrWhiteSpace(GetStr("severity")) ? "NHE" : GetStr("severity");
+        var location = GetStr("location");
+        var description = GetStr("description");
+        var initialTreatment = GetStr("initialTreatment");
+        var handledBy = GetStr("handledBy");
+        var parentNotified = !body.TryGetProperty("parentNotified", out var pn) || pn.ValueKind != JsonValueKind.False;
+        var parentFeedback = GetStr("parentFeedback");
+        var resolutionStatus = string.IsNullOrWhiteSpace(GetStr("resolutionStatus")) ? "DA_XU_LY" : GetStr("resolutionStatus");
+        var createdBy = GetStr("createdBy");
+
+        if (!Guid.TryParse(childIdStr, out var chGuid))
+            return BadRequest(new { error = "childId không hợp lệ" });
+
+        Guid? clsGuid = Guid.TryParse(classIdStr, out var cGuid) ? cGuid : null;
+
+        var insSql = @"
+            INSERT INTO ""IncidentReports"" (
+                ""ChildId"", ""ClassId"", ""IncidentDate"", ""IncidentType"", ""Severity"",
+                ""Location"", ""Description"", ""InitialTreatment"", ""HandledBy"",
+                ""ParentNotified"", ""ParentFeedback"", ""ResolutionStatus"", ""CreatedBy""
+            ) VALUES (
+                @chId, @clsId, NOW(), @type, @sev,
+                @loc, @desc, @treat, @hand,
+                @pNotif, @pFeed, @resStat, @crBy
+            ) RETURNING ""Id"";
+        ";
+
+        var idRows = await QueryRowsAsync(insSql, ct,
+            ("@chId", chGuid),
+            ("@clsId", (object?)clsGuid ?? DBNull.Value),
+            ("@type", incidentType),
+            ("@sev", severity),
+            ("@loc", location),
+            ("@desc", description),
+            ("@treat", initialTreatment),
+            ("@hand", handledBy),
+            ("@pNotif", parentNotified),
+            ("@pFeed", parentFeedback),
+            ("@resStat", resolutionStatus),
+            ("@crBy", createdBy));
+
+        var newId = idRows.FirstOrDefault()?["Id"];
+        return Ok(new { success = true, id = newId, message = "Đã lưu biên bản sự cố thành công!" });
     }
 }

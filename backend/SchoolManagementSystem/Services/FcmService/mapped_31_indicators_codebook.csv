@@ -1,32 +1,32 @@
 id,mt_code,edi_col,domain,feature_name,desc_vn
 1,MT 2,ikf8_4,Thể chất,phys_balance_walk,"Giữ thăng bằng cơ thể khi vận động (đi thăng bằng, đi lùi)"
-2,MT 4,ikf9_4,Thể chất,phys_hold_pencil,"Phối hợp tay - mắt trong vận động (cầm bút, cọ vẽ)"
+2,MT 9 (a),ikf10_4,Thể chất,phys_small_objects,"Khéo léo cử động bàn tay, cầm nắm đồ vật nhỏ"
 3,Mục 4 (a),ise58a_4,Thể chất,phys_self_clean,"Tự rửa tay bằng xà phòng, lau mặt, đánh răng"
 4,Mục 4 (b),ikf6_4,Thể chất,phys_toilet_dress,"Tự đi vệ sinh, tự thay quần áo khi bị ướt/bẩn"
-5,MT 9 (a),ikf10_4,Thể chất,phys_small_objects,"Khéo léo cử động bàn tay, cầm nắm đồ vật nhỏ"
-6,MT 14,ikf12_4,Thể chất,phys_stamina_active,"Tự phục vụ, tham gia sinh hoạt không mệt mỏi"
-7,MT 21,ise18_4,Nhận thức,cog_curiosity_env,"Quan tâm đến thay đổi môi trường xung quanh, tò mò"
+5,MT 14,ikf12_4,Thể chất,phys_stamina_active,"Thể lực bền bỉ, tham gia sinh hoạt không mệt mỏi"
+6,Mục 1,ikf3_4,Thể chất,phys_good_immunity,"Sức đề kháng tốt, không ốm yếu mệt mỏi (đã đảo chiều)"
+7,MT 21,ise18_4,Nhận thức,cog_curiosity_env,"Quan tâm đến thay đổi môi trường xung quanh, tò mò tìm hiểu"
 8,MT 25,ibhs27_4,Nhận thức,cog_classify_objects,Phân loại các đối tượng theo 1 - 2 dấu hiệu
 9,MT 28,ise22_4,Nhận thức,cog_solve_problems,Sử dụng cách thức giải quyết vấn đề đơn giản
 10,MT 33,ibhs29_4,Nhận thức,cog_count_20,"Gộp hai nhóm đối tượng, đếm và nói kết quả (đến 20)"
-11,MT 34,ibhs28_4,Nhận thức,cog_association,Tách một nhóm đối tượng thành hai nhóm nhỏ (liên tưởng)
+11,MT 34,ibhs28_4,Nhận thức,cog_association,Tách một nhóm đối tượng thành hai nhóm nhỏ (liên tưởng quy luật)
 12,MT 35,ibhs30_4,Nhận thức,cog_count_10,Sử dụng các số từ 1 - 5 chỉ số lượng (đếm đến 10)
-13,MT 38 (a),ibhs32_4,Nhận thức,cog_geometry_shape,Nhận biết hình dạng hình học cơ bản
-14,MT 38 (b),ibhs31_4,Nhận thức,cog_compare_numbers,"So sánh số lượng, phân biệt số lớn hơn/nhỏ hơn"
-15,MT 45,ia5_4,Ngôn ngữ,lang_communicate_clear,"Giao tiếp rõ ràng, người nghe dễ hiểu"
-16,MT 53 (a),ise23_4,Ngôn ngữ,lang_follow_commands,Thực hiện mệnh lệnh/chỉ dẫn liên tiếp của cô
-17,MT 53 (b),ibhs2_4,Ngôn ngữ,lang_listen_classroom,Lắng nghe và hiểu từ ngữ giảng dạy trên lớp
-18,MT 56,ibhs1_4,Ngôn ngữ,lang_appropriate_words,"Nói rõ ràng, sử dụng từ ngữ phù hợp ngữ cảnh"
-19,MT 59,ibhs3_4,Ngôn ngữ,lang_tell_story,Kể lại sự việc theo trình tự (biết kể chuyện)
-20,MT 60,ibhs13_4,Ngôn ngữ,lang_rhyme_poetry,"Nhận biết từ có vần tương tự, đọc thơ/ca dao"
-21,MT 64,ise7_4,Ngôn ngữ,lang_voice_control,"Tự kiềm chế, điều chỉnh giọng nói phù hợp hoàn cảnh"
-22,MT 65,ibhs7_4,Ngôn ngữ,lang_clear_pronounce,"Phát âm các tiếng rõ ràng, không nói ngọng"
-23,MT 66,ibhs9_4,Ngôn ngữ,lang_book_interest,"Hứng thú với sách truyện, tự chọn sách xem"
-24,MT 70,ibhs21_4,Ngôn ngữ,lang_write_name,"Sử dụng ký hiệu để viết, tự viết đúng tên mình"
-25,MT 74 (a),ise14_4,Tình cảm - Xã hội,soc_finish_task_ontime,Cố gắng hoàn thành công việc được giao đúng giờ
-26,MT 74 (b),ise29_4,Tình cảm - Xã hội,soc_tidy_toys,Giúp dọn dẹp đồ chơi bừa bãi sau khi chơi
-27,Mục 28,ise51_4,Tình cảm - Xã hội,soc_emotion_stability,"Ổn định cảm xúc, không ủ rũ buồn rầu (đã đảo chiều)"
-28,MT 80,ise5_4,Tình cảm - Xã hội,soc_obey_rules,"Thực hiện quy định ở lớp, vâng lời và kỷ luật"
-29,MT 83,ise48_4,Tình cảm - Xã hội,soc_wait_turn,Kiên nhẫn chờ đến lượt khi tham gia chơi (đã đảo chiều)
-30,MT 97/99,ibhs18_4,Thẩm mĩ,aes_draw_creative,"Hứng thú và biết sử dụng dụng cụ tạo hình, vẽ tranh"
-31,MT 93/105,ibhs34a_4,Thẩm mĩ,aes_special_talent,"Thể hiện năng khiếu đặc biệt về âm nhạc, nghệ thuật, tạo hình"
+13,MT 38 (a),ibhs32_4,Nhận thức,cog_geometry_shape,Nhận biết các hình dạng hình học cơ bản
+14,MT 45,ia5_4,Ngôn ngữ,lang_communicate_clear,"Giao tiếp rõ ràng, người nghe dễ hiểu"
+15,MT 53 (a),ise23_4,Ngôn ngữ,lang_follow_commands,Thực hiện mệnh lệnh/chỉ dẫn liên tiếp của cô
+16,MT 53 (b),ibhs2_4,Ngôn ngữ,lang_listen_classroom,Lắng nghe và hiểu từ ngữ giảng dạy trên lớp
+17,MT 56,ibhs1_4,Ngôn ngữ,lang_appropriate_words,"Nói rõ ràng, sử dụng từ ngữ phù hợp ngữ cảnh"
+18,MT 59,ibhs3_4,Ngôn ngữ,lang_tell_story,Kể lại sự việc theo trình tự (biết kể chuyện ngắn)
+19,MT 60,ibhs13_4,Ngôn ngữ,lang_rhyme_poetry,"Nhận biết từ có vần tương tự, đọc thơ/ca dao"
+20,MT 65,ibhs7_4,Ngôn ngữ,lang_clear_pronounce,"Phát âm các tiếng rõ ràng, không nói ngọng"
+21,MT 70,ibhs21_4,Ngôn ngữ,lang_write_name,"Sử dụng ký hiệu để viết, tự viết đúng tên mình"
+22,MT 74 (a),ise14_4,Tình cảm - Xã hội,soc_finish_task_ontime,Cố gắng hoàn thành công việc được giao đúng giờ
+23,MT 74 (b),ise29_4,Tình cảm - Xã hội,soc_tidy_toys,Giúp dọn dẹp đồ chơi bừa bãi sau khi chơi
+24,Mục 28,ise51_4,Tình cảm - Xã hội,soc_emotion_stability,"Ổn định cảm xúc, vui tươi, không ủ rũ (đã đảo chiều)"
+25,MT 80,ise5_4,Tình cảm - Xã hội,soc_obey_rules,"Thực hiện quy định ở lớp, vâng lời và kỷ luật"
+26,MT 83,ise48_4,Tình cảm - Xã hội,soc_wait_turn,Kiên nhẫn chờ đến lượt khi tham gia chơi (đã đảo chiều)
+27,MT 92,ibhs4_4,Thẩm mỹ,aes_imaginative_play,"Tích cực tham gia trò chơi tưởng tượng, đóng vai nghệ thuật"
+28,MT 94,ikf9_4,Thẩm mỹ,aes_hold_brush_pencil,"Phối hợp tay - mắt khéo léo khi cầm cọ vẽ, bút vẽ tạo hình"
+29,MT 97,ibhs18_4,Thẩm mỹ,aes_art_tools_interest,"Hứng thú say mê với các dụng cụ vẽ tranh, tạo hình"
+30,MT 99,ise17_4,Thẩm mỹ,aes_neat_careful_work,"Sản phẩm tạo hình cẩn thận, sắp xếp gọn gàng thẩm mỹ"
+31,MT 105,ibhs34a_4,Thẩm mỹ,aes_special_talent,"Thể hiện năng khiếu đặc biệt về âm nhạc, nghệ thuật, tạo hình"

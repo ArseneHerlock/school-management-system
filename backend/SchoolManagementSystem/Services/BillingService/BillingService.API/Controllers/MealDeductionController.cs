@@ -73,6 +73,31 @@ public sealed class MealDeductionController(BillingDbContext db) : ControllerBas
         return await cmd.ExecuteNonQueryAsync(ct);
     }
 
+    [HttpGet("api/billing/fees-catalog")]
+    public async Task<IActionResult> GetFeesCatalog(CancellationToken ct)
+    {
+        var rows = await QueryRowsAsync(@"
+            SELECT ""Id"", ""Name"", ""Description"", ""ChargeType"", ""Amount"", ""Unit"", ""SchoolYear"", ""IsActive""
+            FROM ""fees""
+            WHERE ""IsActive"" = true
+            ORDER BY ""Amount"" DESC
+        ", ct);
+        return Ok(rows);
+    }
+
+    [HttpGet("api/billing/invoices/{id:guid}/items")]
+    public async Task<IActionResult> GetInvoiceItems(Guid id, CancellationToken ct)
+    {
+        var rows = await QueryRowsAsync(@"
+            SELECT it.""Id"", it.""InvoiceId"", it.""FeeId"", it.""Description"", it.""Quantity"", it.""UnitPrice"", f.""ChargeType""
+            FROM ""invoice_items"" it
+            LEFT JOIN ""fees"" f ON it.""FeeId"" = f.""Id""
+            WHERE it.""InvoiceId"" = @id
+            ORDER BY it.""UnitPrice"" DESC
+        ", ct, ("@id", id));
+        return Ok(rows);
+    }
+
     [HttpGet("api/billing/meal-deduction")]
     [HttpGet("api/tuition/meal-deduction")]
     public async Task<IActionResult> GetMealDeduction(

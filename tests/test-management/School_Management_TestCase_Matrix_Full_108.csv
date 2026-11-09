@@ -1,0 +1,325 @@
+﻿Test Case ID,Phân Hệ (Module),Chức Năng (Feature),Kịch Bản Kiểm Thử (Test Scenario),Loại Test,Mức Độ Nghiêm Trọng,Độ Ưu Tiên,Tiền Điều Kiện,Các Bước Thực Hiện,Dữ Liệu Kiểm Thử,Kết Quả Mong Đợi,Kết Quả Thực Tế,Trạng Thái (Status),Tự Động Hóa?,Mã Script Tự Động (Vitest Ref)
+TC-ATT-001,Điểm danh & Chuyên cần,Attendance Summary Calculations,should return zero metrics when attendance list is empty,Unit / Edge Case,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),attendance.test.ts#TC-ATT-001
+TC-ATT-002,Điểm danh & Chuyên cần,Attendance Summary Calculations,should correctly calculate 100% attendance rate when all students are present,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),attendance.test.ts#TC-ATT-002
+TC-ATT-003,Điểm danh & Chuyên cần,Attendance Summary Calculations,should calculate mixed statuses accurately including late arrival,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),attendance.test.ts#TC-ATT-003
+TC-ATT-004,Điểm danh & Chuyên cần,Attendance Summary Calculations,should handle case-insensitive and unaccented status aliases,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),attendance.test.ts#TC-ATT-004
+TC-ATT-005,Điểm danh & Chuyên cần,Attendance Record Validation,should pass validation for a valid attendance record,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),attendance.test.ts#TC-ATT-005
+TC-ATT-006,Điểm danh & Chuyên cần,Attendance Record Validation,should reject record missing student ID,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),attendance.test.ts#TC-ATT-006
+TC-ATT-007,Điểm danh & Chuyên cần,Attendance Record Validation,should reject malformed date format,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),attendance.test.ts#TC-ATT-007
+TC-ATT-008,Điểm danh & Chuyên cần,Attendance Record Validation,should reject arrival time after departure time,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),attendance.test.ts#TC-ATT-008
+TC-ATT-009,Điểm danh & Chuyên cần,Attendance Record Validation,should reject unsupported status value,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),attendance.test.ts#TC-ATT-009
+TC-AUTH-001,Xác thực & Token,Token Storage Operations (Local Storage),should return null when access token does not exist,Unit / Edge Case,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-001
+TC-AUTH-002,Xác thực & Token,Token Storage Operations (Local Storage),should save and retrieve access token correctly,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-002
+TC-AUTH-003,Xác thực & Token,Token Storage Operations (Local Storage),should remove token when setAccessToken is passed null or empty,Unit / Edge Case,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-003
+TC-AUTH-004,Xác thực & Token,Token Storage Operations (Local Storage),should set and get password change token,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-004
+TC-AUTH-005,Xác thực & Token,JWT Decoding & Parsing,should decode valid JWT payload with standard claims,Unit / Security,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-005
+TC-AUTH-006,Xác thực & Token,JWT Decoding & Parsing,should decode UTF-8 characters and Vietnamese accents correctly,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-006
+TC-AUTH-007,Xác thực & Token,JWT Decoding & Parsing,should return null for malformed or non-JWT strings,Unit / Security,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-007
+TC-AUTH-008,Xác thực & Token,Token Expiration Check,should identify an active (non-expired) token,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-008
+TC-AUTH-009,Xác thực & Token,Token Expiration Check,should identify an expired token,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-009
+TC-AUTH-010,Xác thực & Token,Token Expiration Check,should return expired for token without exp claim or invalid token,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-010
+TC-AUTH-011,Xác thực & Token,Token Expiration Check,should handle clock skew parameter,Unit / Boundary,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-011
+TC-AUTH-012,Xác thực & Token,Current User Claim Mapping,should return null when no token is present,Unit / Edge Case,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-012
+TC-AUTH-013,Xác thực & Token,Current User Claim Mapping,should map Microsoft WCF / standard claims to unified CurrentUser object,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-013
+TC-AUTH-014,Xác thực & Token,Current User Claim Mapping,should handle array of multiple roles correctly,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-014
+TC-AUTH-015,Xác thực & Token,Current User Claim Mapping,should fallback to password change token if access token is absent,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-015
+TC-AUTH-016,Xác thực & Token,Logout Workflow,"should purge all tokens, local storage and session storage on logout",Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),authStorage.test.ts#TC-AUTH-016
+TC-BIL-001,Tài chính & Học phí,Charge Type Configuration,should have correct labels for all charge types,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-001
+TC-BIL-002,Tài chính & Học phí,Invoice Calculation & Discount Logic,should return 0 totals for empty invoice items list,Unit / Edge Case,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-002
+TC-BIL-003,Tài chính & Học phí,Invoice Calculation & Discount Logic,should calculate standard subtotal without any discounts,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-003
+TC-BIL-004,Tài chính & Học phí,Invoice Calculation & Discount Logic,should apply item-level discounts accurately,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-004
+TC-BIL-005,Tài chính & Học phí,Invoice Calculation & Discount Logic,should combine item-level and global discounts sequentially,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-005
+TC-BIL-006,Tài chính & Học phí,Invoice Calculation & Discount Logic,should flag exemption when 100% discount applies,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-006
+TC-BIL-007,Tài chính & Học phí,Invoice Calculation & Discount Logic,should clamp invalid discount percentages within 0% - 100%,Unit / Boundary,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-007
+TC-BIL-008,Tài chính & Học phí,Invoice Calculation & Discount Logic,should handle negative quantity or unit price defensively,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-008
+TC-BIL-009,Tài chính & Học phí,Payment Balance & Status Transitions,should mark as UNPAID when 0 amount is paid,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-009
+TC-BIL-010,Tài chính & Học phí,Payment Balance & Status Transitions,should mark as PARTIALLY_PAID when partial amount is received,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-010
+TC-BIL-011,Tài chính & Học phí,Payment Balance & Status Transitions,should mark as PAID when full amount is settled,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-011
+TC-BIL-012,Tài chính & Học phí,Payment Balance & Status Transitions,should mark as OVERPAID when paid exceeds total amount,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),billing.test.ts#TC-BIL-012
+TC-REP-001,Báo cáo lớp & Bán trú,Individual Student Boarding Refund Calculation,should calculate boarding meal refund accurately for excused absence days,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),classReports.test.ts#TC-REP-001
+TC-REP-002,Báo cáo lớp & Bán trú,Individual Student Boarding Refund Calculation,should return 0 refund when student has 0 excused absence days,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),classReports.test.ts#TC-REP-002
+TC-REP-003,Báo cáo lớp & Bán trú,Individual Student Boarding Refund Calculation,should not refund for unexcused absence days,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),classReports.test.ts#TC-REP-003
+TC-REP-004,Báo cáo lớp & Bán trú,Class-wide Boarding Metrics Aggregation,should return zeros for empty students list,Unit / Edge Case,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),classReports.test.ts#TC-REP-004
+TC-REP-005,Báo cáo lớp & Bán trú,Class-wide Boarding Metrics Aggregation,should aggregate total meals served and total refunds across entire class,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),classReports.test.ts#TC-REP-005
+TC-API-001,API Client & Gateway,URL Builders & Base URL Detection,should return empty string or localhost base url based on environment,Unit / Edge Case,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-001
+TC-API-002,API Client & Gateway,URL Builders & Base URL Detection,should format full API URL with external absolute URLs untouched,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-002
+TC-API-003,API Client & Gateway,URL Builders & Base URL Detection,should build correct proxy URL with leading slash normalization,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-003
+TC-API-004,API Client & Gateway,Normalize List Utility,should return identical array when input is already an array,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-004
+TC-API-005,API Client & Gateway,Normalize List Utility,should extract array from all known pagination envelope structures,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-005
+TC-API-006,API Client & Gateway,Normalize List Utility,"should return empty array for null, undefined, primitives, or non-array envelopes",Unit / Edge Case,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-006
+TC-API-007,API Client & Gateway,HTTP Request Operations & Headers,should inject Authorization Bearer header when token is stored,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-007
+TC-API-008,API Client & Gateway,HTTP Request Operations & Headers,should serialize JSON body and set Content-Type header on POST,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-008
+TC-API-009,API Client & Gateway,HTTP Request Operations & Headers,"should support PUT, PATCH, and DELETE verbs",Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-009
+TC-API-010,API Client & Gateway,Error Handling & HTTP Status Scenarios,should throw meaningful error with server response message on 400 Bad Request,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-010
+TC-API-011,API Client & Gateway,Error Handling & HTTP Status Scenarios,should fallback to title or HTTP status when message is absent,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-011
+TC-API-012,API Client & Gateway,Error Handling & HTTP Status Scenarios,should trigger logout and redirect on 401 Unauthorized,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-012
+TC-API-013,API Client & Gateway,Error Handling & HTTP Status Scenarios,should handle raw text / non-JSON error response on 500 Server Error,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-013
+TC-API-014,API Client & Gateway,Error Handling & HTTP Status Scenarios,should catch network failure (fetch rejected) and wrap in informative Error,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),client.test.ts#TC-API-014
+TC-VAL-001,Kiểm tra dữ liệu & Bảo mật,Vietnamese Phone Number Format Validation,should validate standard 10-digit Vietnamese carrier prefixes,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-001
+TC-VAL-002,Kiểm tra dữ liệu & Bảo mật,Vietnamese Phone Number Format Validation,should accept +84 country code format,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-002
+TC-VAL-003,Kiểm tra dữ liệu & Bảo mật,Vietnamese Phone Number Format Validation,should reject invalid phone numbers,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-003
+TC-VAL-004,Kiểm tra dữ liệu & Bảo mật,Email Format Validation,should validate proper email addresses,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-004
+TC-VAL-005,Kiểm tra dữ liệu & Bảo mật,Email Format Validation,should reject malformed emails,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-005
+TC-VAL-006,Kiểm tra dữ liệu & Bảo mật,Security Injection Detection (XSS & SQLi),should flag dangerous script injection payloads,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-006
+TC-VAL-007,Kiểm tra dữ liệu & Bảo mật,Security Injection Detection (XSS & SQLi),should flag SQL injection patterns,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-007
+TC-VAL-008,Kiểm tra dữ liệu & Bảo mật,Security Injection Detection (XSS & SQLi),should allow benign normal text with Vietnamese diacritics,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-008
+TC-VAL-009,Kiểm tra dữ liệu & Bảo mật,Student Profile Input Validation,should pass valid student data,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-009
+TC-VAL-010,Kiểm tra dữ liệu & Bảo mật,Student Profile Input Validation,should reject student with date of birth in future,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-010
+TC-VAL-011,Kiểm tra dữ liệu & Bảo mật,Student Profile Input Validation,should reject student exceeding preschool age limit (> 12 years old),Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-011
+TC-VAL-012,Kiểm tra dữ liệu & Bảo mật,Student Profile Input Validation,should reject student name containing XSS injection,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-012
+TC-VAL-013,Kiểm tra dữ liệu & Bảo mật,Student Profile Input Validation,should reject invalid gender,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-013
+TC-VAL-014,Kiểm tra dữ liệu & Bảo mật,Staff Profile Input Validation,should pass valid staff input,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-014
+TC-VAL-015,Kiểm tra dữ liệu & Bảo mật,Staff Profile Input Validation,should reject invalid staff role or phone,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),dataValidators.test.ts#TC-VAL-015
+TC-HEA-001,Sức khỏe & Chuẩn WHO,BMI Calculation,should calculate standard BMI accurately,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),health.test.ts#TC-HEA-001
+TC-HEA-002,Sức khỏe & Chuẩn WHO,BMI Calculation,should return 0 for zero or negative values,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),health.test.ts#TC-HEA-002
+TC-HEA-003,Sức khỏe & Chuẩn WHO,WHO Growth Status Evaluation,should return invalid status when measurements are non-positive,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),health.test.ts#TC-HEA-003
+TC-HEA-004,Sức khỏe & Chuẩn WHO,WHO Growth Status Evaluation,should classify normal growth when Z-scores are within ±1 SD,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),health.test.ts#TC-HEA-004
+TC-HEA-005,Sức khỏe & Chuẩn WHO,WHO Growth Status Evaluation,should detect risk of overweight when WHZ is between 1 and 2,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),health.test.ts#TC-HEA-005
+TC-HEA-006,Sức khỏe & Chuẩn WHO,WHO Growth Status Evaluation,should detect overweight when WHZ is > 2,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),health.test.ts#TC-HEA-006
+TC-HEA-007,Sức khỏe & Chuẩn WHO,WHO Growth Status Evaluation,should detect obesity when WHZ > 3 or BMI >= 21,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),health.test.ts#TC-HEA-007
+TC-HEA-008,Sức khỏe & Chuẩn WHO,WHO Growth Status Evaluation,should detect stunted growth when HAZ < -2,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),health.test.ts#TC-HEA-008
+TC-HEA-009,Sức khỏe & Chuẩn WHO,WHO Growth Status Evaluation,should detect underweight when WAZ < -2 without severe stunting,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),health.test.ts#TC-HEA-009
+TC-LEA-001,Đơn xin nghỉ học,TC-LEA: Leave Request Validation & Workflow Suite,should approve valid leave request for 1 day,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),leave.test.ts#TC-LEA-001
+TC-LEA-002,Đơn xin nghỉ học,TC-LEA: Leave Request Validation & Workflow Suite,should calculate multi-day leave correctly,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),leave.test.ts#TC-LEA-002
+TC-LEA-003,Đơn xin nghỉ học,TC-LEA: Leave Request Validation & Workflow Suite,should reject leave with inverted dates (from > to),Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),leave.test.ts#TC-LEA-003
+TC-LEA-004,Đơn xin nghỉ học,TC-LEA: Leave Request Validation & Workflow Suite,should reject leave request exceeding 30 continuous days,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),leave.test.ts#TC-LEA-004
+TC-LEA-005,Đơn xin nghỉ học,TC-LEA: Leave Request Validation & Workflow Suite,should reject missing or too short reason,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),leave.test.ts#TC-LEA-005
+TC-LEA-006,Đơn xin nghỉ học,TC-LEA: Leave Request Validation & Workflow Suite,should reject empty student ID,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),leave.test.ts#TC-LEA-006
+TC-MED-001,Đơn gửi thuốc & Bệnh,Medication Status Transition State Machine,should allow transition from CHO_TIEP_NHAN to DA_TIEP_NHAN,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-001
+TC-MED-002,Đơn gửi thuốc & Bệnh,Medication Status Transition State Machine,should allow transition from DA_TIEP_NHAN to DA_CHO_UONG,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-002
+TC-MED-003,Đơn gửi thuốc & Bệnh,Medication Status Transition State Machine,should allow transition to SU_CO from CHO_TIEP_NHAN or DA_TIEP_NHAN,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-003
+TC-MED-004,Đơn gửi thuốc & Bệnh,Medication Status Transition State Machine,should reject forbidden transition from CHO_TIEP_NHAN directly to DA_CHO_UONG,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-004
+TC-MED-005,Đơn gửi thuốc & Bệnh,Medication Status Transition State Machine,should reject transition once medication has been given (DA_CHO_UONG is terminal),Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-005
+TC-MED-006,Đơn gửi thuốc & Bệnh,Medication Status Transition State Machine,should allow recovery transition from SU_CO to DA_TIEP_NHAN,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-006
+TC-MED-007,Đơn gửi thuốc & Bệnh,Medication Status Transition State Machine,should allow same status without error,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-007
+TC-MED-008,Đơn gửi thuốc & Bệnh,Special Health Condition Triage & Emergency Assessment,should triage critical severity 3 as RED alert,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-008
+TC-MED-009,Đơn gửi thuốc & Bệnh,Special Health Condition Triage & Emergency Assessment,should escalate heart and seizure conditions with level 2 to critical RED,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-009
+TC-MED-010,Đơn gửi thuốc & Bệnh,Special Health Condition Triage & Emergency Assessment,should triage level 2 non-critical conditions as ORANGE alert,Unit / Functional,Critical,P1,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-010
+TC-MED-011,Đơn gửi thuốc & Bệnh,Special Health Condition Triage & Emergency Assessment,should triage mild condition (level 1) as YELLOW alert,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),medications.test.ts#TC-MED-011
+TC-MOM-001,Khoảnh khắc & Hoạt động,Parse Moment Metadata Tags,should parse all structured metadata tags from description,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),moments.test.ts#TC-MOM-001
+TC-MOM-002,Khoảnh khắc & Hoạt động,Parse Moment Metadata Tags,should detect class scope when no child tag is present,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),moments.test.ts#TC-MOM-002
+TC-MOM-003,Khoảnh khắc & Hoạt động,Parse Moment Metadata Tags,should fallback gracefully when description has no tags,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),moments.test.ts#TC-MOM-003
+TC-MOM-004,Khoảnh khắc & Hoạt động,Parse Moment Metadata Tags,"should handle empty, null, or undefined descriptions defensively",Unit / Edge Case,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),moments.test.ts#TC-MOM-004
+TC-MOM-005,Khoảnh khắc & Hoạt động,Build Moment Tagged String,should serialize tags and note into standard format,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),moments.test.ts#TC-MOM-005
+TC-MOM-006,Khoảnh khắc & Hoạt động,Date & Month Helpers,"should convert Date object, ISO string, and valid date strings to YYYY-MM-DD",Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),moments.test.ts#TC-MOM-006
+TC-MOM-007,Khoảnh khắc & Hoạt động,Date & Month Helpers,should extract month key YYYY-MM from date input,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),moments.test.ts#TC-MOM-007
+TC-MOM-008,Khoảnh khắc & Hoạt động,Date & Month Helpers,should format month key to readable label,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),moments.test.ts#TC-MOM-008
+TC-RT-001,Thông báo thời gian thực,TC-RT: Real-time In-Memory Pub/Sub Broker Suite,should dispatch published events to registered listeners,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),realtimeBroker.test.ts#TC-RT-001
+TC-RT-002,Thông báo thời gian thực,TC-RT: Real-time In-Memory Pub/Sub Broker Suite,should stop receiving events after unsubscribing,Unit / Functional,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),realtimeBroker.test.ts#TC-RT-002
+TC-RT-003,Thông báo thời gian thực,TC-RT: Real-time In-Memory Pub/Sub Broker Suite,should isolate exceptions thrown inside a listener so other listeners still execute,Unit / Negative,High,P2,Môi trường Vitest / happy-dom sẵn sàng,"1. Khởi tạo dữ liệu kiểm thử
+2. Thực thi hàm cần test
+3. Kiểm tra kết quả",Xem chi tiết trong mã nguồn test,Trả về kết quả chính xác / Bắt lỗi đúng quy định,Đạt kết quả mong đợi (Assertion passed),PASS,Có (Automated),realtimeBroker.test.ts#TC-RT-003

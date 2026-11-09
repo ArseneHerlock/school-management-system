@@ -54,6 +54,7 @@ public class EnrollmentController : ControllerBase
                 ""TrangThai"" text DEFAULT 'CHO_DUYET',
                 ""KhoiMongMuon"" text,
                 ""GhiChu"" text,
+                ""KhaoSatDauVao"" jsonb,
                 ""CreatedAt"" timestamp with time zone DEFAULT NOW(),
                 ""UpdatedAt"" timestamp with time zone DEFAULT NOW()
             );";
@@ -151,14 +152,14 @@ public class EnrollmentController : ControllerBase
                 ""TenCha"", ""NamSinhCha"", ""TrinhDoCha"", ""NgheNghiepCha"", ""NoiLamViecCha"", ""DienThoaiCha"",
                 ""TenMe"", ""NamSinhMe"", ""TrinhDoMe"", ""NgheNghiepMe"", ""NoiLamViecMe"", ""DienThoaiMe"",
                 ""HoKhauThuongTru"", ""ChoOHienNay"", ""TenChuHo"", ""DienThoaiLienHe"",
-                ""TrangThai"", ""KhoiMongMuon"", ""GhiChu"", ""CreatedAt"", ""UpdatedAt""
+                ""TrangThai"", ""KhoiMongMuon"", ""GhiChu"", ""KhaoSatDauVao"", ""CreatedAt"", ""UpdatedAt""
             ) VALUES (
                 @Id, @TenTre, @GioiTinh, @NgaySinh, @DanToc, @CanNang, @ChieuCao,
                 @TienSuBenh, @ConThuMay, @TongSoCon, @NamHoc,
                 @TenCha, @NamSinhCha, @TrinhDoCha, @NgheNghiepCha, @NoiLamViecCha, @DienThoaiCha,
                 @TenMe, @NamSinhMe, @TrinhDoMe, @NgheNghiepMe, @NoiLamViecMe, @DienThoaiMe,
                 @HoKhauThuongTru, @ChoOHienNay, @TenChuHo, @DienThoaiLienHe,
-                'CHO_DUYET', @KhoiMongMuon, @GhiChu, NOW(), NOW()
+                'CHO_DUYET', @KhoiMongMuon, @GhiChu, CAST(@KhaoSatDauVao AS jsonb), NOW(), NOW()
             )";
 
         void AddParam(string name, string val)
@@ -198,6 +199,17 @@ public class EnrollmentController : ControllerBase
         AddParam("@DienThoaiLienHe", GetStr("dienThoaiLienHe", "DienThoaiLienHe"));
         AddParam("@KhoiMongMuon", GetStr("khoiMongMuon", "KhoiMongMuon"));
         AddParam("@GhiChu", GetStr("ghiChu", "GhiChu"));
+
+        string? khaoSatJson = null;
+        if (body.TryGetProperty("khaoSatDauVao", out var ksProp) && ksProp.ValueKind is JsonValueKind.Object or JsonValueKind.Array)
+        {
+            khaoSatJson = ksProp.GetRawText();
+        }
+        else if (body.TryGetProperty("KhaoSatDauVao", out var ksProp2) && ksProp2.ValueKind is JsonValueKind.Object or JsonValueKind.Array)
+        {
+            khaoSatJson = ksProp2.GetRawText();
+        }
+        AddParam("@KhaoSatDauVao", khaoSatJson ?? "");
 
         await cmd.ExecuteNonQueryAsync(ct);
 
